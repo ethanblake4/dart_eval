@@ -101,54 +101,42 @@ class $Error$bridge extends Error with $Bridge<Error> {
     BridgeClassType($type),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'safeToString': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'object',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'throwWithStackTrace': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.never)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'error',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'stackTrace',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
@@ -156,18 +144,14 @@ class $Error$bridge extends Error with $Bridge<Error> {
       'stackTrace': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stackTrace, []),
+            BridgeTypeRef(CoreTypes.stackTrace),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [Error.new] constructor
@@ -228,12 +212,14 @@ class $Error$bridge extends Error with $Bridge<Error> {
 
 /// dart_eval lightweight wrapper binding for [Error]
 class $Error implements $Instance {
+  /// Compile-time declaration shared with the bridge binding.
+  static const $declaration = $Error$bridge.$declaration;
+
   /// Compile-time type specification of [$Error]
   static const $spec = BridgeTypeSpec('dart:core', 'Error');
 
   /// Compile-time type declaration of [$Error]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override
@@ -290,35 +276,24 @@ class $StackOverflowError implements $Instance {
 
   /// Compile-time class declaration of [$StackOverflowError]
   static const $declaration = BridgeClassDef(
-    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.error, [])]),
+    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.error)]),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
-    methods: {},
     getters: {
       'stackTrace': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stackTrace, []),
+            BridgeTypeRef(CoreTypes.stackTrace),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [StackOverflowError.new] constructor
@@ -382,35 +357,24 @@ class $OutOfMemoryError implements $Instance {
 
   /// Compile-time class declaration of [$OutOfMemoryError]
   static const $declaration = BridgeClassDef(
-    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.error, [])]),
+    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.error)]),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
-    methods: {},
     getters: {
       'stackTrace': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stackTrace, []),
+            BridgeTypeRef(CoreTypes.stackTrace),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [OutOfMemoryError.new] constructor
@@ -476,28 +440,16 @@ class $TypeError implements TypeError, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      $extends: BridgeTypeRef(CoreTypes.error, []),
-
-      $implements: [BridgeTypeRef(CoreTypes.error, [])],
+      $extends: BridgeTypeRef(CoreTypes.error),
+      $implements: [BridgeTypeRef(CoreTypes.error)],
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [TypeError.new] constructor
@@ -559,29 +511,25 @@ class $NoSuchMethodError implements NoSuchMethodError, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      $extends: BridgeTypeRef(CoreTypes.error, []),
-
-      $implements: [BridgeTypeRef(CoreTypes.error, [])],
+      $extends: BridgeTypeRef(CoreTypes.error),
+      $implements: [BridgeTypeRef(CoreTypes.error)],
     ),
     constructors: {
       'withInvocation': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'receiver',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
-
             BridgeParameter(
               'invocation',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.invocation, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.invocation)),
               false,
             ),
           ],
@@ -589,13 +537,8 @@ class $NoSuchMethodError implements NoSuchMethodError, $Instance {
         isFactory: true,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [NoSuchMethodError.withInvocation] constructor
@@ -710,19 +653,16 @@ class $RangeError implements RangeError, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      $extends: BridgeTypeRef(CoreTypes.argumentError, []),
-
+      $extends: BridgeTypeRef(CoreTypes.argumentError),
       $implements: [
-        BridgeTypeRef(CoreTypes.argumentError, []),
-        BridgeTypeRef(CoreTypes.error, []),
+        BridgeTypeRef(CoreTypes.argumentError),
+        BridgeTypeRef(CoreTypes.error),
       ],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
@@ -731,132 +671,113 @@ class $RangeError implements RangeError, $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
-
       'value': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
               false,
             ),
-
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
-
       'range': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'invalidValue',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
               false,
             ),
-
             BridgeParameter(
               'minValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               false,
             ),
-
             BridgeParameter(
               'maxValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               false,
             ),
-
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
-
       'index': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'indexable',
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
               false,
             ),
-
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -866,192 +787,165 @@ class $RangeError implements RangeError, $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'checkValueInInterval': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'minValue',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'maxValue',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'checkValidIndex': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'indexable',
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
               false,
             ),
-
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'checkValidRange': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               false,
             ),
-
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'startName',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'endName',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'checkNotNegative': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
@@ -1059,28 +953,22 @@ class $RangeError implements RangeError, $Instance {
       'invalidValue': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.num, []),
+            BridgeTypeRef(CoreTypes.num),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
     fields: {
       'start': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, []), nullable: true),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num), nullable: true),
       ),
-
       'end': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, []), nullable: true),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [RangeError.new] constructor
@@ -1304,45 +1192,33 @@ class $AssertionError implements AssertionError, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      $extends: BridgeTypeRef(CoreTypes.error, []),
-
-      $implements: [BridgeTypeRef(CoreTypes.error, [])],
+      $extends: BridgeTypeRef(CoreTypes.error),
+      $implements: [BridgeTypeRef(CoreTypes.error)],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.object, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [AssertionError.new] constructor
@@ -1433,56 +1309,47 @@ class $ArgumentError implements ArgumentError, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      $extends: BridgeTypeRef(CoreTypes.error, []),
-
-      $implements: [BridgeTypeRef(CoreTypes.error, [])],
+      $extends: BridgeTypeRef(CoreTypes.error),
+      $implements: [BridgeTypeRef(CoreTypes.error)],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
               true,
             ),
-
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
-
       'value': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
               false,
             ),
-
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
@@ -1490,78 +1357,60 @@ class $ArgumentError implements ArgumentError, $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
-
       'notNull': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'checkNotNull': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'argument',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T'), nullable: true),
               false,
             ),
-
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
       'invalidValue': BridgeFieldDef(
         BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
-        isStatic: false,
       ),
-
       'name': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.string, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string), nullable: true),
       ),
-
       'message': BridgeFieldDef(
         BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
-        isStatic: false,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [ArgumentError.new] constructor
@@ -1686,39 +1535,30 @@ class $StateError implements StateError, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      $extends: BridgeTypeRef(CoreTypes.error, []),
-
-      $implements: [BridgeTypeRef(CoreTypes.error, [])],
+      $extends: BridgeTypeRef(CoreTypes.error),
+      $implements: [BridgeTypeRef(CoreTypes.error)],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [StateError.new] constructor
@@ -1791,42 +1631,30 @@ class $UnsupportedError implements UnsupportedError, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      $extends: BridgeTypeRef(CoreTypes.error, []),
-
-      $implements: [BridgeTypeRef(CoreTypes.error, [])],
+      $extends: BridgeTypeRef(CoreTypes.error),
+      $implements: [BridgeTypeRef(CoreTypes.error)],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.string, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [UnsupportedError.new] constructor
@@ -1899,48 +1727,36 @@ class $UnimplementedError implements UnimplementedError, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      $extends: BridgeTypeRef(CoreTypes.error, []),
-
+      $extends: BridgeTypeRef(CoreTypes.error),
       $implements: [
-        BridgeTypeRef(CoreTypes.error, []),
-        BridgeTypeRef(CoreTypes.unsupportedError, []),
+        BridgeTypeRef(CoreTypes.error),
+        BridgeTypeRef(CoreTypes.unsupportedError),
       ],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.string, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [UnimplementedError.new] constructor
@@ -2019,45 +1835,33 @@ class $ConcurrentModificationError
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      $extends: BridgeTypeRef(CoreTypes.error, []),
-
-      $implements: [BridgeTypeRef(CoreTypes.error, [])],
+      $extends: BridgeTypeRef(CoreTypes.error),
+      $implements: [BridgeTypeRef(CoreTypes.error)],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'modifiedObject',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'modifiedObject': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.object, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [ConcurrentModificationError.new] constructor

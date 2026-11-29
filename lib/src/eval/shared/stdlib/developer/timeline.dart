@@ -59,69 +59,55 @@ class $Flow implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType($type),
     constructors: {},
-
     methods: {
       'begin': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(DeveloperTypes.flow, [])),
+          returns: BridgeTypeAnnotation($type),
           namedParams: [
             BridgeParameter(
               'id',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [],
         ),
-
         isStatic: true,
       ),
-
       'step': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(DeveloperTypes.flow, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'id',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'end': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(DeveloperTypes.flow, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'id',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
-      'id': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
-      ),
+      'id': BridgeFieldDef(BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int))),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Flow.begin] method
@@ -223,19 +209,20 @@ class $Timeline implements $Instance {
     BridgeClassType($type, isAbstract: true),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'startSync': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
+          params: [
+            BridgeParameter(
+              'name',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'arguments',
@@ -248,41 +235,34 @@ class $Timeline implements $Instance {
               ),
               true,
             ),
-
             BridgeParameter(
               'flow',
               BridgeTypeAnnotation(
-                BridgeTypeRef(DeveloperTypes.flow, []),
+                BridgeTypeRef(DeveloperTypes.flow),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-          ],
         ),
-
         isStatic: true,
       ),
-
       'finishSync': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isStatic: true,
       ),
-
       'instantSync': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
+          params: [
+            BridgeParameter(
+              'name',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'arguments',
@@ -294,87 +274,68 @@ class $Timeline implements $Instance {
                 nullable: true,
               ),
               true,
-            ),
-          ],
-          params: [
-            BridgeParameter(
-              'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'timeSync': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [
-            BridgeParameter(
-              'arguments',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.map, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
-                ]),
-                nullable: true,
-              ),
-              true,
-            ),
-
-            BridgeParameter(
-              'flow',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(DeveloperTypes.flow, []),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'function',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'arguments',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.map, [
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
+                ]),
+                nullable: true,
+              ),
+              true,
+            ),
+            BridgeParameter(
+              'flow',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(DeveloperTypes.flow),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
-
         isStatic: true,
       ),
     },
     getters: {
       'now': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isStatic: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Timeline.startSync] method

@@ -176,11 +176,8 @@ class $Duration implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
-        BridgeTypeRef(CoreTypes.comparable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-        ]),
+        BridgeTypeRef(CoreTypes.comparable, [BridgeTypeAnnotation($type)]),
       ],
     ),
     constructors: {
@@ -190,333 +187,232 @@ class $Duration implements $Instance {
           namedParams: [
             BridgeParameter(
               'days',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'hours',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'minutes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'seconds',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'milliseconds',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'microseconds',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
-          params: [],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'compareTo': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
-            BridgeParameter(
-              'other',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-              false,
-            ),
+            BridgeParameter('other', BridgeTypeAnnotation($type), false),
           ],
         ),
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
-            BridgeParameter(
-              'other',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-              false,
-            ),
+            BridgeParameter('other', BridgeTypeAnnotation($type), false),
           ],
         ),
       ),
-
       '-': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
-            BridgeParameter(
-              'other',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-              false,
-            ),
+            BridgeParameter('other', BridgeTypeAnnotation($type), false),
           ],
         ),
       ),
-
       '*': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'factor',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
               false,
             ),
           ],
         ),
       ),
-
       '~/': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'quotient',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '<': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
-            BridgeParameter(
-              'other',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-              false,
-            ),
+            BridgeParameter('other', BridgeTypeAnnotation($type), false),
           ],
         ),
       ),
-
       '>': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
-            BridgeParameter(
-              'other',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-              false,
-            ),
+            BridgeParameter('other', BridgeTypeAnnotation($type), false),
           ],
         ),
       ),
-
       '<=': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
-            BridgeParameter(
-              'other',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-              false,
-            ),
+            BridgeParameter('other', BridgeTypeAnnotation($type), false),
           ],
         ),
       ),
-
       '>=': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
-            BridgeParameter(
-              'other',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-              false,
-            ),
+            BridgeParameter('other', BridgeTypeAnnotation($type), false),
           ],
         ),
       ),
-
       'abs': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-          namedParams: [],
-          params: [],
-        ),
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
-
       'unary-': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-          namedParams: [],
-          params: [],
-        ),
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
     getters: {
       'inDays': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'inHours': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'inMinutes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'inSeconds': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'inMilliseconds': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'isNegative': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
     },
-    setters: {},
     fields: {
       'microsecondsPerMillisecond': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'millisecondsPerSecond': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'secondsPerMinute': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'minutesPerHour': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'hoursPerDay': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'microsecondsPerSecond': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'microsecondsPerMinute': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'microsecondsPerHour': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'microsecondsPerDay': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'millisecondsPerMinute': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'millisecondsPerHour': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'millisecondsPerDay': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'secondsPerHour': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'secondsPerDay': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'minutesPerDay': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
-      'zero': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-        isStatic: true,
-      ),
-
+      'zero': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
       'inMicroseconds': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Duration.new] constructor

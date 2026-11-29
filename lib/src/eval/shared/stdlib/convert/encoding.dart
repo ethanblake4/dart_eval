@@ -23,6 +23,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -53,6 +54,7 @@ import 'package:dart_eval/stdlib/async.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -71,6 +73,8 @@ import 'package:dart_eval/stdlib/async.dart'
         $StringConversionSink,
         $ClosableStringSink,
         $LineSplitter;
+
+import 'json_hooks.dart' as hooks;
 
 /// dart_eval wrapper binding for [Encoding]
 class $Encoding implements $Instance {
@@ -98,59 +102,49 @@ class $Encoding implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.codec, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'encode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'input',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
       ),
-
       'decode': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'encoded',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -158,17 +152,15 @@ class $Encoding implements $Instance {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -176,7 +168,7 @@ class $Encoding implements $Instance {
                 BridgeTypeRef(ConvertTypes.codec, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
@@ -187,23 +179,21 @@ class $Encoding implements $Instance {
           ],
         ),
       ),
-
       'decodeStream': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteStream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -213,26 +203,20 @@ class $Encoding implements $Instance {
           ],
         ),
       ),
-
       'getByName': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.encoding, []),
-            nullable: true,
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type, nullable: true),
           params: [
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
@@ -241,71 +225,55 @@ class $Encoding implements $Instance {
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'decoder': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'inverted': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'name': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Encoding.getByName] method
@@ -416,7 +384,30 @@ class $Encoding implements $Instance {
     Object? c,
   ) {
     final self = target! as $Encoding;
-    final result = self.$value.decodeStream((r as $Value?)!.$value);
+    final result = self.$value.decodeStream(
+      (() {
+        final streamPayloadType = runtime.internParameterizedType(
+          CoreTypes.list,
+          [runtime.lookupType(CoreTypes.int)],
+        );
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<List<int>>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) => TypedInterop.exportStreamList<int>(
+                  payload,
+                  runtime,
+                  (element) =>
+                      TypedInterop.exportExternal(element, runtime: runtime)
+                          as int,
+                ),
+              ),
+            )
+            .cast<List<int>>();
+      })(),
+    );
     return $Future.wrap(
       result.then((e) => $String(e)),
       runtime: runtime,

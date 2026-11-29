@@ -19,8 +19,8 @@ created in the interpreter to be used outside it.
 
 dart_eval's compiler is powered under the hood by the Dart 
 [analyzer](https://pub.dev/packages/analyzer) for parsing with a custom compiler and
-interpreter that achieves a 100% pass rate on the Dart language test suite and compatibility
-with most Pub packages.
+interpreter tested against the [Dart SDK language suite](test/sdk_language/README.md).
+The test harness skips negative tests and cases outside its supported scope.
 
 However, a few edge-case semantics ([language feature support table](#language-feature-support-table))
 and standard library APIs may not have full support.
@@ -527,7 +527,7 @@ Yes! Check out [flutter_eval](https://pub.dev/packages/flutter_eval).
 
 dart_eval's performance is roughly comparable to Python:
 
-![Execution latency of dart_eval and Python by benchmark](https://raw.githubusercontent.com/ethanblake4/dart_eval/master/benchmark/latency_chart.png)
+![Execution latency of dart_eval and Python by benchmark](benchmark/latency_chart.png)
 
 Performance depends on the workload. See [benchmark/](benchmark/) for execution
 benchmarks. Code called through native bindings runs as normal Dart code.

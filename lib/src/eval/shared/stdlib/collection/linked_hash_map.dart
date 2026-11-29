@@ -104,16 +104,14 @@ class $LinkedHashMap<K, V> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
-      generics: {'K': BridgeGenericParam(), 'V': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(CoreTypes.map, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
           BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
         ]),
       ],
+      isAbstract: true,
+      generics: {'K': BridgeGenericParam(), 'V': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
@@ -126,68 +124,60 @@ class $LinkedHashMap<K, V> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
-                        'null',
+                        '',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
-
                       BridgeParameter(
-                        'null',
+                        '',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'hashCode',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
-                        'null',
+                        '',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'isValidKey',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
-                        'null',
+                        '',
                         BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -195,24 +185,16 @@ class $LinkedHashMap<K, V> implements $Instance {
               true,
             ),
           ],
-          params: [],
         ),
         isFactory: true,
       ),
-
       'identity': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isFactory: true,
       ),
-
       'from': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -228,11 +210,9 @@ class $LinkedHashMap<K, V> implements $Instance {
         ),
         isFactory: true,
       ),
-
       'of': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -248,10 +228,20 @@ class $LinkedHashMap<K, V> implements $Instance {
         ),
         isFactory: true,
       ),
-
       'fromIterable': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
+          params: [
+            BridgeParameter(
+              'iterable',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.iterable, [
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
+                ]),
+              ),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'key',
@@ -266,14 +256,12 @@ class $LinkedHashMap<K, V> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
@@ -287,7 +275,6 @@ class $LinkedHashMap<K, V> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -295,25 +282,12 @@ class $LinkedHashMap<K, V> implements $Instance {
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'iterable',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
-                ]),
-              ),
-              false,
-            ),
-          ],
         ),
         isFactory: true,
       ),
-
       'fromIterables': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'keys',
@@ -324,7 +298,6 @@ class $LinkedHashMap<K, V> implements $Instance {
               ),
               false,
             ),
-
             BridgeParameter(
               'values',
               BridgeTypeAnnotation(
@@ -338,11 +311,9 @@ class $LinkedHashMap<K, V> implements $Instance {
         ),
         isFactory: true,
       ),
-
       'fromEntries': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'entries',
@@ -363,92 +334,76 @@ class $LinkedHashMap<K, V> implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RK': BridgeGenericParam(), 'RV': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RK')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RV')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RK': BridgeGenericParam(), 'RV': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'containsValue': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'containsKey': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V'), nullable: true),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
               false,
             ),
-
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
@@ -456,20 +411,17 @@ class $LinkedHashMap<K, V> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'K2': BridgeGenericParam(), 'V2': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('K2')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('V2')),
             ]),
           ),
-          namedParams: [],
+          generics: {'K2': BridgeGenericParam(), 'V2': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'convert',
@@ -488,14 +440,12 @@ class $LinkedHashMap<K, V> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -503,14 +453,11 @@ class $LinkedHashMap<K, V> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addEntries': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newEntries',
@@ -528,13 +475,36 @@ class $LinkedHashMap<K, V> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'update': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+          params: [
+            BridgeParameter(
+              'key',
+              BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
+              false,
+            ),
+            BridgeParameter(
+              'update',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+                    params: [
+                      BridgeParameter(
+                        'value',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+                        false,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'ifAbsent',
@@ -542,8 +512,6 @@ class $LinkedHashMap<K, V> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -551,42 +519,12 @@ class $LinkedHashMap<K, V> implements $Instance {
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'key',
-              BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
-              false,
-            ),
-
-            BridgeParameter(
-              'update',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-                    params: [
-                      BridgeParameter(
-                        'value',
-                        BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-                        false,
-                      ),
-                    ],
-                    namedParams: [],
-                  ),
-                ),
-              ),
-              false,
-            ),
-          ],
         ),
-
         isAbstract: true,
       ),
-
       'updateAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'update',
@@ -600,14 +538,12 @@ class $LinkedHashMap<K, V> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -615,14 +551,11 @@ class $LinkedHashMap<K, V> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -630,7 +563,7 @@ class $LinkedHashMap<K, V> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -638,14 +571,12 @@ class $LinkedHashMap<K, V> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -653,29 +584,23 @@ class $LinkedHashMap<K, V> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'putIfAbsent': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
               false,
             ),
-
             BridgeParameter(
               'ifAbsent',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -683,14 +608,11 @@ class $LinkedHashMap<K, V> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -704,43 +626,33 @@ class $LinkedHashMap<K, V> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V'), nullable: true),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -756,14 +668,12 @@ class $LinkedHashMap<K, V> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -771,7 +681,6 @@ class $LinkedHashMap<K, V> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
@@ -788,13 +697,9 @@ class $LinkedHashMap<K, V> implements $Instance {
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'keys': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -802,13 +707,9 @@ class $LinkedHashMap<K, V> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'values': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -816,47 +717,30 @@ class $LinkedHashMap<K, V> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [LinkedHashMap.new] constructor
@@ -885,8 +769,8 @@ class $LinkedHashMap<K, V> implements $Instance {
                     runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (r is $Value ? r : null)! as EvalCallable,
-                  "bool Function(K, K);export=false" +
-                      ";types=$_callbackType0,$_callbackType1",
+                  "bool Function(K, K);export=false"
+                  ";types=$_callbackType0,$_callbackType1",
                   (_callable) => (dynamic arg0, dynamic arg1) {
                     return _callable
                             .call(
@@ -923,7 +807,8 @@ class $LinkedHashMap<K, V> implements $Instance {
                     runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (s is $Value ? s : null)! as EvalCallable,
-                  "int Function(K);export=false" + ";types=$_callbackType0",
+                  "int Function(K);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic arg0) {
                     return _callable
                             .call(
@@ -950,8 +835,8 @@ class $LinkedHashMap<K, V> implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (c is $Value ? c : null)! as EvalCallable,
-                  "bool Function(dynamic);export=false" +
-                      ";types=$_callbackType0",
+                  "bool Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic arg0) {
                     return _callable
                             .call(
@@ -1015,7 +900,8 @@ class $LinkedHashMap<K, V> implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (s is $Value ? s : null)! as EvalCallable,
-                  "K Function(dynamic);export=false" + ";types=$_callbackType0",
+                  "K Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic element) {
                     return TypedInterop.exportExternal(
                       _callable.call(
@@ -1042,7 +928,8 @@ class $LinkedHashMap<K, V> implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (c is $Value ? c : null)! as EvalCallable,
-                  "V Function(dynamic);export=false" + ";types=$_callbackType0",
+                  "V Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic element) {
                     return TypedInterop.exportExternal(
                       _callable.call(
@@ -1351,8 +1238,8 @@ class $LinkedHashMap<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "MapEntry<K2, V2> Function(K, V);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "MapEntry<K2, V2> Function(K, V);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic key, dynamic value) {
             return _callable
                     .call(
@@ -1421,7 +1308,8 @@ class $LinkedHashMap<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "V Function(V);export=false" + ";types=$_callbackType0",
+          "V Function(V);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1488,8 +1376,8 @@ class $LinkedHashMap<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "V Function(K, V);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "V Function(K, V);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic key, dynamic value) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1535,8 +1423,8 @@ class $LinkedHashMap<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(K, V);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "bool Function(K, V);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic key, dynamic value) {
             return _callable
                     .call(
@@ -1656,8 +1544,8 @@ class $LinkedHashMap<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(K, V);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "void Function(K, V);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic key, dynamic value) {
             _callable.call(
               runtime,

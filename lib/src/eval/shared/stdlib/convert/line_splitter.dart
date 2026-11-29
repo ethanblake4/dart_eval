@@ -23,6 +23,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -42,12 +43,14 @@ import 'package:dart_eval/stdlib/core.dart'
         $ClosableStringSink,
         $LineSplitter;
 import 'package:dart_eval/src/eval/runtime/runtime.dart';
+import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
 import 'package:dart_eval/stdlib/async.dart'
     hide
         $Converter,
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -68,10 +71,8 @@ import 'package:dart_eval/stdlib/async.dart'
         $LineSplitter;
 
 import '../async/stream_transformer.dart';
-
-import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
-
 import './string_conversion_sink.dart';
+import 'json_hooks.dart' as hooks;
 
 /// dart_eval wrapper binding for [LineSplitter]
 class $LineSplitter implements $Instance {
@@ -105,44 +106,36 @@ class $LineSplitter implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformer, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
       ],
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
               false,
@@ -150,87 +143,75 @@ class $LineSplitter implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(AsyncTypes.streamTransformer, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'split': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'lines',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.stringConversionSink, []),
+            BridgeTypeRef(ConvertTypes.stringConversionSink),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.sink, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
               false,
@@ -239,11 +220,8 @@ class $LineSplitter implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [LineSplitter.new] constructor
@@ -315,7 +293,23 @@ class $LineSplitter implements $Instance {
     Object? c,
   ) {
     final self = target! as $LineSplitter;
-    final result = self.$value.bind((r as $Value?)!.$value);
+    final result = self.$value.bind(
+      (() {
+        final streamPayloadType = runtime.lookupType(CoreTypes.string);
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<String>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) =>
+                    TypedInterop.exportExternal(payload, runtime: runtime)
+                        as String,
+              ),
+            )
+            .cast<String>();
+      })(),
+    );
     return $Stream.wrap(
       result.map((e) => $String(e)),
       runtime: runtime,

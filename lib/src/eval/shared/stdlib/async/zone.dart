@@ -70,69 +70,56 @@ class $Zone implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType($type, isAbstract: true),
     constructors: {},
-
     methods: {
       'handleUncaughtError': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'error',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'stackTrace',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'inSameErrorZone': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
-            BridgeParameter(
-              'otherZone',
-              BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.zone, [])),
-              false,
-            ),
+            BridgeParameter('otherZone', BridgeTypeAnnotation($type), false),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fork': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.zone, [])),
+          returns: BridgeTypeAnnotation($type),
           namedParams: [
             BridgeParameter(
               'specification',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'zoneValues',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.map, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -141,17 +128,13 @@ class $Zone implements $Instance {
               true,
             ),
           ],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'run': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'action',
@@ -159,8 +142,6 @@ class $Zone implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -168,15 +149,12 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'runUnary': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam(), 'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam(), 'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'action',
@@ -191,13 +169,11 @@ class $Zone implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'argument',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
@@ -205,19 +181,16 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'runBinary': BridgeMethodDef(
         BridgeFunctionDef(
+          returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
           generics: {
             'R': BridgeGenericParam(),
             'T1': BridgeGenericParam(),
             'T2': BridgeGenericParam(),
           },
-          returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -231,26 +204,22 @@ class $Zone implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
                         false,
                       ),
-
                       BridgeParameter(
                         'argument2',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'argument1',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
               false,
             ),
-
             BridgeParameter(
               'argument2',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
@@ -258,14 +227,11 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'runGuarded': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -275,8 +241,6 @@ class $Zone implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -284,15 +248,12 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'runUnaryGuarded': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'action',
@@ -309,13 +270,11 @@ class $Zone implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'argument',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
@@ -323,15 +282,12 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'runBinaryGuarded': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T1': BridgeGenericParam(), 'T2': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
+          generics: {'T1': BridgeGenericParam(), 'T2': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'action',
@@ -347,26 +303,22 @@ class $Zone implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
                         false,
                       ),
-
                       BridgeParameter(
                         'argument2',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'argument1',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
               false,
             ),
-
             BridgeParameter(
               'argument2',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
@@ -374,23 +326,18 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'registerCallback': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-                params: [],
-                namedParams: [],
               ),
             ),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'callback',
@@ -398,8 +345,6 @@ class $Zone implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -407,29 +352,25 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'registerUnaryCallback': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam(), 'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
                 params: [
                   BridgeParameter(
-                    'null',
+                    '',
                     BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                     false,
                   ),
                 ],
-                namedParams: [],
               ),
             ),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam(), 'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'callback',
@@ -444,7 +385,6 @@ class $Zone implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -452,39 +392,34 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'registerBinaryCallback': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {
-            'R': BridgeGenericParam(),
-            'T1': BridgeGenericParam(),
-            'T2': BridgeGenericParam(),
-          },
           returns: BridgeTypeAnnotation(
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
                 params: [
                   BridgeParameter(
-                    'null',
+                    '',
                     BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
                     false,
                   ),
-
                   BridgeParameter(
-                    'null',
+                    '',
                     BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
                     false,
                   ),
                 ],
-                namedParams: [],
               ),
             ),
           ),
-          namedParams: [],
+          generics: {
+            'R': BridgeGenericParam(),
+            'T1': BridgeGenericParam(),
+            'T2': BridgeGenericParam(),
+          },
           params: [
             BridgeParameter(
               'callback',
@@ -498,14 +433,12 @@ class $Zone implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
                         false,
                       ),
-
                       BridgeParameter(
                         'arg2',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -513,23 +446,18 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'bindCallback': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-                params: [],
-                namedParams: [],
               ),
             ),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'callback',
@@ -537,8 +465,6 @@ class $Zone implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -546,29 +472,25 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'bindUnaryCallback': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam(), 'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
                 params: [
                   BridgeParameter(
-                    'null',
+                    '',
                     BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                     false,
                   ),
                 ],
-                namedParams: [],
               ),
             ),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam(), 'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'callback',
@@ -583,7 +505,6 @@ class $Zone implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -591,39 +512,34 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'bindBinaryCallback': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {
-            'R': BridgeGenericParam(),
-            'T1': BridgeGenericParam(),
-            'T2': BridgeGenericParam(),
-          },
           returns: BridgeTypeAnnotation(
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
                 params: [
                   BridgeParameter(
-                    'null',
+                    '',
                     BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
                     false,
                   ),
-
                   BridgeParameter(
-                    'null',
+                    '',
                     BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
                     false,
                   ),
                 ],
-                namedParams: [],
               ),
             ),
           ),
-          namedParams: [],
+          generics: {
+            'R': BridgeGenericParam(),
+            'T1': BridgeGenericParam(),
+            'T2': BridgeGenericParam(),
+          },
           params: [
             BridgeParameter(
               'callback',
@@ -637,14 +553,12 @@ class $Zone implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
                         false,
                       ),
-
                       BridgeParameter(
                         'argument2',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -652,10 +566,8 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'bindCallbackGuarded': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -664,12 +576,9 @@ class $Zone implements $Instance {
                 returns: BridgeTypeAnnotation(
                   BridgeTypeRef(CoreTypes.voidType),
                 ),
-                params: [],
-                namedParams: [],
               ),
             ),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'callback',
@@ -679,8 +588,6 @@ class $Zone implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -688,13 +595,10 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'bindUnaryCallbackGuarded': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
@@ -703,16 +607,15 @@ class $Zone implements $Instance {
                 ),
                 params: [
                   BridgeParameter(
-                    'null',
+                    '',
                     BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                     false,
                   ),
                 ],
-                namedParams: [],
               ),
             ),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'callback',
@@ -729,7 +632,6 @@ class $Zone implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -737,13 +639,10 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'bindBinaryCallbackGuarded': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T1': BridgeGenericParam(), 'T2': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
@@ -752,22 +651,20 @@ class $Zone implements $Instance {
                 ),
                 params: [
                   BridgeParameter(
-                    'null',
+                    '',
                     BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
                     false,
                   ),
-
                   BridgeParameter(
-                    'null',
+                    '',
                     BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
                     false,
                   ),
                 ],
-                namedParams: [],
               ),
             ),
           ),
-          namedParams: [],
+          generics: {'T1': BridgeGenericParam(), 'T2': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'callback',
@@ -783,14 +680,12 @@ class $Zone implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T1')),
                         false,
                       ),
-
                       BridgeParameter(
                         'argument2',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T2')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -798,42 +693,35 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'errorCallback': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(AsyncTypes.asyncError, []),
+            BridgeTypeRef(AsyncTypes.asyncError),
             nullable: true,
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'error',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'stackTrace',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stackTrace, []),
+                BridgeTypeRef(CoreTypes.stackTrace),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'scheduleMicrotask': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'callback',
@@ -843,8 +731,6 @@ class $Zone implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -852,21 +738,17 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'createTimer': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.timer, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.timer)),
           params: [
             BridgeParameter(
               'duration',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration)),
               false,
             ),
-
             BridgeParameter(
               'callback',
               BridgeTypeAnnotation(
@@ -875,8 +757,6 @@ class $Zone implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -884,21 +764,17 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'createPeriodicTimer': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.timer, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.timer)),
           params: [
             BridgeParameter(
               'period',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration)),
               false,
             ),
-
             BridgeParameter(
               'callback',
               BridgeTypeAnnotation(
@@ -910,13 +786,10 @@ class $Zone implements $Instance {
                     params: [
                       BridgeParameter(
                         'timer',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(AsyncTypes.timer, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.timer)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -924,88 +797,57 @@ class $Zone implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'print': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'line',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     getters: {
       'current': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.zone, [])),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isStatic: true,
       ),
-
       'parent': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(AsyncTypes.zone, []),
-            nullable: true,
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type, nullable: true)),
         isAbstract: true,
       ),
-
       'errorZone': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.zone, [])),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
-    setters: {},
     fields: {
-      'root': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.zone, [])),
-        isStatic: true,
-      ),
+      'root': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Zone.root] getter
@@ -1208,7 +1050,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "R Function(T);export=false" + ";types=$_callbackType0",
+          "R Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic argument) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1253,8 +1096,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "R Function(T1, T2);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "R Function(T1, T2);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic argument1, dynamic argument2) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1325,7 +1168,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(T);export=false" + ";types=$_callbackType0",
+          "void Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic argument) {
             _callable.call(
               runtime,
@@ -1365,8 +1209,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(T1, T2);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "void Function(T1, T2);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic argument1, dynamic argument2) {
             _callable.call(
               runtime,
@@ -1442,7 +1286,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "R Function(T);export=false" + ";types=$_callbackType0",
+          "R Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic arg) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1494,8 +1339,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "R Function(T1, T2);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "R Function(T1, T2);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic arg1, dynamic arg2) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1577,7 +1422,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "R Function(T);export=false" + ";types=$_callbackType0",
+          "R Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic argument) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1627,8 +1473,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "R Function(T1, T2);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "R Function(T1, T2);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic argument1, dynamic argument2) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1709,7 +1555,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(T);export=false" + ";types=$_callbackType0",
+          "void Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic argument) {
             _callable.call(
               runtime,
@@ -1756,8 +1603,8 @@ class $Zone implements $Instance {
             : runtime.lookupType(CoreTypes.dynamic));
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(T1, T2);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "void Function(T1, T2);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic argument1, dynamic argument2) {
             _callable.call(
               runtime,
@@ -1865,7 +1712,8 @@ class $Zone implements $Instance {
         final _callbackType0 = runtime.lookupType(AsyncTypes.timer);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "void Function(Timer);export=false" + ";types=$_callbackType0",
+          "void Function(Timer);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Timer timer) {
             _callable.call(
               runtime,

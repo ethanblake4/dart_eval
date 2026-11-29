@@ -176,116 +176,103 @@ class $Uri implements $Instance {
             BridgeParameter(
               'scheme',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'userInfo',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'host',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'port',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'path',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'pathSegments',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'query',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'queryParameters',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.map, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                   BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
                 ]),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'fragment',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [],
         ),
         isFactory: true,
       ),
-
       'http': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'authority',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'unencodedPath',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
             ),
-
             BridgeParameter(
               'queryParameters',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.map, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                   BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
                 ]),
                 nullable: true,
@@ -296,29 +283,25 @@ class $Uri implements $Instance {
         ),
         isFactory: true,
       ),
-
       'https': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'authority',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'unencodedPath',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
             ),
-
             BridgeParameter(
               'queryParameters',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.map, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                   BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
                 ]),
                 nullable: true,
@@ -329,858 +312,679 @@ class $Uri implements $Instance {
         ),
         isFactory: true,
       ),
-
       'file': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
+          params: [
+            BridgeParameter(
+              'path',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'windows',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.bool, []),
+                BridgeTypeRef(CoreTypes.bool),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'path',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-          ],
         ),
         isFactory: true,
       ),
-
       'directory': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
+          params: [
+            BridgeParameter(
+              'path',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'windows',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.bool, []),
+                BridgeTypeRef(CoreTypes.bool),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'path',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-          ],
         ),
         isFactory: true,
       ),
-
       'dataFromString': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
+          params: [
+            BridgeParameter(
+              'content',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'mimeType',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'encoding',
               BridgeTypeAnnotation(
-                BridgeTypeRef(ConvertTypes.encoding, []),
+                BridgeTypeRef(ConvertTypes.encoding),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'parameters',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.map, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'base64',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
-            ),
-          ],
-          params: [
-            BridgeParameter(
-              'content',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'dataFromBytes': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [
-            BridgeParameter(
-              'mimeType',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              true,
-              defaultValueSource: "\"application/octet-stream\"",
-            ),
-
-            BridgeParameter(
-              'parameters',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.map, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-                ]),
-                nullable: true,
-              ),
-              true,
-            ),
-
-            BridgeParameter(
-              'percentEncoded',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-              true,
-              defaultValueSource: "false",
-            ),
-          ],
           params: [
             BridgeParameter(
               'bytes',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
+            ),
+          ],
+          namedParams: [
+            BridgeParameter(
+              'mimeType',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              true,
+              defaultValueSource: "\"application/octet-stream\"",
+            ),
+            BridgeParameter(
+              'parameters',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.map, [
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+                ]),
+                nullable: true,
+              ),
+              true,
+            ),
+            BridgeParameter(
+              'percentEncoded',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
+              true,
+              defaultValueSource: "false",
             ),
           ],
         ),
         isFactory: true,
       ),
     },
-
     methods: {
       'isScheme': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'scheme',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'toFilePath': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           namedParams: [
             BridgeParameter(
               'windows',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.bool, []),
+                BridgeTypeRef(CoreTypes.bool),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'replace': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
+          returns: BridgeTypeAnnotation($type),
           namedParams: [
             BridgeParameter(
               'scheme',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'userInfo',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'host',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'port',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'path',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'pathSegments',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'query',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'queryParameters',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.map, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                   BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
                 ]),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'fragment',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'removeFragment': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
-
       'resolve': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'reference',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'resolveUri': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
-            BridgeParameter(
-              'reference',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
-              false,
-            ),
+            BridgeParameter('reference', BridgeTypeAnnotation($type), false),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'normalizePath': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
-
       'parse': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'uri',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'tryParse': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.uri, []),
-            nullable: true,
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type, nullable: true),
           params: [
             BridgeParameter(
               'uri',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'encodeComponent': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'component',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'encodeQueryComponent': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [
-            BridgeParameter(
-              'encoding',
-              BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.encoding, [])),
-              true,
-              defaultValueSource: "utf8",
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'component',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
-        ),
-
-        isStatic: true,
-      ),
-
-      'decodeComponent': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [
-            BridgeParameter(
-              'encodedComponent',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-          ],
-        ),
-
-        isStatic: true,
-      ),
-
-      'decodeQueryComponent': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
           namedParams: [
             BridgeParameter(
               'encoding',
-              BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.encoding, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.encoding)),
               true,
               defaultValueSource: "utf8",
             ),
           ],
+        ),
+        isStatic: true,
+      ),
+      'decodeComponent': BridgeMethodDef(
+        BridgeFunctionDef(
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'encodedComponent',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
+      'decodeQueryComponent': BridgeMethodDef(
+        BridgeFunctionDef(
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          params: [
+            BridgeParameter(
+              'encodedComponent',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
+          namedParams: [
+            BridgeParameter(
+              'encoding',
+              BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.encoding)),
+              true,
+              defaultValueSource: "utf8",
+            ),
+          ],
+        ),
+        isStatic: true,
+      ),
       'encodeFull': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'uri',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'decodeFull': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'uri',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'splitQueryString': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
+          params: [
+            BridgeParameter(
+              'query',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'encoding',
-              BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.encoding, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.encoding)),
               true,
               defaultValueSource: "utf8",
             ),
           ],
-          params: [
-            BridgeParameter(
-              'query',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-          ],
         ),
-
         isStatic: true,
       ),
-
       'parseIPv4Address': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'host',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'parseIPv6Address': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'host',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
     getters: {
       'base': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isStatic: true,
       ),
-
       'scheme': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isAbstract: true,
       ),
-
       'authority': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isAbstract: true,
       ),
-
       'userInfo': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isAbstract: true,
       ),
-
       'host': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isAbstract: true,
       ),
-
       'port': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'path': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isAbstract: true,
       ),
-
       'query': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isAbstract: true,
       ),
-
       'fragment': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isAbstract: true,
       ),
-
       'pathSegments': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'queryParameters': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'queryParametersAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isAbsolute': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'hasScheme': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'hasAuthority': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'hasPort': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'hasQuery': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'hasFragment': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'hasEmptyPath': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'hasAbsolutePath': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'origin': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isAbstract: true,
       ),
-
       'data': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
+            BridgeTypeRef(CoreTypes.object),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Uri.new] constructor

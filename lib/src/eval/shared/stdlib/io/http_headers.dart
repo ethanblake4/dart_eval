@@ -20,6 +20,7 @@ import 'dart:io';
 import 'package:dart_eval/stdlib/core.dart'
     hide
         $Platform,
+        $Link,
         $SocketException,
         $HttpException,
         $OSError,
@@ -29,7 +30,8 @@ import 'package:dart_eval/stdlib/core.dart'
         $ZLibCodec,
         $GZipCodec,
         $ZLibEncoder,
-        $ZLibDecoder;
+        $ZLibDecoder,
+        $FileSystemException;
 import 'package:dart_eval/src/eval/runtime/runtime.dart';
 
 import '../core/date_time.dart';
@@ -429,156 +431,130 @@ class $HttpHeaders implements $Instance {
     BridgeClassType($type, isAbstract: true),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
             nullable: true,
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'value': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.string, []),
+            BridgeTypeRef(CoreTypes.string),
             nullable: true,
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
+          params: [
+            BridgeParameter(
+              'name',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+            BridgeParameter(
+              'value',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'preserveHeaderCase',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [
-            BridgeParameter(
-              'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-
-            BridgeParameter(
-              'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
-              false,
-            ),
-          ],
         ),
-
         isAbstract: true,
       ),
-
       'set': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
+          params: [
+            BridgeParameter(
+              'name',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+            BridgeParameter(
+              'value',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'preserveHeaderCase',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [
-            BridgeParameter(
-              'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-
-            BridgeParameter(
-              'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
-              false,
-            ),
-          ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -591,25 +567,21 @@ class $HttpHeaders implements $Instance {
                     params: [
                       BridgeParameter(
                         'name',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.string, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                         false,
                       ),
-
                       BridgeParameter(
                         'values',
                         BridgeTypeAnnotation(
                           BridgeTypeRef(CoreTypes.list, [
                             BridgeTypeAnnotation(
-                              BridgeTypeRef(CoreTypes.string, []),
+                              BridgeTypeRef(CoreTypes.string),
                             ),
                           ]),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -617,427 +589,323 @@ class $HttpHeaders implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'noFolding': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
       'acceptHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'acceptCharsetHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'acceptEncodingHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'acceptLanguageHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'acceptRangesHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'accessControlAllowCredentialsHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'accessControlAllowHeadersHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'accessControlAllowMethodsHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'accessControlAllowOriginHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'accessControlExposeHeadersHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'accessControlMaxAgeHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'accessControlRequestHeadersHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'accessControlRequestMethodHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'ageHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'allowHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'authorizationHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'cacheControlHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'connectionHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'contentEncodingHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'contentLanguageHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'contentLengthHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'contentLocationHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'contentMD5Header': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'contentRangeHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'contentTypeHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'dateHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'etagHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'expectHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'expiresHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'fromHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'hostHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'ifMatchHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'ifModifiedSinceHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'ifNoneMatchHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'ifRangeHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'ifUnmodifiedSinceHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'lastModifiedHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'locationHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'maxForwardsHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'pragmaHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'proxyAuthenticateHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'proxyAuthorizationHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'rangeHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'refererHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'retryAfterHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'serverHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'teHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'trailerHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'transferEncodingHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'upgradeHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'userAgentHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'varyHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'viaHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'warningHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'wwwAuthenticateHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'contentDisposition': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'cookieHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'setCookieHeader': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'generalHeaders': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef(CoreTypes.list, [
-            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           ]),
         ),
         isStatic: true,
       ),
-
       'entityHeaders': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef(CoreTypes.list, [
-            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           ]),
         ),
         isStatic: true,
       ),
-
       'responseHeaders': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef(CoreTypes.list, [
-            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           ]),
         ),
         isStatic: true,
       ),
-
       'requestHeaders': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef(CoreTypes.list, [
-            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           ]),
         ),
         isStatic: true,
       ),
-
       'date': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.dateTime, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dateTime), nullable: true),
       ),
-
       'expires': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.dateTime, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dateTime), nullable: true),
       ),
-
       'ifModifiedSince': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.dateTime, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dateTime), nullable: true),
       ),
-
       'host': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.string, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string), nullable: true),
       ),
-
       'port': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, []), nullable: true),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int), nullable: true),
       ),
-
       'contentType': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.object, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
       ),
-
       'contentLength': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'persistentConnection': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
       'chunkedTransferEncoding': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [HttpHeaders.acceptHeader] getter
@@ -1917,8 +1785,8 @@ class $HttpHeaders implements $Instance {
         ]);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(String, List<String>);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "void Function(String, List<String>);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (String name, List<String> values) {
             _callable.call(
               runtime,

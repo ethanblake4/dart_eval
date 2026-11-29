@@ -93,22 +93,15 @@ class $StackTrace implements $Instance {
     BridgeClassType($type, isAbstract: true),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
-
       'fromString': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stackTraceString',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
@@ -116,30 +109,20 @@ class $StackTrace implements $Instance {
         isFactory: true,
       ),
     },
-
-    methods: {},
     getters: {
       'current': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stackTrace, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isStatic: true,
       ),
     },
-    setters: {},
     fields: {
       'empty': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [StackTrace.fromString] constructor

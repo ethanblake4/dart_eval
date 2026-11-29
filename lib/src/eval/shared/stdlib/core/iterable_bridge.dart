@@ -129,30 +129,21 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
       $type,
       isAbstract: true,
       isMixinClass: true,
-
       generics: {'E': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
-
       'generate': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'generator',
               BridgeTypeAnnotation(
@@ -162,11 +153,10 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                     params: [
                       BridgeParameter(
                         'index',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -177,11 +167,9 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
         ),
         isFactory: true,
       ),
-
       'withIterator': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iteratorFactory',
@@ -193,8 +181,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                       ]),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -204,27 +190,20 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
         ),
         isFactory: true,
       ),
-
       'empty': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isFactory: true,
       ),
     },
-
     methods: {
       'castFrom': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'S': BridgeGenericParam(), 'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'S': BridgeGenericParam(), 'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'source',
@@ -237,23 +216,18 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -261,7 +235,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -275,16 +248,14 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -299,7 +270,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -308,7 +278,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -316,7 +285,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -324,7 +292,7 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -333,7 +301,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -342,29 +309,24 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -383,7 +345,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -392,16 +353,14 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -409,11 +368,9 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -430,7 +387,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -439,11 +395,9 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'combine',
@@ -457,14 +411,12 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -473,19 +425,16 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -498,14 +447,12 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -514,11 +461,9 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -526,7 +471,7 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -535,7 +480,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -544,26 +488,22 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -571,7 +511,7 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -580,7 +520,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -589,7 +528,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -600,15 +538,13 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -616,11 +552,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -628,17 +561,15 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -646,7 +577,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -654,7 +584,7 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -663,7 +593,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -672,7 +601,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -680,17 +608,15 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -698,7 +624,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -706,7 +631,7 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -715,7 +640,6 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -724,26 +648,9 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -751,7 +658,7 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -760,35 +667,31 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -796,7 +699,7 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -805,35 +708,31 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -841,7 +740,7 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -850,34 +749,43 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'iterableToShortString': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'iterable',
@@ -888,30 +796,25 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               ),
               false,
             ),
-
             BridgeParameter(
               'leftDelimiter',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "'('",
             ),
-
             BridgeParameter(
               'rightDelimiter',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "')'",
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'iterableToFullString': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'iterable',
@@ -922,23 +825,20 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               ),
               false,
             ),
-
             BridgeParameter(
               'leftDelimiter',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "'('",
             ),
-
             BridgeParameter(
               'rightDelimiter',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "')'",
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
@@ -950,65 +850,42 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [Iterable.new] constructor
@@ -1026,7 +903,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               final _callbackType0 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "E Function(int);export=true" + ";types=$_callbackType0",
+                "E Function(int);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (int index) {
                   return TypedInterop.exportExternal(
                     _callable.call(runtime, null, $int(index), null, 1),
@@ -1215,7 +1093,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "T Function(E);export=true" + ";types=$_callbackType0",
+                "T Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic e) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -1272,7 +1151,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -1332,8 +1212,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "Iterable<T> Function(E);export=true" +
-                    ";types=$_callbackType0",
+                "Iterable<T> Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return TypedInterop.exportIterable(
                     _callable.call(
@@ -1398,7 +1278,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "void Function(E);export=true" + ";types=$_callbackType0",
+                "void Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   _callable.call(
                     runtime,
@@ -1435,8 +1316,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "E Function(E, E);export=true" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "E Function(E, E);export=true"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic value, dynamic element) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -1481,8 +1362,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (s as $Value?)! as EvalCallable,
-                "T Function(T, E);export=true" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "T Function(T, E);export=true"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic previousValue, dynamic element) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -1522,7 +1403,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -1563,7 +1445,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -1659,7 +1542,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic value) {
                   return _callable
                           .call(
@@ -1742,7 +1626,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic value) {
                   return _callable
                           .call(
@@ -1798,7 +1683,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -1848,7 +1734,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -1898,7 +1785,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(

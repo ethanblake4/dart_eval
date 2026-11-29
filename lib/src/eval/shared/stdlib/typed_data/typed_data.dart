@@ -74,123 +74,91 @@ class $BytesBuilder implements $Instance {
           namedParams: [
             BridgeParameter(
               'copy',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
         isFactory: true,
       ),
     },
-
     methods: {
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'bytes',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addByte': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byte',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'takeBytes': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8List, []),
+            BridgeTypeRef(TypedDataTypes.uint8List),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'toBytes': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8List, []),
+            BridgeTypeRef(TypedDataTypes.uint8List),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
     getters: {
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [BytesBuilder.new] constructor
@@ -346,445 +314,371 @@ class $ByteBuffer implements $Instance {
     BridgeClassType($type, isAbstract: true),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'asUint8List': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8List, []),
+            BridgeTypeRef(TypedDataTypes.uint8List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asInt8List': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int8List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.int8List)),
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asUint8ClampedList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8ClampedList, []),
+            BridgeTypeRef(TypedDataTypes.uint8ClampedList),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asUint16List': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint16List, []),
+            BridgeTypeRef(TypedDataTypes.uint16List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asInt16List': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int16List, []),
+            BridgeTypeRef(TypedDataTypes.int16List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asUint32List': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint32List, []),
+            BridgeTypeRef(TypedDataTypes.uint32List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asInt32List': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int32List, []),
+            BridgeTypeRef(TypedDataTypes.int32List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asUint64List': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint64List, []),
+            BridgeTypeRef(TypedDataTypes.uint64List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asInt64List': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int64List, []),
+            BridgeTypeRef(TypedDataTypes.int64List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asInt32x4List': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asFloat32List': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.float32List, []),
+            BridgeTypeRef(TypedDataTypes.float32List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asFloat64List': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.float64List, []),
+            BridgeTypeRef(TypedDataTypes.float64List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asFloat32x4List': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asFloat64x2List': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asByteData': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteData, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteData)),
           params: [
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     getters: {
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   final $Instance _superclass;
@@ -1122,63 +1016,39 @@ class $TypedData implements $Instance {
     BridgeClassType($type, isAbstract: true),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
-    methods: {},
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   final $Instance _superclass;
@@ -1258,50 +1128,42 @@ class $ByteData implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
+      $implements: [BridgeTypeRef(TypedDataTypes.typedData)],
       isAbstract: true,
-
-      $implements: [BridgeTypeRef(TypedDataTypes.typedData, [])],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -1310,29 +1172,25 @@ class $ByteData implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -1342,517 +1200,420 @@ class $ByteData implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteData, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
-
       'getInt8': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setInt8': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getUint8': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setUint8': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getInt16': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setInt16': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getUint16': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setUint16': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getInt32': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setInt32': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getUint32': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setUint32': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getInt64': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setInt64': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getUint64': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setUint64': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getFloat32': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setFloat32': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getFloat64': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setFloat64': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteOffset',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
-
             BridgeParameter(
               'endian',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian)),
               true,
               defaultValueSource: "Endian.big",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [ByteData.new] constructor
@@ -2423,28 +2184,13 @@ class $Endian implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType($type),
     constructors: {},
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
-      'big': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
-        isStatic: true,
-      ),
-
-      'little': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
-        isStatic: true,
-      ),
-
-      'host': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.endian, [])),
-        isStatic: true,
-      ),
+      'big': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
+      'little': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
+      'host': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Endian.big] getter
@@ -2540,47 +2286,43 @@ class $Int8List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -2589,31 +2331,25 @@ class $Int8List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -2622,29 +2358,25 @@ class $Int8List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -2654,37 +2386,31 @@ class $Int8List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -2692,16 +2418,14 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -2712,11 +2436,10 @@ class $Int8List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -2725,15 +2448,13 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -2741,16 +2462,15 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -2759,29 +2479,24 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -2796,11 +2511,10 @@ class $Int8List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -2809,16 +2523,14 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -2826,11 +2538,9 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -2843,11 +2553,10 @@ class $Int8List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -2856,34 +2565,28 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -2892,19 +2595,16 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -2917,14 +2617,12 @@ class $Int8List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -2933,11 +2631,9 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -2945,16 +2641,15 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -2963,26 +2658,22 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -2990,16 +2681,15 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -3008,64 +2698,55 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -3073,16 +2754,15 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -3091,33 +2771,29 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -3125,16 +2801,15 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -3143,28 +2818,9 @@ class $Int8List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -3172,46 +2828,40 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -3219,46 +2869,40 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -3266,140 +2910,132 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -3408,56 +3044,46 @@ class $Int8List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -3465,38 +3091,33 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -3504,194 +3125,159 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -3699,16 +3285,15 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -3716,14 +3301,11 @@ class $Int8List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -3731,16 +3313,15 @@ class $Int8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -3748,356 +3329,268 @@ class $Int8List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int8List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int8List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
@@ -4105,59 +3598,51 @@ class $Int8List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Int8List.new] constructor
@@ -4505,7 +3990,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -4538,7 +4024,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -4612,7 +4099,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -4658,7 +4146,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -4683,8 +4172,8 @@ class $Int8List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -4712,7 +4201,8 @@ class $Int8List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -4747,7 +4237,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -4787,7 +4278,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -4873,7 +4365,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -4937,7 +4430,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -4975,7 +4469,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -5011,7 +4506,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -5047,7 +4543,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -5151,8 +4648,8 @@ class $Int8List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(int, int);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(int, int);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (int a, int b) {
                   return _callable
                           .call(runtime, null, $int(a), $int(b), 2)
@@ -5208,7 +4705,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -5234,7 +4732,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -5375,7 +4874,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -5400,7 +4900,8 @@ class $Int8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -5648,47 +5149,43 @@ class $Int16List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -5697,31 +5194,25 @@ class $Int16List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -5730,29 +5221,25 @@ class $Int16List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -5762,37 +5249,31 @@ class $Int16List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -5800,16 +5281,14 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -5820,11 +5299,10 @@ class $Int16List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -5833,15 +5311,13 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -5849,16 +5325,15 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -5867,29 +5342,24 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -5904,11 +5374,10 @@ class $Int16List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -5917,16 +5386,14 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -5934,11 +5401,9 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -5951,11 +5416,10 @@ class $Int16List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -5964,34 +5428,28 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -6000,19 +5458,16 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -6025,14 +5480,12 @@ class $Int16List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -6041,11 +5494,9 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -6053,16 +5504,15 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -6071,26 +5521,22 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -6098,16 +5544,15 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -6116,64 +5561,55 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -6181,16 +5617,15 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -6199,33 +5634,29 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -6233,16 +5664,15 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -6251,28 +5681,9 @@ class $Int16List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -6280,46 +5691,40 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -6327,46 +5732,40 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -6374,140 +5773,132 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -6516,56 +5907,46 @@ class $Int16List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -6573,38 +5954,33 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -6612,194 +5988,159 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -6807,16 +6148,15 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -6824,14 +6164,11 @@ class $Int16List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -6839,16 +6176,15 @@ class $Int16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -6856,356 +6192,268 @@ class $Int16List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int16List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int16List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
@@ -7213,59 +6461,51 @@ class $Int16List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Int16List.new] constructor
@@ -7613,7 +6853,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -7646,7 +6887,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -7720,7 +6962,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -7766,7 +7009,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -7791,8 +7035,8 @@ class $Int16List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -7820,7 +7064,8 @@ class $Int16List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -7855,7 +7100,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -7895,7 +7141,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -7981,7 +7228,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -8045,7 +7293,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -8083,7 +7332,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -8119,7 +7369,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -8155,7 +7406,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -8259,8 +7511,8 @@ class $Int16List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(int, int);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(int, int);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (int a, int b) {
                   return _callable
                           .call(runtime, null, $int(a), $int(b), 2)
@@ -8316,7 +7568,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -8342,7 +7595,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -8483,7 +7737,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -8508,7 +7763,8 @@ class $Int16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -8756,47 +8012,43 @@ class $Uint8List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -8805,31 +8057,25 @@ class $Uint8List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -8838,29 +8084,25 @@ class $Uint8List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -8870,37 +8112,31 @@ class $Uint8List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -8908,16 +8144,14 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -8928,11 +8162,10 @@ class $Uint8List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -8941,15 +8174,13 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -8957,16 +8188,15 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -8975,29 +8205,24 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -9012,11 +8237,10 @@ class $Uint8List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9025,16 +8249,14 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -9042,11 +8264,9 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -9059,11 +8279,10 @@ class $Uint8List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9072,34 +8291,28 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9108,19 +8321,16 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -9133,14 +8343,12 @@ class $Uint8List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9149,11 +8357,9 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -9161,16 +8367,15 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9179,26 +8384,22 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -9206,16 +8407,15 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9224,64 +8424,55 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -9289,16 +8480,15 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9307,33 +8497,29 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -9341,16 +8527,15 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9359,28 +8544,9 @@ class $Uint8List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -9388,46 +8554,40 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -9435,46 +8595,40 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -9482,140 +8636,132 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -9624,56 +8770,46 @@ class $Uint8List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -9681,38 +8817,33 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -9720,194 +8851,159 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -9915,16 +9011,15 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9932,14 +9027,11 @@ class $Uint8List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -9947,16 +9039,15 @@ class $Uint8List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -9964,356 +9055,268 @@ class $Uint8List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
@@ -10321,59 +9324,51 @@ class $Uint8List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Uint8List.new] constructor
@@ -10721,7 +9716,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -10754,7 +9750,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -10828,7 +9825,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -10874,7 +9872,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -10899,8 +9898,8 @@ class $Uint8List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -10928,7 +9927,8 @@ class $Uint8List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -10963,7 +9963,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -11003,7 +10004,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -11089,7 +10091,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -11153,7 +10156,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -11191,7 +10195,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -11227,7 +10232,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -11263,7 +10269,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -11367,8 +10374,8 @@ class $Uint8List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(int, int);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(int, int);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (int a, int b) {
                   return _callable
                           .call(runtime, null, $int(a), $int(b), 2)
@@ -11424,7 +10431,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -11450,7 +10458,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -11591,7 +10600,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -11616,7 +10626,8 @@ class $Uint8List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -11864,47 +10875,43 @@ class $Uint8ClampedList implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -11913,31 +10920,25 @@ class $Uint8ClampedList implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -11946,29 +10947,25 @@ class $Uint8ClampedList implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -11978,37 +10975,31 @@ class $Uint8ClampedList implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -12016,16 +11007,14 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -12036,11 +11025,10 @@ class $Uint8ClampedList implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12049,15 +11037,13 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -12065,16 +11051,15 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12083,29 +11068,24 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -12120,11 +11100,10 @@ class $Uint8ClampedList implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12133,16 +11112,14 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -12150,11 +11127,9 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -12167,11 +11142,10 @@ class $Uint8ClampedList implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12180,34 +11154,28 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12216,19 +11184,16 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -12241,14 +11206,12 @@ class $Uint8ClampedList implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12257,11 +11220,9 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -12269,16 +11230,15 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12287,26 +11247,22 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -12314,16 +11270,15 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12332,64 +11287,55 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -12397,16 +11343,15 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12415,33 +11360,29 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -12449,16 +11390,15 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -12467,28 +11407,9 @@ class $Uint8ClampedList implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -12496,46 +11417,40 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -12543,46 +11458,40 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -12590,140 +11499,132 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -12732,56 +11633,46 @@ class $Uint8ClampedList implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -12789,38 +11680,33 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -12828,194 +11714,159 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -13023,16 +11874,15 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -13040,14 +11890,11 @@ class $Uint8ClampedList implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -13055,16 +11902,15 @@ class $Uint8ClampedList implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -13072,356 +11918,268 @@ class $Uint8ClampedList implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8ClampedList, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8ClampedList, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
@@ -13429,59 +12187,51 @@ class $Uint8ClampedList implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Uint8ClampedList.new] constructor
@@ -13829,7 +12579,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -13862,7 +12613,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -13936,7 +12688,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -13982,7 +12735,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -14007,8 +12761,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -14036,7 +12790,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -14071,7 +12826,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -14111,7 +12867,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -14197,7 +12954,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -14261,7 +13019,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -14299,7 +13058,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -14335,7 +13095,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -14371,7 +13132,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -14475,8 +13237,8 @@ class $Uint8ClampedList implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(int, int);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(int, int);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (int a, int b) {
                   return _callable
                           .call(runtime, null, $int(a), $int(b), 2)
@@ -14532,7 +13294,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -14558,7 +13321,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -14699,7 +13463,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -14724,7 +13489,8 @@ class $Uint8ClampedList implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -14972,47 +13738,43 @@ class $Uint16List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -15021,31 +13783,25 @@ class $Uint16List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -15054,29 +13810,25 @@ class $Uint16List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -15086,37 +13838,31 @@ class $Uint16List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -15124,16 +13870,14 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -15144,11 +13888,10 @@ class $Uint16List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15157,15 +13900,13 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -15173,16 +13914,15 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15191,29 +13931,24 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -15228,11 +13963,10 @@ class $Uint16List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15241,16 +13975,14 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -15258,11 +13990,9 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -15275,11 +14005,10 @@ class $Uint16List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15288,34 +14017,28 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15324,19 +14047,16 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -15349,14 +14069,12 @@ class $Uint16List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15365,11 +14083,9 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -15377,16 +14093,15 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15395,26 +14110,22 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -15422,16 +14133,15 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15440,64 +14150,55 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -15505,16 +14206,15 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15523,33 +14223,29 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -15557,16 +14253,15 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -15575,28 +14270,9 @@ class $Uint16List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -15604,46 +14280,40 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -15651,46 +14321,40 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -15698,140 +14362,132 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -15840,56 +14496,46 @@ class $Uint16List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -15897,38 +14543,33 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -15936,194 +14577,159 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -16131,16 +14737,15 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -16148,14 +14753,11 @@ class $Uint16List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -16163,16 +14765,15 @@ class $Uint16List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -16180,356 +14781,268 @@ class $Uint16List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint16List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint16List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
@@ -16537,59 +15050,51 @@ class $Uint16List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Uint16List.new] constructor
@@ -16937,7 +15442,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -16970,7 +15476,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -17044,7 +15551,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -17090,7 +15598,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -17115,8 +15624,8 @@ class $Uint16List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -17144,7 +15653,8 @@ class $Uint16List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -17179,7 +15689,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -17219,7 +15730,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -17305,7 +15817,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -17369,7 +15882,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -17407,7 +15921,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -17443,7 +15958,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -17479,7 +15995,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -17583,8 +16100,8 @@ class $Uint16List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(int, int);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(int, int);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (int a, int b) {
                   return _callable
                           .call(runtime, null, $int(a), $int(b), 2)
@@ -17640,7 +16157,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -17666,7 +16184,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -17807,7 +16326,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -17832,7 +16352,8 @@ class $Uint16List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -18080,47 +16601,43 @@ class $Uint32List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -18129,31 +16646,25 @@ class $Uint32List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -18162,29 +16673,25 @@ class $Uint32List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -18194,37 +16701,31 @@ class $Uint32List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -18232,16 +16733,14 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -18252,11 +16751,10 @@ class $Uint32List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18265,15 +16763,13 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -18281,16 +16777,15 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18299,29 +16794,24 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -18336,11 +16826,10 @@ class $Uint32List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18349,16 +16838,14 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -18366,11 +16853,9 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -18383,11 +16868,10 @@ class $Uint32List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18396,34 +16880,28 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18432,19 +16910,16 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -18457,14 +16932,12 @@ class $Uint32List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18473,11 +16946,9 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -18485,16 +16956,15 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18503,26 +16973,22 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -18530,16 +16996,15 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18548,64 +17013,55 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -18613,16 +17069,15 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18631,33 +17086,29 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -18665,16 +17116,15 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -18683,28 +17133,9 @@ class $Uint32List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -18712,46 +17143,40 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -18759,46 +17184,40 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -18806,140 +17225,132 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -18948,56 +17359,46 @@ class $Uint32List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -19005,38 +17406,33 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -19044,194 +17440,159 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -19239,16 +17600,15 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -19256,14 +17616,11 @@ class $Uint32List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -19271,16 +17628,15 @@ class $Uint32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -19288,356 +17644,268 @@ class $Uint32List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint32List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint32List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
@@ -19645,59 +17913,51 @@ class $Uint32List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Uint32List.new] constructor
@@ -20045,7 +18305,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -20078,7 +18339,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -20152,7 +18414,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -20198,7 +18461,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -20223,8 +18487,8 @@ class $Uint32List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -20252,7 +18516,8 @@ class $Uint32List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -20287,7 +18552,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -20327,7 +18593,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -20413,7 +18680,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -20477,7 +18745,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -20515,7 +18784,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -20551,7 +18821,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -20587,7 +18858,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -20691,8 +18963,8 @@ class $Uint32List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(int, int);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(int, int);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (int a, int b) {
                   return _callable
                           .call(runtime, null, $int(a), $int(b), 2)
@@ -20748,7 +19020,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -20774,7 +19047,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -20915,7 +19189,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -20940,7 +19215,8 @@ class $Uint32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -21188,47 +19464,43 @@ class $Float32List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
@@ -21237,31 +19509,25 @@ class $Float32List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -21270,29 +19536,25 @@ class $Float32List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -21302,37 +19564,31 @@ class $Float32List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
@@ -21340,16 +19596,14 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -21360,13 +19614,10 @@ class $Float32List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21375,15 +19626,13 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -21391,18 +19640,15 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21411,29 +19657,24 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -21448,13 +19689,10 @@ class $Float32List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21463,16 +19701,14 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -21480,11 +19716,9 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -21497,13 +19731,10 @@ class $Float32List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21512,11 +19743,9 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'combine',
@@ -21524,26 +19753,20 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.double, []),
+                      BridgeTypeRef(CoreTypes.double),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21552,19 +19775,16 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -21577,16 +19797,12 @@ class $Float32List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21595,11 +19811,9 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -21607,18 +19821,15 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21627,26 +19838,22 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -21654,18 +19861,15 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21674,64 +19878,55 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -21739,18 +19934,15 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21759,33 +19951,29 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -21793,18 +19981,15 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -21813,28 +19998,9 @@ class $Float32List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.double, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'test',
@@ -21842,48 +20008,42 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.double),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.double, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'test',
@@ -21891,48 +20051,42 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.double),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.double, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'test',
@@ -21940,146 +20094,134 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.double),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -22088,56 +20230,46 @@ class $Float32List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -22145,40 +20277,33 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -22186,196 +20311,159 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -22383,18 +20471,15 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -22402,14 +20487,11 @@ class $Float32List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -22417,18 +20499,15 @@ class $Float32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -22436,356 +20515,268 @@ class $Float32List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.float32List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.double, []),
+                BridgeTypeRef(CoreTypes.double),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.float32List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ),
       ),
     },
@@ -22793,59 +20784,51 @@ class $Float32List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Float32List.new] constructor
@@ -23193,7 +21176,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(double);export=false" + ";types=$_callbackType0",
+          "T Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $double(e), null, 1),
@@ -23226,7 +21210,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -23302,8 +21287,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(double);export=false" +
-              ";types=$_callbackType0",
+          "Iterable<T> Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -23351,7 +21336,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(double);export=false" + ";types=$_callbackType0",
+          "void Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             _callable.call(runtime, null, $double(element), null, 1);
           },
@@ -23376,8 +21362,8 @@ class $Float32List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "double Function(double, double);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "double Function(double, double);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (double value, double element) {
             return _callable
                     .call(runtime, null, $double(value), $double(element), 2)
@@ -23405,7 +21391,8 @@ class $Float32List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, double);export=false" + ";types=$_callbackType1",
+          "T Function(T, double);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, double element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -23440,7 +21427,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -23482,7 +21470,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -23570,7 +21559,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double value) {
             return _callable
                     .call(runtime, null, $double(value), null, 1)
@@ -23636,7 +21626,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double value) {
             return _callable
                     .call(runtime, null, $double(value), null, 1)
@@ -23676,7 +21667,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -23714,7 +21706,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -23752,7 +21745,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -23858,8 +21852,8 @@ class $Float32List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.double);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(double, double);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(double, double);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (double a, double b) {
                   return _callable
                           .call(runtime, null, $double(a), $double(b), 2)
@@ -23915,7 +21909,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -23943,7 +21938,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -24086,7 +22082,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -24113,7 +22110,8 @@ class $Float32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -24363,47 +22361,43 @@ class $Float64List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
@@ -24412,31 +22406,25 @@ class $Float64List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -24445,29 +22433,25 @@ class $Float64List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -24477,37 +22461,31 @@ class $Float64List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
@@ -24515,16 +22493,14 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -24535,13 +22511,10 @@ class $Float64List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24550,15 +22523,13 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -24566,18 +22537,15 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24586,29 +22554,24 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -24623,13 +22586,10 @@ class $Float64List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24638,16 +22598,14 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -24655,11 +22613,9 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -24672,13 +22628,10 @@ class $Float64List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24687,11 +22640,9 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'combine',
@@ -24699,26 +22650,20 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.double, []),
+                      BridgeTypeRef(CoreTypes.double),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24727,19 +22672,16 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -24752,16 +22694,12 @@ class $Float64List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24770,11 +22708,9 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -24782,18 +22718,15 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24802,26 +22735,22 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -24829,18 +22758,15 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24849,64 +22775,55 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -24914,18 +22831,15 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24934,33 +22848,29 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -24968,18 +22878,15 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -24988,28 +22895,9 @@ class $Float64List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.double, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'test',
@@ -25017,48 +22905,42 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.double),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.double, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'test',
@@ -25066,48 +22948,42 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.double),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.double, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'test',
@@ -25115,146 +22991,134 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.double),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -25263,56 +23127,46 @@ class $Float64List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -25320,40 +23174,33 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -25361,196 +23208,159 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -25558,18 +23368,15 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -25577,14 +23384,11 @@ class $Float64List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -25592,18 +23396,15 @@ class $Float64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.double, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -25611,356 +23412,268 @@ class $Float64List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.float64List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.double, []),
+                BridgeTypeRef(CoreTypes.double),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.float64List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ),
       ),
     },
@@ -25968,59 +23681,51 @@ class $Float64List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Float64List.new] constructor
@@ -26368,7 +24073,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(double);export=false" + ";types=$_callbackType0",
+          "T Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $double(e), null, 1),
@@ -26401,7 +24107,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -26477,8 +24184,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(double);export=false" +
-              ";types=$_callbackType0",
+          "Iterable<T> Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -26526,7 +24233,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(double);export=false" + ";types=$_callbackType0",
+          "void Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             _callable.call(runtime, null, $double(element), null, 1);
           },
@@ -26551,8 +24259,8 @@ class $Float64List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "double Function(double, double);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "double Function(double, double);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (double value, double element) {
             return _callable
                     .call(runtime, null, $double(value), $double(element), 2)
@@ -26580,7 +24288,8 @@ class $Float64List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, double);export=false" + ";types=$_callbackType1",
+          "T Function(T, double);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, double element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -26615,7 +24324,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -26657,7 +24367,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -26745,7 +24456,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double value) {
             return _callable
                     .call(runtime, null, $double(value), null, 1)
@@ -26811,7 +24523,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double value) {
             return _callable
                     .call(runtime, null, $double(value), null, 1)
@@ -26851,7 +24564,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -26889,7 +24603,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -26927,7 +24642,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -27033,8 +24749,8 @@ class $Float64List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.double);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(double, double);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(double, double);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (double a, double b) {
                   return _callable
                           .call(runtime, null, $double(a), $double(b), 2)
@@ -27090,7 +24806,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -27118,7 +24835,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -27261,7 +24979,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -27288,7 +25007,8 @@ class $Float64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.double);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(double);export=false" + ";types=$_callbackType0",
+          "bool Function(double);export=false"
+          ";types=$_callbackType0",
           (_callable) => (double element) {
             return _callable
                     .call(runtime, null, $double(element), null, 1)
@@ -27538,47 +25258,43 @@ class $Int32List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -27587,31 +25303,25 @@ class $Int32List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -27620,29 +25330,25 @@ class $Int32List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -27652,37 +25358,31 @@ class $Int32List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -27690,16 +25390,14 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -27710,11 +25408,10 @@ class $Int32List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -27723,15 +25420,13 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -27739,16 +25434,15 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -27757,29 +25451,24 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -27794,11 +25483,10 @@ class $Int32List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -27807,16 +25495,14 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -27824,11 +25510,9 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -27841,11 +25525,10 @@ class $Int32List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -27854,34 +25537,28 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -27890,19 +25567,16 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -27915,14 +25589,12 @@ class $Int32List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -27931,11 +25603,9 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -27943,16 +25613,15 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -27961,26 +25630,22 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -27988,16 +25653,15 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -28006,64 +25670,55 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -28071,16 +25726,15 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -28089,33 +25743,29 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -28123,16 +25773,15 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -28141,28 +25790,9 @@ class $Int32List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -28170,46 +25800,40 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -28217,46 +25841,40 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -28264,140 +25882,132 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -28406,56 +26016,46 @@ class $Int32List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -28463,38 +26063,33 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -28502,194 +26097,159 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -28697,16 +26257,15 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -28714,14 +26273,11 @@ class $Int32List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -28729,16 +26285,15 @@ class $Int32List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -28746,356 +26301,268 @@ class $Int32List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int32List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int32List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
@@ -29103,59 +26570,51 @@ class $Int32List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Int32List.new] constructor
@@ -29503,7 +26962,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -29536,7 +26996,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -29610,7 +27071,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -29656,7 +27118,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -29681,8 +27144,8 @@ class $Int32List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -29710,7 +27173,8 @@ class $Int32List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -29745,7 +27209,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -29785,7 +27250,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -29871,7 +27337,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -29935,7 +27402,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -29973,7 +27441,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -30009,7 +27478,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -30045,7 +27515,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -30149,8 +27620,8 @@ class $Int32List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(int, int);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(int, int);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (int a, int b) {
                   return _callable
                           .call(runtime, null, $int(a), $int(b), 2)
@@ -30206,7 +27677,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -30232,7 +27704,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -30373,7 +27846,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -30398,7 +27872,8 @@ class $Int32List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -30646,47 +28121,43 @@ class $Int64List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -30695,31 +28166,25 @@ class $Int64List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -30728,29 +28193,25 @@ class $Int64List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -30760,37 +28221,31 @@ class $Int64List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -30798,16 +28253,14 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -30818,11 +28271,10 @@ class $Int64List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -30831,15 +28283,13 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -30847,16 +28297,15 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -30865,29 +28314,24 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -30902,11 +28346,10 @@ class $Int64List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -30915,16 +28358,14 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -30932,11 +28373,9 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -30949,11 +28388,10 @@ class $Int64List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -30962,34 +28400,28 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -30998,19 +28430,16 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -31023,14 +28452,12 @@ class $Int64List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -31039,11 +28466,9 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -31051,16 +28476,15 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -31069,26 +28493,22 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -31096,16 +28516,15 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -31114,64 +28533,55 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -31179,16 +28589,15 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -31197,33 +28606,29 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -31231,16 +28636,15 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -31249,28 +28653,9 @@ class $Int64List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -31278,46 +28663,40 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -31325,46 +28704,40 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -31372,140 +28745,132 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -31514,56 +28879,46 @@ class $Int64List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -31571,38 +28926,33 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -31610,194 +28960,159 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -31805,16 +29120,15 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -31822,14 +29136,11 @@ class $Int64List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -31837,16 +29148,15 @@ class $Int64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -31854,356 +29164,268 @@ class $Int64List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int64List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.int64List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
@@ -32211,59 +29433,51 @@ class $Int64List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Int64List.new] constructor
@@ -32611,7 +29825,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -32644,7 +29859,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -32718,7 +29934,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -32764,7 +29981,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -32789,8 +30007,8 @@ class $Int64List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -32818,7 +30036,8 @@ class $Int64List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -32853,7 +30072,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -32893,7 +30113,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -32979,7 +30200,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -33043,7 +30265,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -33081,7 +30304,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -33117,7 +30341,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -33153,7 +30378,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -33257,8 +30483,8 @@ class $Int64List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(int, int);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(int, int);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (int a, int b) {
                   return _callable
                           .call(runtime, null, $int(a), $int(b), 2)
@@ -33314,7 +30540,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -33340,7 +30567,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -33481,7 +30709,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -33506,7 +30735,8 @@ class $Int64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -33754,47 +30984,43 @@ class $Uint64List implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
         BridgeTypeRef(CoreTypes.object, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
-        BridgeTypeRef(TypedDataTypes.typedData, []),
+        BridgeTypeRef(TypedDataTypes.typedData),
         BridgeTypeRef(CoreTypes.list, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'length',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
         isFactory: true,
       ),
-
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -33803,31 +31029,25 @@ class $Uint64List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'view': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'buffer',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(TypedDataTypes.byteBuffer, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.byteBuffer)),
               false,
             ),
-
             BridgeParameter(
               'offsetInBytes',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'length',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -33836,29 +31056,25 @@ class $Uint64List implements $Instance {
         ),
         isFactory: true,
       ),
-
       'sublistView': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -33868,37 +31084,31 @@ class $Uint64List implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -33906,16 +31116,14 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -33926,11 +31134,10 @@ class $Uint64List implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -33939,15 +31146,13 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -33955,16 +31160,15 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -33973,29 +31177,24 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -34010,11 +31209,10 @@ class $Uint64List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34023,16 +31221,14 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -34040,11 +31236,9 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -34057,11 +31251,10 @@ class $Uint64List implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34070,34 +31263,28 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34106,19 +31293,16 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -34131,14 +31315,12 @@ class $Uint64List implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34147,11 +31329,9 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -34159,16 +31339,15 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34177,26 +31356,22 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -34204,16 +31379,15 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34222,64 +31396,55 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -34287,16 +31452,15 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34305,33 +31469,29 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -34339,16 +31499,15 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34357,28 +31516,9 @@ class $Uint64List implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -34386,46 +31526,40 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -34433,46 +31567,40 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -34480,140 +31608,132 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sort': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'a',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'b',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -34622,56 +31742,46 @@ class $Uint64List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'shuffle': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'random',
               BridgeTypeAnnotation(
-                BridgeTypeRef(MathTypes.random, []),
+                BridgeTypeRef(MathTypes.random),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'indexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -34679,38 +31789,33 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -34718,194 +31823,159 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lastIndexOf': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'start',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'insert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'element',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'insertAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -34913,16 +31983,15 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34930,14 +31999,11 @@ class $Uint64List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -34945,16 +32011,15 @@ class $Uint64List implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -34962,356 +32027,268 @@ class $Uint64List implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '+': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'sublist': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint64List, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation($type),
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'iterable',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'skipCount',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fillRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'fillValue',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'replaceRange': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'replacements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asMap': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asUnmodifiableView': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint64List, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isAbstract: true,
       ),
     },
     getters: {
       'elementSizeInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'offsetInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'lengthInBytes': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'buffer': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'reversed': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterator, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
@@ -35319,59 +32296,51 @@ class $Uint64List implements $Instance {
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newLength',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     fields: {
       'bytesPerElement': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Uint64List.new] constructor
@@ -35719,7 +32688,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -35752,7 +32722,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -35826,7 +32797,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -35872,7 +32844,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -35897,8 +32870,8 @@ class $Uint64List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -35926,7 +32899,8 @@ class $Uint64List implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -35961,7 +32935,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -36001,7 +32976,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -36087,7 +33063,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -36151,7 +33128,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -36189,7 +33167,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -36225,7 +33204,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -36261,7 +33241,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -36365,8 +33346,8 @@ class $Uint64List implements $Instance {
               final _callbackType1 = runtime.lookupType(CoreTypes.int);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "int Function(int, int);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "int Function(int, int);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (int a, int b) {
                   return _callable
                           .call(runtime, null, $int(a), $int(b), 2)
@@ -36422,7 +33403,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -36448,7 +33430,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -36589,7 +33572,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -36614,7 +33598,8 @@ class $Uint64List implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;

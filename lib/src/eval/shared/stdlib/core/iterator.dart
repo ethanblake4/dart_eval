@@ -86,28 +86,18 @@ class $Iterator$bridge<E> with $Bridge<Iterator<E>> implements Iterator<E> {
     BridgeClassType(
       $type,
       isAbstract: true,
-
       generics: {'E': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'moveNext': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
     },
@@ -115,17 +105,12 @@ class $Iterator$bridge<E> with $Bridge<Iterator<E>> implements Iterator<E> {
       'current': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [Iterator.new] constructor
@@ -168,7 +153,6 @@ class $Iterator<E> implements $Instance {
 
   /// Compile-time type declaration of [$Iterator]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override

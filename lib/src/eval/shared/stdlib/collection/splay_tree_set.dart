@@ -77,9 +77,6 @@ class $SplayTreeSet<E> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      generics: {'E': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(CoreTypes.iterable, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
@@ -94,49 +91,44 @@ class $SplayTreeSet<E> implements $Instance {
           BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
         ]),
       ],
+      generics: {'E': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'key1',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
-
                       BridgeParameter(
                         'key2',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'isValidKey',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -145,7 +137,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -154,13 +145,10 @@ class $SplayTreeSet<E> implements $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
-
       'from': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
@@ -171,43 +159,37 @@ class $SplayTreeSet<E> implements $Instance {
               ),
               false,
             ),
-
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'key1',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
-
                       BridgeParameter(
                         'key2',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'isValidKey',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -216,7 +198,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -227,11 +208,9 @@ class $SplayTreeSet<E> implements $Instance {
         ),
         isFactory: true,
       ),
-
       'of': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
@@ -242,43 +221,37 @@ class $SplayTreeSet<E> implements $Instance {
               ),
               false,
             ),
-
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'key1',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
-
                       BridgeParameter(
                         'key2',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'isValidKey',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -287,7 +260,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -299,30 +271,25 @@ class $SplayTreeSet<E> implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -330,11 +297,9 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
@@ -344,11 +309,9 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
@@ -362,16 +325,14 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'object',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -379,16 +340,14 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'lookup': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E'), nullable: true),
-          namedParams: [],
           params: [
             BridgeParameter(
               'object',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -396,18 +355,16 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'removeAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -417,18 +374,16 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'retainAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -438,11 +393,9 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -450,7 +403,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -459,7 +412,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -468,11 +420,9 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -480,7 +430,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -489,7 +439,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -498,18 +447,16 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'containsAll': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -519,7 +466,6 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'intersection': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -527,14 +473,13 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.set, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -544,7 +489,6 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'union': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -552,7 +496,6 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -566,7 +509,6 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'difference': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -574,14 +516,13 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.set, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -591,15 +532,11 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -607,11 +544,8 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -619,7 +553,6 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -633,20 +566,16 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -657,24 +586,21 @@ class $SplayTreeSet<E> implements $Instance {
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -689,7 +615,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -698,7 +623,6 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -706,7 +630,6 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -714,7 +637,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -723,7 +646,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -732,16 +654,14 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -760,7 +680,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -769,11 +688,9 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -790,7 +707,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -799,11 +715,9 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'combine',
@@ -817,14 +731,12 @@ class $SplayTreeSet<E> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -833,19 +745,16 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -858,14 +767,12 @@ class $SplayTreeSet<E> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -874,11 +781,9 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -886,7 +791,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -895,7 +800,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -904,26 +808,22 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -931,7 +831,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -940,7 +840,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -949,7 +848,6 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -957,17 +855,15 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -975,7 +871,6 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -983,7 +878,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -992,7 +887,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -1001,7 +895,6 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -1009,17 +902,15 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -1027,7 +918,6 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -1035,7 +925,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -1044,7 +934,6 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -1053,26 +942,9 @@ class $SplayTreeSet<E> implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -1080,7 +952,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -1089,35 +961,31 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -1125,7 +993,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -1134,35 +1002,31 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -1170,7 +1034,7 @@ class $SplayTreeSet<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -1179,24 +1043,35 @@ class $SplayTreeSet<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
@@ -1211,63 +1086,41 @@ class $SplayTreeSet<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [SplayTreeSet.new] constructor
@@ -1293,8 +1146,8 @@ class $SplayTreeSet<E> implements $Instance {
                     runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (r is $Value ? r : null)! as EvalCallable,
-                  "int Function(E, E);export=false" +
-                      ";types=$_callbackType0,$_callbackType1",
+                  "int Function(E, E);export=false"
+                  ";types=$_callbackType0,$_callbackType1",
                   (_callable) => (dynamic key1, dynamic key2) {
                     return _callable
                             .call(
@@ -1323,8 +1176,8 @@ class $SplayTreeSet<E> implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (s is $Value ? s : null)! as EvalCallable,
-                  "bool Function(dynamic);export=false" +
-                      ";types=$_callbackType0",
+                  "bool Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic potentialKey) {
                     return _callable
                             .call(
@@ -1371,8 +1224,8 @@ class $SplayTreeSet<E> implements $Instance {
                     runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (s is $Value ? s : null)! as EvalCallable,
-                  "int Function(E, E);export=false" +
-                      ";types=$_callbackType0,$_callbackType1",
+                  "int Function(E, E);export=false"
+                  ";types=$_callbackType0,$_callbackType1",
                   (_callable) => (dynamic key1, dynamic key2) {
                     return _callable
                             .call(
@@ -1401,8 +1254,8 @@ class $SplayTreeSet<E> implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (c is $Value ? c : null)! as EvalCallable,
-                  "bool Function(dynamic);export=false" +
-                      ";types=$_callbackType0",
+                  "bool Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic potentialKey) {
                     return _callable
                             .call(
@@ -1449,8 +1302,8 @@ class $SplayTreeSet<E> implements $Instance {
                     runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (s is $Value ? s : null)! as EvalCallable,
-                  "int Function(E, E);export=false" +
-                      ";types=$_callbackType0,$_callbackType1",
+                  "int Function(E, E);export=false"
+                  ";types=$_callbackType0,$_callbackType1",
                   (_callable) => (dynamic key1, dynamic key2) {
                     return _callable
                             .call(
@@ -1479,8 +1332,8 @@ class $SplayTreeSet<E> implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (c is $Value ? c : null)! as EvalCallable,
-                  "bool Function(dynamic);export=false" +
-                      ";types=$_callbackType0",
+                  "bool Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic potentialKey) {
                     return _callable
                             .call(
@@ -1803,7 +1656,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -1842,7 +1696,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2066,7 +1921,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(E);export=false" + ";types=$_callbackType0",
+          "T Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic e) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -2111,7 +1967,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2166,7 +2023,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(E);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2211,7 +2069,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(E);export=false" + ";types=$_callbackType0",
+          "void Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             _callable.call(
               runtime,
@@ -2250,8 +2109,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "E Function(E, E);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "E Function(E, E);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic value, dynamic element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -2297,7 +2156,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, E);export=false" + ";types=$_callbackType1",
+          "T Function(T, E);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, dynamic element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -2338,7 +2198,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2392,7 +2253,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2460,7 +2322,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return _callable
                     .call(
@@ -2544,7 +2407,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return _callable
                     .call(
@@ -2599,7 +2463,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2653,7 +2518,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2707,7 +2573,8 @@ class $SplayTreeSet<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(

@@ -84,39 +84,31 @@ class $StringBuffer$bridge extends StringBuffer with $Bridge<StringBuffer> {
 
   /// Compile-time class declaration of [$StringBuffer]
   static const $declaration = BridgeClassDef(
-    BridgeClassType(
-      $type,
-
-      $implements: [BridgeTypeRef(CoreTypes.stringSink, [])],
-    ),
+    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.stringSink)]),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'content',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'write': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'object',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -124,11 +116,9 @@ class $StringBuffer$bridge extends StringBuffer with $Bridge<StringBuffer> {
           ],
         ),
       ),
-
       'writeAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'objects',
@@ -139,26 +129,23 @@ class $StringBuffer$bridge extends StringBuffer with $Bridge<StringBuffer> {
               ),
               false,
             ),
-
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'writeln': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'obj',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               true,
@@ -167,66 +154,48 @@ class $StringBuffer$bridge extends StringBuffer with $Bridge<StringBuffer> {
           ],
         ),
       ),
-
       'writeCharCode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'charCode',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'toString': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
     getters: {
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [StringBuffer.new] constructor
@@ -413,12 +382,14 @@ class $StringBuffer$bridge extends StringBuffer with $Bridge<StringBuffer> {
 
 /// dart_eval lightweight wrapper binding for [StringBuffer]
 class $StringBuffer implements $Instance {
+  /// Compile-time declaration shared with the bridge binding.
+  static const $declaration = $StringBuffer$bridge.$declaration;
+
   /// Compile-time type specification of [$StringBuffer]
   static const $spec = BridgeTypeSpec('dart:core', 'StringBuffer');
 
   /// Compile-time type declaration of [$StringBuffer]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override

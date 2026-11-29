@@ -35,24 +35,21 @@ class $atan2Fn {
     'dart:math',
     'atan2',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'a',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
-
         BridgeParameter(
           'b',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -80,24 +77,21 @@ class $powFn {
     'dart:math',
     'pow',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
       params: [
         BridgeParameter(
           'x',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
-
         BridgeParameter(
           'exponent',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -125,18 +119,16 @@ class $sinFn {
     'dart:math',
     'sin',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'radians',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -164,18 +156,16 @@ class $cosFn {
     'dart:math',
     'cos',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'radians',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -203,18 +193,16 @@ class $tanFn {
     'dart:math',
     'tan',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'radians',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -242,18 +230,16 @@ class $acosFn {
     'dart:math',
     'acos',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'x',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -281,18 +267,16 @@ class $asinFn {
     'dart:math',
     'asin',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'x',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -320,18 +304,16 @@ class $atanFn {
     'dart:math',
     'atan',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'x',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -359,18 +341,16 @@ class $sqrtFn {
     'dart:math',
     'sqrt',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'x',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -398,18 +378,16 @@ class $expFn {
     'dart:math',
     'exp',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'x',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -437,18 +415,16 @@ class $logFn {
     'dart:math',
     'log',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
       params: [
         BridgeParameter(
           'x',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,

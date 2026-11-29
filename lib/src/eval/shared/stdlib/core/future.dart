@@ -826,7 +826,6 @@ class $Future<T> implements Future<T>, $Instance {
   Future<T> whenComplete(FutureOr<void> Function() action) =>
       $value.whenComplete(action);
 
-  @override
   void ignore() => $value.ignore();
 }
 

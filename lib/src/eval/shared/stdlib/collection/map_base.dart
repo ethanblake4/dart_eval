@@ -76,53 +76,41 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-      isMixinClass: true,
-
-      generics: {'K': BridgeGenericParam(), 'V': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(CoreTypes.map, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
           BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
         ]),
       ],
+      isAbstract: true,
+      isMixinClass: true,
+      generics: {'K': BridgeGenericParam(), 'V': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RK': BridgeGenericParam(), 'RV': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RK')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RV')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RK': BridgeGenericParam(), 'RV': BridgeGenericParam()},
         ),
       ),
-
       'containsValue': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -130,16 +118,14 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
           ],
         ),
       ),
-
       'containsKey': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -147,37 +133,31 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
           ],
         ),
       ),
-
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V'), nullable: true),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
               false,
             ),
-
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
@@ -185,20 +165,17 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'K2': BridgeGenericParam(), 'V2': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('K2')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('V2')),
             ]),
           ),
-          namedParams: [],
+          generics: {'K2': BridgeGenericParam(), 'V2': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'transform',
@@ -217,14 +194,12 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -233,11 +208,9 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
           ],
         ),
       ),
-
       'addEntries': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'newEntries',
@@ -256,10 +229,34 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
           ],
         ),
       ),
-
       'update': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+          params: [
+            BridgeParameter(
+              'key',
+              BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
+              false,
+            ),
+            BridgeParameter(
+              'update',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+                    params: [
+                      BridgeParameter(
+                        'value',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+                        false,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'ifAbsent',
@@ -267,8 +264,6 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -276,40 +271,11 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'key',
-              BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
-              false,
-            ),
-
-            BridgeParameter(
-              'update',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-                    params: [
-                      BridgeParameter(
-                        'value',
-                        BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-                        false,
-                      ),
-                    ],
-                    namedParams: [],
-                  ),
-                ),
-              ),
-              false,
-            ),
-          ],
         ),
       ),
-
       'updateAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'update',
@@ -323,14 +289,12 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -339,11 +303,9 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
           ],
         ),
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -351,7 +313,7 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -359,14 +321,12 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -375,26 +335,21 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
           ],
         ),
       ),
-
       'putIfAbsent': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
               false,
             ),
-
             BridgeParameter(
               'ifAbsent',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -403,11 +358,9 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
           ],
         ),
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -422,40 +375,31 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
           ],
         ),
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V'), nullable: true),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -471,14 +415,12 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -487,22 +429,20 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
           ],
         ),
       ),
-
       'mapToString': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'm',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.map, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -511,7 +451,6 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
@@ -528,11 +467,8 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'keys': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -540,13 +476,9 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'values': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -554,39 +486,26 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [MapBase.new] constructor
@@ -728,8 +647,8 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "MapEntry<K2, V2> Function(K, V);export=true" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "MapEntry<K2, V2> Function(K, V);export=true"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic key, dynamic value) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -785,7 +704,8 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (s as $Value?)! as EvalCallable,
-                "V Function(V);export=true" + ";types=$_callbackType0",
+                "V Function(V);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic value) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -850,8 +770,8 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "V Function(K, V);export=true" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "V Function(K, V);export=true"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic key, dynamic value) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -895,8 +815,8 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(K, V);export=true" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "bool Function(K, V);export=true"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic key, dynamic value) {
                   return _callable
                           .call(
@@ -964,8 +884,8 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "void Function(K, V);export=true" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "void Function(K, V);export=true"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic key, dynamic value) {
                   _callable.call(
                     runtime,
@@ -1226,12 +1146,14 @@ class $MapBase$bridge<K, V> extends MapBase<K, V> with $Bridge<MapBase<K, V>> {
 
 /// dart_eval lightweight wrapper binding for [MapBase]
 class $MapBase<K, V> implements $Instance {
+  /// Compile-time declaration shared with the bridge binding.
+  static const $declaration = $MapBase$bridge.$declaration;
+
   /// Compile-time type specification of [$MapBase]
   static const $spec = BridgeTypeSpec('dart:collection', 'MapBase');
 
   /// Compile-time type declaration of [$MapBase]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override
@@ -1489,8 +1411,8 @@ class $MapBase<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "MapEntry<K2, V2> Function(K, V);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "MapEntry<K2, V2> Function(K, V);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic key, dynamic value) {
             return _callable
                     .call(
@@ -1559,7 +1481,8 @@ class $MapBase<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "V Function(V);export=false" + ";types=$_callbackType0",
+          "V Function(V);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1626,8 +1549,8 @@ class $MapBase<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "V Function(K, V);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "V Function(K, V);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic key, dynamic value) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1673,8 +1596,8 @@ class $MapBase<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(K, V);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "bool Function(K, V);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic key, dynamic value) {
             return _callable
                     .call(
@@ -1794,8 +1717,8 @@ class $MapBase<K, V> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(K, V);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "void Function(K, V);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic key, dynamic value) {
             _callable.call(
               runtime,

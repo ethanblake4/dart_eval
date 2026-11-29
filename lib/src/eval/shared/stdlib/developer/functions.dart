@@ -37,76 +37,60 @@ class $logFn {
     'log',
     BridgeFunctionDef(
       returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
+      params: [
+        BridgeParameter(
+          'message',
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          false,
+        ),
+      ],
       namedParams: [
         BridgeParameter(
           'time',
           BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.dateTime, []),
+            BridgeTypeRef(CoreTypes.dateTime),
             nullable: true,
           ),
           true,
         ),
-
         BridgeParameter(
           'sequenceNumber',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.int, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int), nullable: true),
           true,
         ),
-
         BridgeParameter(
           'level',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           true,
           defaultValueSource: "0",
         ),
-
         BridgeParameter(
           'name',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           true,
           defaultValueSource: "''",
         ),
-
         BridgeParameter(
           'zone',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(AsyncTypes.zone, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(AsyncTypes.zone), nullable: true),
           true,
         ),
-
         BridgeParameter(
           'error',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
           true,
         ),
-
         BridgeParameter(
           'stackTrace',
           BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stackTrace, []),
+            BridgeTypeRef(CoreTypes.stackTrace),
             nullable: true,
           ),
           true,
-        ),
-      ],
-      params: [
-        BridgeParameter(
-          'message',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -152,21 +136,12 @@ class $postEventFn {
     'postEvent',
     BridgeFunctionDef(
       returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-      namedParams: [
-        BridgeParameter(
-          'stream',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          true,
-          defaultValueSource: "'Extension'",
-        ),
-      ],
       params: [
         BridgeParameter(
           'eventKind',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           false,
         ),
-
         BridgeParameter(
           'eventData',
           BridgeTypeAnnotation(
@@ -178,9 +153,16 @@ class $postEventFn {
           false,
         ),
       ],
+      namedParams: [
+        BridgeParameter(
+          'stream',
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          true,
+          defaultValueSource: "'Extension'",
+        ),
+      ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,

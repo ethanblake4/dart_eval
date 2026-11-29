@@ -23,6 +23,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -41,12 +42,15 @@ import 'package:dart_eval/stdlib/core.dart'
         $StringConversionSink,
         $ClosableStringSink,
         $LineSplitter;
+import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
+import 'package:dart_eval/src/eval/runtime/runtime.dart';
 import 'package:dart_eval/stdlib/async.dart'
     hide
         $Converter,
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -65,13 +69,10 @@ import 'package:dart_eval/stdlib/async.dart'
         $StringConversionSink,
         $ClosableStringSink,
         $LineSplitter;
-import 'package:dart_eval/src/eval/runtime/runtime.dart';
 
 import './converter.dart';
-
-import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
-
 import './string_conversion_sink.dart';
+import 'json_hooks.dart' as hooks;
 
 /// dart_eval wrapper binding for [HtmlEscapeMode]
 class $HtmlEscapeMode implements $Instance {
@@ -129,91 +130,61 @@ class $HtmlEscapeMode implements $Instance {
           namedParams: [
             BridgeParameter(
               'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"custom\"",
             ),
-
             BridgeParameter(
               'escapeLtGt',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
-
             BridgeParameter(
               'escapeQuot',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
-
             BridgeParameter(
               'escapeApos',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
-
             BridgeParameter(
               'escapeSlash',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'escapeLtGt': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
       'escapeQuot': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
       'escapeApos': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
       'escapeSlash': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
-      'unknown': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.htmlEscapeMode, [])),
-        isStatic: true,
-      ),
-
-      'attribute': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.htmlEscapeMode, [])),
-        isStatic: true,
-      ),
-
+      'unknown': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
+      'attribute': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
       'sqAttribute': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.htmlEscapeMode, [])),
+        BridgeTypeAnnotation($type),
         isStatic: true,
       ),
-
-      'element': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.htmlEscapeMode, [])),
-        isStatic: true,
-      ),
+      'element': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [HtmlEscapeMode.new] constructor
@@ -333,19 +304,18 @@ class $HtmlEscape implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.converter, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformer, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
       ],
     ),
@@ -353,37 +323,31 @@ class $HtmlEscape implements $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'mode',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(ConvertTypes.htmlEscapeMode, []),
-              ),
+              BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.htmlEscapeMode)),
               true,
               defaultValueSource: "HtmlEscapeMode.unknown",
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
               false,
@@ -391,51 +355,44 @@ class $HtmlEscape implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'text',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'TT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
             ]),
           ),
-          namedParams: [],
+          generics: {'TT': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(ConvertTypes.converter, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
                 ]),
               ),
@@ -444,19 +401,17 @@ class $HtmlEscape implements $Instance {
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.stringConversionSink, []),
+            BridgeTypeRef(ConvertTypes.stringConversionSink),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.sink, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
               false,
@@ -465,16 +420,13 @@ class $HtmlEscape implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
       'mode': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.htmlEscapeMode, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.htmlEscapeMode)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [HtmlEscape.new] constructor
@@ -535,7 +487,23 @@ class $HtmlEscape implements $Instance {
     Object? c,
   ) {
     final self = target! as $HtmlEscape;
-    final result = self.$value.bind((r as $Value?)!.$value);
+    final result = self.$value.bind(
+      (() {
+        final streamPayloadType = runtime.lookupType(CoreTypes.string);
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<String>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) =>
+                    TypedInterop.exportExternal(payload, runtime: runtime)
+                        as String,
+              ),
+            )
+            .cast<String>();
+      })(),
+    );
     return $Stream.wrap(
       result.map((e) => $String(e)),
       runtime: runtime,

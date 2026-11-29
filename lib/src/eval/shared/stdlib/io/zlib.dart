@@ -22,6 +22,7 @@ import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
 import 'package:dart_eval/stdlib/core.dart'
     hide
         $Platform,
+        $Link,
         $SocketException,
         $HttpException,
         $OSError,
@@ -31,7 +32,8 @@ import 'package:dart_eval/stdlib/core.dart'
         $ZLibCodec,
         $GZipCodec,
         $ZLibEncoder,
-        $ZLibDecoder;
+        $ZLibDecoder,
+        $FileSystemException;
 
 import '../convert/codec.dart';
 
@@ -39,6 +41,7 @@ import 'package:dart_eval/src/eval/runtime/runtime.dart';
 import 'package:dart_eval/stdlib/async.dart'
     hide
         $Platform,
+        $Link,
         $SocketException,
         $HttpException,
         $OSError,
@@ -48,7 +51,8 @@ import 'package:dart_eval/stdlib/async.dart'
         $ZLibCodec,
         $GZipCodec,
         $ZLibEncoder,
-        $ZLibDecoder;
+        $ZLibDecoder,
+        $FileSystemException;
 
 import '../convert/converter.dart';
 import '../convert/byte_conversion.dart';
@@ -79,17 +83,16 @@ class $ZLibCodec implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.codec, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
@@ -102,78 +105,68 @@ class $ZLibCodec implements $Instance {
           namedParams: [
             BridgeParameter(
               'level',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultLevel",
             ),
-
             BridgeParameter(
               'windowBits',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultWindowBits",
             ),
-
             BridgeParameter(
               'memLevel',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultMemLevel",
             ),
-
             BridgeParameter(
               'strategy',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.strategyDefault",
             ),
-
             BridgeParameter(
               'dictionary',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'raw',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
-
             BridgeParameter(
               'gzip',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'encode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'input',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -181,21 +174,19 @@ class $ZLibCodec implements $Instance {
           ],
         ),
       ),
-
       'decode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'encoded',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -203,21 +194,19 @@ class $ZLibCodec implements $Instance {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -225,7 +214,7 @@ class $ZLibCodec implements $Instance {
                 BridgeTypeRef(ConvertTypes.codec, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
@@ -240,85 +229,63 @@ class $ZLibCodec implements $Instance {
     getters: {
       'encoder': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.zLibEncoder, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.zLibEncoder)),
         ),
       ),
-
       'decoder': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.zLibDecoder, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.zLibDecoder)),
         ),
       ),
-
       'inverted': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
     fields: {
       'gzip': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
       'level': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'memLevel': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'strategy': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'windowBits': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'raw': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
       'dictionary': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef(CoreTypes.list, [
-            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           ]),
           nullable: true,
         ),
-        isStatic: false,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [ZLibCodec.new] constructor
@@ -512,17 +479,16 @@ class $GZipCodec implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.codec, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
@@ -535,78 +501,68 @@ class $GZipCodec implements $Instance {
           namedParams: [
             BridgeParameter(
               'level',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultLevel",
             ),
-
             BridgeParameter(
               'windowBits',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultWindowBits",
             ),
-
             BridgeParameter(
               'memLevel',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultMemLevel",
             ),
-
             BridgeParameter(
               'strategy',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.strategyDefault",
             ),
-
             BridgeParameter(
               'dictionary',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'raw',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
-
             BridgeParameter(
               'gzip',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'encode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'input',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -614,21 +570,19 @@ class $GZipCodec implements $Instance {
           ],
         ),
       ),
-
       'decode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'encoded',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -636,21 +590,19 @@ class $GZipCodec implements $Instance {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -658,7 +610,7 @@ class $GZipCodec implements $Instance {
                 BridgeTypeRef(ConvertTypes.codec, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
@@ -673,85 +625,63 @@ class $GZipCodec implements $Instance {
     getters: {
       'encoder': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.zLibEncoder, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.zLibEncoder)),
         ),
       ),
-
       'decoder': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.zLibDecoder, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.zLibDecoder)),
         ),
       ),
-
       'inverted': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
     fields: {
       'gzip': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
       'level': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'memLevel': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'strategy': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'windowBits': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'dictionary': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef(CoreTypes.list, [
-            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           ]),
           nullable: true,
         ),
-        isStatic: false,
       ),
-
       'raw': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [GZipCodec.new] constructor
@@ -945,41 +875,40 @@ class $ZLibEncoder implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.converter, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformer, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
@@ -992,84 +921,74 @@ class $ZLibEncoder implements $Instance {
           namedParams: [
             BridgeParameter(
               'gzip',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
-
             BridgeParameter(
               'level',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultLevel",
             ),
-
             BridgeParameter(
               'windowBits',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultWindowBits",
             ),
-
             BridgeParameter(
               'memLevel',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultMemLevel",
             ),
-
             BridgeParameter(
               'strategy',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.strategyDefault",
             ),
-
             BridgeParameter(
               'dictionary',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'raw',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -1079,35 +998,30 @@ class $ZLibEncoder implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'bytes',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -1115,21 +1029,19 @@ class $ZLibEncoder implements $Instance {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'TT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
             ]),
           ),
-          namedParams: [],
+          generics: {'TT': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -1137,7 +1049,7 @@ class $ZLibEncoder implements $Instance {
                 BridgeTypeRef(ConvertTypes.converter, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
@@ -1148,13 +1060,11 @@ class $ZLibEncoder implements $Instance {
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.byteConversionSink, []),
+            BridgeTypeRef(ConvertTypes.byteConversionSink),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
@@ -1162,7 +1072,7 @@ class $ZLibEncoder implements $Instance {
                 BridgeTypeRef(CoreTypes.sink, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -1173,51 +1083,36 @@ class $ZLibEncoder implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
       'gzip': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
       'level': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'memLevel': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'strategy': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'windowBits': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'dictionary': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef(CoreTypes.list, [
-            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           ]),
           nullable: true,
         ),
-        isStatic: false,
       ),
-
       'raw': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [ZLibEncoder.new] constructor
@@ -1326,7 +1221,30 @@ class $ZLibEncoder implements $Instance {
     Object? c,
   ) {
     final self = target! as $ZLibEncoder;
-    final result = self.$value.bind((r as $Value?)!.$value);
+    final result = self.$value.bind(
+      (() {
+        final streamPayloadType = runtime.internParameterizedType(
+          CoreTypes.list,
+          [runtime.lookupType(CoreTypes.int)],
+        );
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<List<int>>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) => TypedInterop.exportStreamList<int>(
+                  payload,
+                  runtime,
+                  (element) =>
+                      TypedInterop.exportExternal(element, runtime: runtime)
+                          as int,
+                ),
+              ),
+            )
+            .cast<List<int>>();
+      })(),
+    );
     return $Stream.wrap(
       result.map(
         (e) => $List.view(
@@ -1453,41 +1371,40 @@ class $ZLibDecoder implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.converter, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformer, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
@@ -1500,63 +1417,56 @@ class $ZLibDecoder implements $Instance {
           namedParams: [
             BridgeParameter(
               'gzip',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
-
             BridgeParameter(
               'windowBits',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "ZLibOption.defaultWindowBits",
             ),
-
             BridgeParameter(
               'dictionary',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'raw',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -1566,35 +1476,30 @@ class $ZLibDecoder implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'bytes',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -1602,21 +1507,19 @@ class $ZLibDecoder implements $Instance {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'TT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
             ]),
           ),
-          namedParams: [],
+          generics: {'TT': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -1624,7 +1527,7 @@ class $ZLibDecoder implements $Instance {
                 BridgeTypeRef(ConvertTypes.converter, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
@@ -1635,13 +1538,11 @@ class $ZLibDecoder implements $Instance {
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.byteConversionSink, []),
+            BridgeTypeRef(ConvertTypes.byteConversionSink),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
@@ -1649,7 +1550,7 @@ class $ZLibDecoder implements $Instance {
                 BridgeTypeRef(CoreTypes.sink, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -1660,36 +1561,27 @@ class $ZLibDecoder implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
       'gzip': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
-
       'windowBits': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
-
       'dictionary': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef(CoreTypes.list, [
-            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           ]),
           nullable: true,
         ),
-        isStatic: false,
       ),
-
       'raw': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [ZLibDecoder.new] constructor
@@ -1777,7 +1669,30 @@ class $ZLibDecoder implements $Instance {
     Object? c,
   ) {
     final self = target! as $ZLibDecoder;
-    final result = self.$value.bind((r as $Value?)!.$value);
+    final result = self.$value.bind(
+      (() {
+        final streamPayloadType = runtime.internParameterizedType(
+          CoreTypes.list,
+          [runtime.lookupType(CoreTypes.int)],
+        );
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<List<int>>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) => TypedInterop.exportStreamList<int>(
+                  payload,
+                  runtime,
+                  (element) =>
+                      TypedInterop.exportExternal(element, runtime: runtime)
+                          as int,
+                ),
+              ),
+            )
+            .cast<List<int>>();
+      })(),
+    );
     return $Stream.wrap(
       result.map(
         (e) => $List.view(

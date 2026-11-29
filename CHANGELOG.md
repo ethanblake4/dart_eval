@@ -4,9 +4,11 @@ Introducing dart_eval v1, built on [control_flow_graph](https://pub.dev/packages
 and a typed-register bytecode runtime. Features and improvements:
 - Up to 20x performance uplift, now approximately matching Python 3.13
   on most tests.
-- 100% pass rate on the Dart SDK language tests, with added support for
+- Expanded Dart language support, tested against the Dart SDK language suite.
+  The [test harness](test/sdk_language/README.md) skips negative tests and
+  cases outside its supported scope. Added support includes
   extension methods, mixins, typedefs, generic classes and functions,
-  enhanced enums, late initisalization, and full support for switch expressions,
+  enhanced enums, late initialization, and support for switch expressions,
   records, and patterns, plus hundreds of targeted fixes.
 - Standard library bindings built directly from the Dart SDK sources
   for fast updates and correctness.

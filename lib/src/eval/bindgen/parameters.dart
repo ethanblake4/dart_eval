@@ -64,6 +64,7 @@ String argumentAccessor(
   bool isBridgeMethod = false,
   bool exportValues = false,
   String? argumentSource,
+  bool argumentSourceIsNullable = true,
   String? primitiveSource,
   BindgenParamConfig? paramConfig,
   bool includeNamedLabel = true,
@@ -111,7 +112,8 @@ String argumentAccessor(
   if (type.isDartCoreFunction || type is FunctionType) {
     if (type.nullabilitySuffix == NullabilitySuffix.question) {
       ctx.imports.add('package:dart_eval/stdlib/core.dart');
-      paramBuffer.write('$source == null || $source is \$null ? null : ');
+      if (argumentSourceIsNullable) paramBuffer.write('$source == null || ');
+      paramBuffer.write('$source is \$null ? null : ');
     }
     final signature = type is FunctionType
         ? type.getDisplayString().replaceFirst(RegExp(r'\?$'), '')
@@ -163,8 +165,8 @@ String argumentAccessor(
       if (callbackReturnType != null) '\$_callbackReturnType',
     ].join(',');
     paramBuffer.write(
-      'runtime.cachedCallback($source! as EvalCallable, '
-      '${jsonEncode('$signature;export=$exportValues')}${witnessKey.isEmpty ? '' : ' + ";types=$witnessKey"'}, (_callable) => ',
+      'runtime.cachedCallback($source${argumentSourceIsNullable ? '!' : ''} as EvalCallable, '
+      '${jsonEncode('$signature;export=$exportValues')}${witnessKey.isEmpty ? '' : ' ";types=$witnessKey"'}, (_callable) => ',
     );
     if (type is FunctionType) {
       if (type.typeParameters.isNotEmpty) {

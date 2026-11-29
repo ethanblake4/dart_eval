@@ -20,6 +20,7 @@ import 'dart:io';
 import 'package:dart_eval/stdlib/core.dart'
     hide
         $Platform,
+        $Link,
         $SocketException,
         $HttpException,
         $OSError,
@@ -29,7 +30,8 @@ import 'package:dart_eval/stdlib/core.dart'
         $ZLibCodec,
         $GZipCodec,
         $ZLibEncoder,
-        $ZLibDecoder;
+        $ZLibDecoder,
+        $FileSystemException;
 import 'package:dart_eval/src/eval/utils/wrap_helper.dart';
 
 import '../core/uri.dart';
@@ -183,173 +185,123 @@ class $Platform implements $Instance {
     BridgeClassType($type, isAbstract: true),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
-    methods: {},
     getters: {
       'localeName': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isStatic: true,
       ),
-
       'environment': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isStatic: true,
       ),
-
       'executable': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isStatic: true,
       ),
-
       'resolvedExecutable': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isStatic: true,
       ),
-
       'script': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri)),
         ),
-
         isStatic: true,
       ),
-
       'executableArguments': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isStatic: true,
       ),
-
       'packageConfig': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.string, []),
+            BridgeTypeRef(CoreTypes.string),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isStatic: true,
       ),
-
       'lineTerminator': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
-
         isStatic: true,
       ),
     },
-    setters: {},
     fields: {
       'numberOfProcessors': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'pathSeparator': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'operatingSystem': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'operatingSystemVersion': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'localHostname': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'version': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         isStatic: true,
       ),
-
       'isLinux': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         isStatic: true,
       ),
-
       'isMacOS': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         isStatic: true,
       ),
-
       'isWindows': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         isStatic: true,
       ),
-
       'isAndroid': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         isStatic: true,
       ),
-
       'isIOS': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         isStatic: true,
       ),
-
       'isFuchsia': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         isStatic: true,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Platform.numberOfProcessors] getter

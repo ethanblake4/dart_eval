@@ -66,62 +66,42 @@ class $TimeoutException implements TimeoutException, $Instance {
 
   /// Compile-time class declaration of [$TimeoutException]
   static const $declaration = BridgeClassDef(
-    BridgeClassType(
-      $type,
-
-      $implements: [BridgeTypeRef(CoreTypes.exception, [])],
-    ),
+    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.exception)]),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               false,
             ),
-
             BridgeParameter(
               'duration',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.duration, []),
+                BridgeTypeRef(CoreTypes.duration),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.string, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string), nullable: true),
       ),
-
       'duration': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.duration, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [TimeoutException.new] constructor
@@ -206,67 +186,54 @@ class $AsyncError implements $Instance {
 
   /// Compile-time class declaration of [$AsyncError]
   static const $declaration = BridgeClassDef(
-    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.error, [])]),
+    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.error)]),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'error',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'stackTrace',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stackTrace, []),
+                BridgeTypeRef(CoreTypes.stackTrace),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'defaultStackTrace': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stackTrace, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace)),
           params: [
             BridgeParameter(
               'error',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
       'error': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
       ),
-
       'stackTrace': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [AsyncError.new] constructor

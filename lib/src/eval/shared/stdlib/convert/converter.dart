@@ -17,12 +17,15 @@ import 'package:dart_eval/dart_eval_bridge.dart';
 
 import 'dart:convert';
 
+import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
+import 'package:dart_eval/src/eval/runtime/runtime.dart';
 import 'package:dart_eval/stdlib/async.dart'
     hide
         $Converter,
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -41,8 +44,6 @@ import 'package:dart_eval/stdlib/async.dart'
         $StringConversionSink,
         $ClosableStringSink,
         $LineSplitter;
-import 'package:dart_eval/src/eval/runtime/runtime.dart';
-import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
 
 import '../core/sink.dart';
 
@@ -52,6 +53,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -70,6 +72,8 @@ import 'package:dart_eval/stdlib/core.dart'
         $StringConversionSink,
         $ClosableStringSink,
         $LineSplitter;
+
+import 'json_hooks.dart' as hooks;
 
 /// dart_eval bridge binding for [Converter]
 class $Converter$bridge<S, T> extends Converter<S, T>
@@ -108,11 +112,6 @@ class $Converter$bridge<S, T> extends Converter<S, T>
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-      isMixinClass: true,
-
-      generics: {'S': BridgeGenericParam(), 'T': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
@@ -123,32 +122,28 @@ class $Converter$bridge<S, T> extends Converter<S, T>
           BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
         ]),
       ],
+      isAbstract: true,
+      isMixinClass: true,
+      generics: {'S': BridgeGenericParam(), 'T': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                 ]),
               ),
@@ -157,36 +152,31 @@ class $Converter$bridge<S, T> extends Converter<S, T>
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'castFrom': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {
-            'SS': BridgeGenericParam(),
-            'ST': BridgeGenericParam(),
-            'TS': BridgeGenericParam(),
-            'TT': BridgeGenericParam(),
-          },
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('TS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
             ]),
           ),
-          namedParams: [],
+          generics: {
+            'SS': BridgeGenericParam(),
+            'ST': BridgeGenericParam(),
+            'TS': BridgeGenericParam(),
+            'TT': BridgeGenericParam(),
+          },
           params: [
             BridgeParameter(
               'source',
@@ -200,14 +190,11 @@ class $Converter$bridge<S, T> extends Converter<S, T>
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'input',
@@ -216,20 +203,17 @@ class $Converter$bridge<S, T> extends Converter<S, T>
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'TT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
             ]),
           ),
-          namedParams: [],
+          generics: {'TT': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -244,7 +228,6 @@ class $Converter$bridge<S, T> extends Converter<S, T>
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -252,7 +235,6 @@ class $Converter$bridge<S, T> extends Converter<S, T>
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
@@ -267,11 +249,8 @@ class $Converter$bridge<S, T> extends Converter<S, T>
         ),
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [Converter.new] constructor
@@ -291,7 +270,32 @@ class $Converter$bridge<S, T> extends Converter<S, T>
     switch (identifier) {
       case 'bind':
         return $Function((runtime, target, r, s, c) {
-          final result = super.bind((r as $Value?)!.$value);
+          final result = super.bind(
+            (() {
+              final streamPayloadType =
+                  runtime.runtimeTypeArgumentAt(
+                    Runtime.bridgeData[this]!.$runtimeType,
+                    0,
+                  ) ??
+                  runtime.lookupType(CoreTypes.dynamic);
+              return TypedInterop.stream(
+                    (r as $Value?),
+                    runtime,
+                    exportErrors: true,
+                  )
+                  .map(
+                    (value) => TypedInterop.exportStreamPayload<S>(
+                      value,
+                      runtime,
+                      streamPayloadType,
+                      (payload) =>
+                          TypedInterop.exportExternal(payload, runtime: runtime)
+                              as S,
+                    ),
+                  )
+                  .cast<S>();
+            })(),
+          );
           return $Stream.wrap(
             result.map(
               (e) => (e is List || e is Map || e is Set
@@ -386,12 +390,14 @@ class $Converter$bridge<S, T> extends Converter<S, T>
 
 /// dart_eval lightweight wrapper binding for [Converter]
 class $Converter<S, T> implements $Instance {
+  /// Compile-time declaration shared with the bridge binding.
+  static const $declaration = $Converter$bridge.$declaration;
+
   /// Compile-time type specification of [$Converter]
   static const $spec = BridgeTypeSpec('dart:convert', 'Converter');
 
   /// Compile-time type declaration of [$Converter]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override
@@ -441,7 +447,25 @@ class $Converter<S, T> implements $Instance {
     Object? c,
   ) {
     final self = target! as $Converter;
-    final result = self.$value.bind((r as $Value?)!.$value);
+    final result = self.$value.bind(
+      (() {
+        final streamPayloadType =
+            runtime.runtimeTypeArgumentAt(self.$getRuntimeType(runtime), 0) ??
+            runtime.lookupType(CoreTypes.dynamic);
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<dynamic>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) =>
+                    TypedInterop.exportExternal(payload, runtime: runtime)
+                        as dynamic,
+              ),
+            )
+            .cast<dynamic>();
+      })(),
+    );
     return $Stream.wrap(
       result.map(
         (e) => (e is List || e is Map || e is Set

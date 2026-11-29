@@ -78,6 +78,29 @@ Widget ignored(int count) => Widget(count);
 
 void main() {
   group('BindgenConfig', () {
+    test(
+      'SDK callback types use the public library that exports them',
+      () async {
+        final config = BindgenConfig.parse('''
+libraries:
+  - uri: dart:collection
+    classes:
+      DoubleLinkedQueue:
+        file: queue.dart
+''')..resolveDefaults();
+        final library = config.libraries.single;
+        final files = await Bindgen().parseLibrary(
+          library.uri,
+          config,
+          library,
+        );
+        final source = files['queue.dart']!;
+        expect(source, contains("import 'dart:collection';"));
+        expect(source, contains('DoubleLinkedQueueEntry<dynamic>'));
+        expect(source, isNot(contains("import 'dart:_")));
+      },
+    );
+
     test('parses YAML sidecar', () {
       final config = BindgenConfig.parse(_widgetYaml)..resolveDefaults();
       final lib = config.libraries.single;

@@ -108,28 +108,18 @@ class $JsonEncoder implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.converter, [
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformer, [
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
       ],
     ),
@@ -137,7 +127,6 @@ class $JsonEncoder implements $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'toEncodable',
@@ -145,7 +134,7 @@ class $JsonEncoder implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     params: [
@@ -155,7 +144,6 @@ class $JsonEncoder implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -164,30 +152,26 @@ class $JsonEncoder implements $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
-
       'withIndent': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'indent',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               false,
             ),
-
             BridgeParameter(
               'toEncodable',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     params: [
@@ -197,7 +181,6 @@ class $JsonEncoder implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -206,26 +189,23 @@ class $JsonEncoder implements $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -235,30 +215,25 @@ class $JsonEncoder implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'object',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -266,26 +241,24 @@ class $JsonEncoder implements $Instance {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(ConvertTypes.converter, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                 ]),
               ),
@@ -294,24 +267,22 @@ class $JsonEncoder implements $Instance {
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.chunkedConversionSink, [
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.sink, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
               false,
@@ -320,19 +291,13 @@ class $JsonEncoder implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
       'indent': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.string, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [JsonEncoder.new] constructor
@@ -346,8 +311,8 @@ class $JsonEncoder implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (r is $Value ? r : null)! as EvalCallable,
-                  "Object? Function(dynamic);export=false" +
-                      ";types=$_callbackType0",
+                  "Object? Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic object) {
                     return TypedInterop.exportExternal(
                       _callable.call(
@@ -382,8 +347,8 @@ class $JsonEncoder implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (s is $Value ? s : null)! as EvalCallable,
-                  "Object? Function(dynamic);export=false" +
-                      ";types=$_callbackType0",
+                  "Object? Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic object) {
                     return TypedInterop.exportExternal(
                       _callable.call(
@@ -579,38 +544,28 @@ class $JsonUtf8Encoder implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.converter, [
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformer, [
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
@@ -620,17 +575,15 @@ class $JsonUtf8Encoder implements $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'indent',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'toEncodable',
               BridgeTypeAnnotation(
@@ -646,48 +599,43 @@ class $JsonUtf8Encoder implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'bufferSize',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -697,34 +645,29 @@ class $JsonUtf8Encoder implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'object',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -732,20 +675,18 @@ class $JsonUtf8Encoder implements $Instance {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'TT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
             ]),
           ),
-          namedParams: [],
+          generics: {'TT': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -753,7 +694,7 @@ class $JsonUtf8Encoder implements $Instance {
                 BridgeTypeRef(ConvertTypes.converter, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
@@ -764,18 +705,16 @@ class $JsonUtf8Encoder implements $Instance {
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.chunkedConversionSink, [
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
@@ -783,7 +722,7 @@ class $JsonUtf8Encoder implements $Instance {
                 BridgeTypeRef(CoreTypes.sink, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -794,11 +733,8 @@ class $JsonUtf8Encoder implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [JsonUtf8Encoder.new] constructor
@@ -813,8 +749,8 @@ class $JsonUtf8Encoder implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (s is $Value ? s : null)! as EvalCallable,
-                  "dynamic Function(dynamic);export=false" +
-                      ";types=$_callbackType0",
+                  "dynamic Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic object) {
                     return TypedInterop.exportExternal(
                       _callable.call(
@@ -1028,28 +964,18 @@ class $JsonDecoder implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.converter, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformer, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
         ]),
       ],
     ),
@@ -1057,7 +983,6 @@ class $JsonDecoder implements $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'reviver',
@@ -1065,29 +990,27 @@ class $JsonDecoder implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     params: [
                       BridgeParameter(
                         'key',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.object, []),
+                          BridgeTypeRef(CoreTypes.object),
                           nullable: true,
                         ),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.object, []),
+                          BridgeTypeRef(CoreTypes.object),
                           nullable: true,
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -1096,28 +1019,25 @@ class $JsonDecoder implements $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
               false,
@@ -1125,52 +1045,45 @@ class $JsonDecoder implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'input',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'TT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
             ]),
           ),
-          namedParams: [],
+          generics: {'TT': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(ConvertTypes.converter, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
@@ -1181,20 +1094,18 @@ class $JsonDecoder implements $Instance {
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.stringConversionSink, []),
+            BridgeTypeRef(ConvertTypes.stringConversionSink),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.sink, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -1205,11 +1116,8 @@ class $JsonDecoder implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [JsonDecoder.new] constructor
@@ -1231,8 +1139,8 @@ class $JsonDecoder implements $Instance {
                 );
                 return runtime.cachedCallback(
                   (r is $Value ? r : null)! as EvalCallable,
-                  "Object? Function(Object?, Object?);export=false" +
-                      ";types=$_callbackType0,$_callbackType1",
+                  "Object? Function(Object?, Object?);export=false"
+                  ";types=$_callbackType0,$_callbackType1",
                   (_callable) => (Object? key, Object? value) {
                     return TypedInterop.exportExternal(
                       _callable.call(
@@ -1429,14 +1337,10 @@ class $JsonCodec implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.codec, [
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
       ],
     ),
@@ -1451,53 +1355,49 @@ class $JsonCodec implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     params: [
                       BridgeParameter(
                         'key',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.object, []),
+                          BridgeTypeRef(CoreTypes.object),
                           nullable: true,
                         ),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.object, []),
+                          BridgeTypeRef(CoreTypes.object),
                           nullable: true,
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'toEncodable',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     params: [
                       BridgeParameter(
-                        'null',
+                        '',
                         BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -1505,15 +1405,11 @@ class $JsonCodec implements $Instance {
               true,
             ),
           ],
-          params: [],
         ),
-        isFactory: false,
       ),
-
       'withReviver': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'reviver',
@@ -1527,22 +1423,20 @@ class $JsonCodec implements $Instance {
                       BridgeParameter(
                         'key',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.object, []),
+                          BridgeTypeRef(CoreTypes.object),
                           nullable: true,
                         ),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.object, []),
+                          BridgeTypeRef(CoreTypes.object),
                           nullable: true,
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -1550,14 +1444,22 @@ class $JsonCodec implements $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'encode': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          params: [
+            BridgeParameter(
+              'value',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.object),
+                nullable: true,
+              ),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'toEncodable',
@@ -1565,7 +1467,7 @@ class $JsonCodec implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     params: [
@@ -1575,7 +1477,6 @@ class $JsonCodec implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -1583,22 +1484,18 @@ class $JsonCodec implements $Instance {
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'value',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
-                nullable: true,
-              ),
-              false,
-            ),
-          ],
         ),
       ),
-
       'decode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
+          params: [
+            BridgeParameter(
+              'source',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'reviver',
@@ -1606,29 +1503,27 @@ class $JsonCodec implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     params: [
                       BridgeParameter(
                         'key',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.object, []),
+                          BridgeTypeRef(CoreTypes.object),
                           nullable: true,
                         ),
                         false,
                       ),
-
                       BridgeParameter(
                         'value',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.object, []),
+                          BridgeTypeRef(CoreTypes.object),
                           nullable: true,
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -1636,35 +1531,26 @@ class $JsonCodec implements $Instance {
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'source',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-          ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(ConvertTypes.codec, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
                 ]),
               ),
@@ -1678,43 +1564,33 @@ class $JsonCodec implements $Instance {
       'encoder': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.jsonEncoder, []),
+            BridgeTypeRef(ConvertTypes.jsonEncoder),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'decoder': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.jsonDecoder, []),
+            BridgeTypeRef(ConvertTypes.jsonDecoder),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'inverted': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [JsonCodec.new] constructor
@@ -1739,8 +1615,8 @@ class $JsonCodec implements $Instance {
                 );
                 return runtime.cachedCallback(
                   (r is $Value ? r : null)! as EvalCallable,
-                  "Object? Function(Object?, Object?);export=false" +
-                      ";types=$_callbackType0,$_callbackType1",
+                  "Object? Function(Object?, Object?);export=false"
+                  ";types=$_callbackType0,$_callbackType1",
                   (_callable) => (Object? key, Object? value) {
                     return TypedInterop.exportExternal(
                       _callable.call(
@@ -1771,8 +1647,8 @@ class $JsonCodec implements $Instance {
                 final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
                 return runtime.cachedCallback(
                   (s is $Value ? s : null)! as EvalCallable,
-                  "Object? Function(dynamic);export=false" +
-                      ";types=$_callbackType0",
+                  "Object? Function(dynamic);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (dynamic arg0) {
                     return TypedInterop.exportExternal(
                       _callable.call(
@@ -1818,8 +1694,8 @@ class $JsonCodec implements $Instance {
           );
           return runtime.cachedCallback(
             (r as $Value?)! as EvalCallable,
-            "dynamic Function(Object?, Object?);export=false" +
-                ";types=$_callbackType0,$_callbackType1",
+            "dynamic Function(Object?, Object?);export=false"
+            ";types=$_callbackType0,$_callbackType1",
             (_callable) => (Object? key, Object? value) {
               return TypedInterop.exportExternal(
                 _callable.call(
@@ -1902,8 +1778,8 @@ class $JsonCodec implements $Instance {
               final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "Object? Function(dynamic);export=false" +
-                    ";types=$_callbackType0",
+                "Object? Function(dynamic);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic object) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -1953,8 +1829,8 @@ class $JsonCodec implements $Instance {
               );
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "Object? Function(Object?, Object?);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "Object? Function(Object?, Object?);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (Object? key, Object? value) {
                   return TypedInterop.exportExternal(
                     _callable.call(

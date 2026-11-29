@@ -241,6 +241,8 @@ libraries:
           .where((file) => file.path.endsWith('.dart'));
       expect(generatedDartFiles, isEmpty);
     },
-    timeout: const Timeout(Duration(minutes: 2)),
+    // Each invocation starts a Dart VM; six cold starts can take longer
+    // than two minutes when this test runs alongside the full suite.
+    timeout: const Timeout(Duration(minutes: 4)),
   );
 }

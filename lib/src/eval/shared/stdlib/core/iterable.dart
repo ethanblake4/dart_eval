@@ -1047,7 +1047,7 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     final $this = _boxedValues(runtime, target!);
     final other = _boxedValues(runtime, r as $Value);
     final $result = $this.followedBy(other);
-    return _elementView(runtime, target!, $result);
+    return _elementView(runtime, target, $result);
   }
 
   @override
@@ -1093,10 +1093,9 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     final $this = _boxedValues(runtime, target!);
     final test = (r as $Value?) as EvalCallable;
     final $result = $this.where(
-      (element) =>
-          test.call(runtime, null, element as $Value?, null, 1)!.$value as bool,
+      (element) => test.call(runtime, null, element, null, 1)!.$value as bool,
     );
-    return _elementView(runtime, target!, $result);
+    return _elementView(runtime, target, $result);
   }
 
   @override
@@ -1282,7 +1281,7 @@ class $Iterable<E> implements Iterable<E>, $Instance {
       );
     }
     final elementType = runtime.runtimeTypeArgumentAt(
-      target!.$getRuntimeType(runtime),
+      target.$getRuntimeType(runtime),
       0,
     );
     return $List.wrap(
@@ -1323,7 +1322,7 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     final $this = _boxedValues(runtime, target!);
     final count = (r as $Value?)?.$value as int;
     final $result = $this.take(count);
-    return _elementView(runtime, target!, $result);
+    return _elementView(runtime, target, $result);
   }
 
   @override
@@ -1341,7 +1340,7 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     final $result = $this.takeWhile(
       (value) => test.call(runtime, null, value, null, 1)!.$value as bool,
     );
-    return _elementView(runtime, target!, $result);
+    return _elementView(runtime, target, $result);
   }
 
   @override
@@ -1357,7 +1356,7 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     final $this = _boxedValues(runtime, target!);
     final count = (r as $Value?)?.$value as int;
     final $result = $this.skip(count);
-    return _elementView(runtime, target!, $result);
+    return _elementView(runtime, target, $result);
   }
 
   @override
@@ -1375,7 +1374,7 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     final $result = $this.skipWhile(
       (value) => test.call(runtime, null, value, null, 1)!.$value as bool,
     );
-    return _elementView(runtime, target!, $result);
+    return _elementView(runtime, target, $result);
   }
 
   @override
