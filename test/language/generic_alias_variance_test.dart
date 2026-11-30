@@ -24,12 +24,10 @@ void main() {
         final program = compiler.compile({
           'deferred_variance': {
             'consumer.dart': '''
-            // @dart=3.13
             class Consumer<in T> { Consumer(); Consumer.named(); }
           ''',
             'main.dart':
                 '''
-            // @dart=3.13
             import 'consumer.dart';
             import 'consumer.dart' deferred as prefix;
             Type inferred<T>(Consumer<T> value) => T;
@@ -74,7 +72,6 @@ void main() {
       final packages = {
         'variance_spelling': {
           'consumer.dart': '''
-          // @dart=3.13
           class Consumer<in T> {
             Consumer();
             Consumer.named();
@@ -82,7 +79,6 @@ void main() {
           }
         ''',
           'main.dart': '''
-          // @dart=3.13
           import 'consumer.dart';
           import 'consumer.dart' as prefix;
           int calls = 0;
