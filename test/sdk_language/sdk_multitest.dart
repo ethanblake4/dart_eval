@@ -6,9 +6,9 @@ final class SdkMultitestVariant {
   final String source;
   final Set<String> outcomes;
 
+  bool get isSyntaxError => outcomes.contains('syntax error');
   bool get isNegative =>
-      outcomes.contains('syntax error') ||
-      outcomes.contains('compile-time error');
+      isSyntaxError || outcomes.contains('compile-time error');
   bool get isRuntimeError => !isNegative && outcomes.contains('runtime error');
   bool get hasStaticWarning => outcomes.contains('static type warning');
 }

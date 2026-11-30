@@ -516,6 +516,40 @@ void main() {
     ''', 48);
     },
   );
+
+  test(
+    'ReceivePort delivers canonical enum values across Isolate.spawn',
+    () async {
+      await fixture('''
+      import 'dart:async';
+      import 'dart:isolate';
+      enum Fish {
+        cod(const [1, 2], const Duration(seconds: 3)),
+        salmon(const [4], const Duration(milliseconds: 5));
+        const Fish(this.tags, this.ttl);
+        final List<int> tags;
+        final Duration ttl;
+      }
+      void worker(SendPort port) {
+        port.send([Fish.cod, {0: Fish.salmon}]);
+      }
+      Future<bool> main() async {
+        final port = ReceivePort();
+        final done = Completer<bool>();
+        await Isolate.spawn(worker, port.sendPort);
+        port.listen((message) {
+          port.close();
+          final list = message as List;
+          done.complete(
+            identical(list[0], Fish.cod) &&
+                identical(list[1][0], Fish.salmon),
+          );
+        });
+        return await done.future;
+      }
+    ''', true);
+    },
+  );
 }
 
 final class _FakeSendPort implements SendPort {

@@ -20,6 +20,7 @@ import 'dart:io';
 import 'package:dart_eval/stdlib/core.dart'
     hide
         $Platform,
+        $Link,
         $SocketException,
         $HttpException,
         $OSError,
@@ -34,6 +35,7 @@ import 'package:dart_eval/stdlib/core.dart'
 import 'package:dart_eval/stdlib/io.dart'
     hide
         $Platform,
+        $Link,
         $SocketException,
         $HttpException,
         $OSError,
@@ -81,97 +83,73 @@ class $SocketException implements SocketException, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
-        BridgeTypeRef(CoreTypes.object, []),
-        BridgeTypeRef(CoreTypes.exception, []),
+        BridgeTypeRef(CoreTypes.object),
+        BridgeTypeRef(CoreTypes.exception),
       ],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
+          params: [
+            BridgeParameter(
+              'message',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'osError',
               BridgeTypeAnnotation(
-                BridgeTypeRef(IoTypes.osError, []),
+                BridgeTypeRef(IoTypes.osError),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'address',
               BridgeTypeAnnotation(
-                BridgeTypeRef(IoTypes.internetAddress, []),
+                BridgeTypeRef(IoTypes.internetAddress),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'port',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'message',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-          ],
         ),
-        isFactory: false,
       ),
-
       'closed': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
       ),
-
       'osError': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(IoTypes.osError, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(IoTypes.osError), nullable: true),
       ),
-
       'address': BridgeFieldDef(
         BridgeTypeAnnotation(
-          BridgeTypeRef(IoTypes.internetAddress, []),
+          BridgeTypeRef(IoTypes.internetAddress),
           nullable: true,
         ),
-        isStatic: false,
       ),
-
       'port': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, []), nullable: true),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [SocketException.new] constructor
@@ -276,54 +254,45 @@ class $HttpException implements HttpException, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
-        BridgeTypeRef(CoreTypes.object, []),
-        BridgeTypeRef(CoreTypes.exception, []),
+        BridgeTypeRef(CoreTypes.object),
+        BridgeTypeRef(CoreTypes.exception),
       ],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
+          params: [
+            BridgeParameter(
+              'message',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'uri',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.uri, []),
+                BridgeTypeRef(CoreTypes.uri),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'message',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-              false,
-            ),
-          ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
       ),
-
       'uri': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, []), nullable: true),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [HttpException.new] constructor
@@ -404,57 +373,42 @@ class $OSError implements OSError, $Instance {
 
   /// Compile-time class declaration of [$OSError]
   static const $declaration = BridgeClassDef(
-    BridgeClassType(
-      $type,
-
-      $implements: [BridgeTypeRef(CoreTypes.exception, [])],
-    ),
+    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.exception)]),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
-
             BridgeParameter(
               'errorCode',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "noErrorCode",
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'noErrorCode': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
       ),
-
       'errorCode': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [OSError.new] constructor
@@ -548,76 +502,56 @@ class $FileSystemException implements FileSystemException, $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
-        BridgeTypeRef(CoreTypes.object, []),
-        BridgeTypeRef(CoreTypes.exception, []),
+        BridgeTypeRef(CoreTypes.object),
+        BridgeTypeRef(CoreTypes.exception),
       ],
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
-
             BridgeParameter(
               'path',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
               defaultValueSource: "\"\"",
             ),
-
             BridgeParameter(
               'osError',
               BridgeTypeAnnotation(
-                BridgeTypeRef(IoTypes.osError, []),
+                BridgeTypeRef(IoTypes.osError),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
       ),
-
       'path': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.string, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string), nullable: true),
       ),
-
       'osError': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(IoTypes.osError, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(IoTypes.osError), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [FileSystemException.new] constructor

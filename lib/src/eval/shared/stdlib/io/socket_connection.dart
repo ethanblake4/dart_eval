@@ -22,6 +22,7 @@ import 'dart:typed_data';
 import 'package:dart_eval/stdlib/core.dart'
     hide
         $Platform,
+        $Link,
         $SocketException,
         $HttpException,
         $OSError,
@@ -31,10 +32,12 @@ import 'package:dart_eval/stdlib/core.dart'
         $ZLibCodec,
         $GZipCodec,
         $ZLibEncoder,
-        $ZLibDecoder;
+        $ZLibDecoder,
+        $FileSystemException;
 import 'package:dart_eval/stdlib/async.dart'
     hide
         $Platform,
+        $Link,
         $SocketException,
         $HttpException,
         $OSError,
@@ -44,7 +47,8 @@ import 'package:dart_eval/stdlib/async.dart'
         $ZLibCodec,
         $GZipCodec,
         $ZLibEncoder,
-        $ZLibDecoder;
+        $ZLibDecoder,
+        $FileSystemException;
 import 'package:dart_eval/src/eval/runtime/runtime.dart';
 
 import '../convert/encoding.dart';
@@ -53,6 +57,7 @@ import '../typed_data/typed_data.dart';
 import 'package:dart_eval/stdlib/io.dart'
     hide
         $Platform,
+        $Link,
         $SocketException,
         $HttpException,
         $OSError,
@@ -62,7 +67,8 @@ import 'package:dart_eval/stdlib/io.dart'
         $ZLibCodec,
         $GZipCodec,
         $ZLibEncoder,
-        $ZLibDecoder;
+        $ZLibDecoder,
+        $FileSystemException;
 import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
 
 import '../async/stream_subscription.dart';
@@ -101,79 +107,68 @@ class $Socket implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
       $implements: [
-        BridgeTypeRef(CoreTypes.stream, [
-          BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+        BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+          BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
         ]),
-        BridgeTypeRef(IoTypes.ioSink, []),
+        BridgeTypeRef(IoTypes.ioSink),
         BridgeTypeRef(AsyncTypes.streamSink, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(AsyncTypes.eventSink, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(CoreTypes.sink, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(CoreTypes.object, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
-        BridgeTypeRef(CoreTypes.stringSink, []),
+        BridgeTypeRef(CoreTypes.stringSink),
       ],
+      isAbstract: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'write': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'object',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'writeAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'objects',
@@ -184,28 +179,24 @@ class $Socket implements $Instance {
               ),
               false,
             ),
-
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'writeln': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'object',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               true,
@@ -213,42 +204,36 @@ class $Socket implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'writeCharCode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'charCode',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addStream': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -257,88 +242,71 @@ class $Socket implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'close': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'data',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addError': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'error',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'stackTrace',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stackTrace, []),
+                BridgeTypeRef(CoreTypes.stackTrace),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'flush': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asBroadcastStream': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
           namedParams: [
@@ -356,21 +324,19 @@ class $Socket implements $Instance {
                         BridgeTypeAnnotation(
                           BridgeTypeRef(AsyncTypes.streamSubscription, [
                             BridgeTypeAnnotation(
-                              BridgeTypeRef(TypedDataTypes.uint8List, []),
+                              BridgeTypeRef(TypedDataTypes.uint8List),
                             ),
                           ]),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'onCancel',
               BridgeTypeAnnotation(
@@ -385,14 +351,13 @@ class $Socket implements $Instance {
                         BridgeTypeAnnotation(
                           BridgeTypeRef(AsyncTypes.streamSubscription, [
                             BridgeTypeAnnotation(
-                              BridgeTypeRef(TypedDataTypes.uint8List, []),
+                              BridgeTypeRef(TypedDataTypes.uint8List),
                             ),
                           ]),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -400,53 +365,15 @@ class $Socket implements $Instance {
               true,
             ),
           ],
-          params: [],
         ),
       ),
-
       'listen': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(AsyncTypes.streamSubscription, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'onError',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
-                nullable: true,
-              ),
-              true,
-            ),
-
-            BridgeParameter(
-              'onDone',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.voidType),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-
-            BridgeParameter(
-              'cancelOnError',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.bool, []),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'onData',
@@ -460,12 +387,11 @@ class $Socket implements $Instance {
                       BridgeParameter(
                         'event',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -473,19 +399,48 @@ class $Socket implements $Instance {
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'onError',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.object),
+                nullable: true,
+              ),
+              true,
+            ),
+            BridgeParameter(
+              'onDone',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.voidType),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+            BridgeParameter(
+              'cancelOnError',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.bool),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
-
         isAbstract: true,
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -493,18 +448,17 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'event',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -513,16 +467,14 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'S': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
+          generics: {'S': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'convert',
@@ -534,12 +486,11 @@ class $Socket implements $Instance {
                       BridgeParameter(
                         'event',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -548,16 +499,14 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'asyncMap': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'E': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
+          generics: {'E': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'convert',
@@ -573,12 +522,11 @@ class $Socket implements $Instance {
                       BridgeParameter(
                         'event',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -587,16 +535,14 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'asyncExpand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'E': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
+          generics: {'E': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'convert',
@@ -604,7 +550,7 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.stream, [
+                      BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                       ]),
                       nullable: true,
@@ -613,12 +559,11 @@ class $Socket implements $Instance {
                       BridgeParameter(
                         'event',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -627,14 +572,20 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'handleError': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
+          params: [
+            BridgeParameter(
+              'onError',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'test',
@@ -642,7 +593,7 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -651,7 +602,6 @@ class $Socket implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -659,25 +609,16 @@ class $Socket implements $Instance {
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'onError',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
-              false,
-            ),
-          ],
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'S': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
+          generics: {'S': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'convert',
@@ -693,12 +634,11 @@ class $Socket implements $Instance {
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -707,23 +647,19 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'pipe': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'streamConsumer',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.object, [
-                  BridgeTypeAnnotation(
-                    BridgeTypeRef(TypedDataTypes.uint8List, []),
-                  ),
+                  BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
                 ]),
               ),
               false,
@@ -731,24 +667,20 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'transform': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'S': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
+          generics: {'S': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'streamTransformer',
               BridgeTypeAnnotation(
                 BridgeTypeRef(AsyncTypes.streamTransformer, [
-                  BridgeTypeAnnotation(
-                    BridgeTypeRef(TypedDataTypes.uint8List, []),
-                  ),
+                  BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                 ]),
               ),
@@ -757,15 +689,13 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'combine',
@@ -773,26 +703,24 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(TypedDataTypes.uint8List, []),
+                      BridgeTypeRef(TypedDataTypes.uint8List),
                     ),
                     params: [
                       BridgeParameter(
                         'previous',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -801,23 +729,20 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'S': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
+          generics: {'S': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -830,16 +755,14 @@ class $Socket implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -848,39 +771,35 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'needle',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -888,15 +807,13 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -910,12 +827,11 @@ class $Socket implements $Instance {
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -924,15 +840,13 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -940,18 +854,17 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -960,15 +873,13 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -976,18 +887,17 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -996,65 +906,50 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(
-                    BridgeTypeRef(TypedDataTypes.uint8List, []),
-                  ),
+                  BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.set, [
-                  BridgeTypeAnnotation(
-                    BridgeTypeRef(TypedDataTypes.uint8List, []),
-                  ),
+                  BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'drain': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'E': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
+          generics: {'E': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'futureValue',
@@ -1064,33 +959,29 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -1098,18 +989,17 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -1118,33 +1008,29 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -1152,18 +1038,17 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -1172,15 +1057,13 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'distinct': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'equals',
@@ -1188,26 +1071,24 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'previous',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
-
                       BridgeParameter(
                         'next',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -1217,32 +1098,13 @@ class $Socket implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(TypedDataTypes.uint8List, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -1250,52 +1112,48 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(TypedDataTypes.uint8List),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(TypedDataTypes.uint8List, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -1303,52 +1161,48 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(TypedDataTypes.uint8List),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(TypedDataTypes.uint8List, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -1356,52 +1210,71 @@ class $Socket implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(TypedDataTypes.uint8List, []),
+                          BridgeTypeRef(TypedDataTypes.uint8List),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(TypedDataTypes.uint8List),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'timeout': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
+          params: [
+            BridgeParameter(
+              'timeLimit',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'onTimeout',
@@ -1417,14 +1290,13 @@ class $Socket implements $Instance {
                         BridgeTypeAnnotation(
                           BridgeTypeRef(AsyncTypes.eventSink, [
                             BridgeTypeAnnotation(
-                              BridgeTypeRef(TypedDataTypes.uint8List, []),
+                              BridgeTypeRef(TypedDataTypes.uint8List),
                             ),
                           ]),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -1432,309 +1304,234 @@ class $Socket implements $Instance {
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'timeLimit',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-              false,
-            ),
-          ],
         ),
       ),
-
       'connect': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(IoTypes.socket, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation($type),
             ]),
           ),
+          params: [
+            BridgeParameter(
+              'host',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
+              false,
+            ),
+            BridgeParameter(
+              'port',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'sourceAddress',
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
               true,
             ),
-
             BridgeParameter(
               'sourcePort',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'timeout',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.duration, []),
+                BridgeTypeRef(CoreTypes.duration),
                 nullable: true,
               ),
               true,
             ),
           ],
+        ),
+        isStatic: true,
+      ),
+      'startConnect': BridgeMethodDef(
+        BridgeFunctionDef(
+          returns: BridgeTypeAnnotation(
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.object, [BridgeTypeAnnotation($type)]),
+              ),
+            ]),
+          ),
           params: [
             BridgeParameter(
               'host',
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
               false,
             ),
-
             BridgeParameter(
               'port',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
-        ),
-
-        isStatic: true,
-      ),
-
-      'startConnect': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, [
-                  BridgeTypeAnnotation(BridgeTypeRef(IoTypes.socket, [])),
-                ]),
-              ),
-            ]),
-          ),
           namedParams: [
             BridgeParameter(
               'sourceAddress',
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
               true,
             ),
-
             BridgeParameter(
               'sourcePort',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
-          params: [
-            BridgeParameter(
-              'host',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
-              false,
-            ),
-
-            BridgeParameter(
-              'port',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-              false,
-            ),
-          ],
         ),
-
         isStatic: true,
       ),
-
       'destroy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'setOption': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'option',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'enabled',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'getRawOption': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8List, []),
+            BridgeTypeRef(TypedDataTypes.uint8List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'option',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'setRawOption': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'option',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     getters: {
       'isBroadcast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'done': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'port': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'remotePort': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'address': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(IoTypes.internetAddress, []),
-          ),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.internetAddress)),
         ),
-
         isAbstract: true,
       ),
-
       'remoteAddress': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(IoTypes.internetAddress, []),
-          ),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(IoTypes.internetAddress)),
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
     fields: {
       'encoding': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.encoding, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(ConvertTypes.encoding)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Socket.connect] method
@@ -2064,7 +1861,30 @@ class $Socket implements $Instance {
     Object? c,
   ) {
     final self = target! as $Socket;
-    final result = self.$value.addStream((r as $Value?)!.$value);
+    final result = self.$value.addStream(
+      (() {
+        final streamPayloadType = runtime.internParameterizedType(
+          CoreTypes.list,
+          [runtime.lookupType(CoreTypes.int)],
+        );
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<List<int>>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) => TypedInterop.exportStreamList<int>(
+                  payload,
+                  runtime,
+                  (element) =>
+                      TypedInterop.exportExternal(element, runtime: runtime)
+                          as int,
+                ),
+              ),
+            )
+            .cast<List<int>>();
+      })(),
+    );
     return $Future.wrap(
       result.then((e) => runtime.wrapAlways(e, recursive: true)),
       runtime: runtime,
@@ -2164,8 +1984,8 @@ class $Socket implements $Instance {
               );
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "void Function(StreamSubscription<Uint8List>);export=false" +
-                    ";types=$_callbackType0",
+                "void Function(StreamSubscription<Uint8List>);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (StreamSubscription<Uint8List> subscription) {
                   _callable.call(
                     runtime,
@@ -2191,8 +2011,8 @@ class $Socket implements $Instance {
               );
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "void Function(StreamSubscription<Uint8List>);export=false" +
-                    ";types=$_callbackType0",
+                "void Function(StreamSubscription<Uint8List>);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (StreamSubscription<Uint8List> subscription) {
                   _callable.call(
                     runtime,
@@ -2236,8 +2056,8 @@ class $Socket implements $Instance {
               );
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "void Function(Uint8List);export=false" +
-                    ";types=$_callbackType0",
+                "void Function(Uint8List);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (Uint8List event) {
                   _callable.call(
                     runtime,
@@ -2317,7 +2137,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "bool Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List event) {
             return _callable
                     .call(
@@ -2360,7 +2181,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "S Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "S Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List event) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -2403,8 +2225,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "FutureOr<E> Function(Uint8List);export=false" +
-              ";types=$_callbackType0",
+          "FutureOr<E> Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List event) {
             return _callable
                     .call(
@@ -2447,8 +2269,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Stream<E>? Function(Uint8List);export=false" +
-              ";types=$_callbackType0",
+          "Stream<E>? Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List event) {
             return _callable
                     .call(
@@ -2512,8 +2334,8 @@ class $Socket implements $Instance {
               final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "bool Function(dynamic);export=false" +
-                    ";types=$_callbackType0",
+                "bool Function(dynamic);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic error) {
                   return _callable
                           .call(
@@ -2556,8 +2378,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<S> Function(Uint8List);export=false" +
-              ";types=$_callbackType0",
+          "Iterable<S> Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List element) {
             return _callable
                     .call(
@@ -2639,8 +2461,8 @@ class $Socket implements $Instance {
         final _callbackType1 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Uint8List Function(Uint8List, Uint8List);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "Uint8List Function(Uint8List, Uint8List);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (Uint8List previous, Uint8List element) {
             return _callable
                     .call(
@@ -2688,7 +2510,8 @@ class $Socket implements $Instance {
         final _callbackType1 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "S Function(S, Uint8List);export=false" + ";types=$_callbackType1",
+          "S Function(S, Uint8List);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previous, Uint8List element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -2773,7 +2596,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "void Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List element) {
             _callable.call(
               runtime,
@@ -2815,7 +2639,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "bool Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List element) {
             return _callable
                     .call(
@@ -2858,7 +2683,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "bool Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List element) {
             return _callable
                     .call(
@@ -3030,7 +2856,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "bool Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List element) {
             return _callable
                     .call(
@@ -3092,7 +2919,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "bool Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List element) {
             return _callable
                     .call(
@@ -3142,8 +2970,8 @@ class $Socket implements $Instance {
               );
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "bool Function(Uint8List, Uint8List);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "bool Function(Uint8List, Uint8List);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (Uint8List previous, Uint8List next) {
                   return _callable
                           .call(
@@ -3190,7 +3018,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "bool Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List element) {
             return _callable
                     .call(
@@ -3244,7 +3073,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "bool Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List element) {
             return _callable
                     .call(
@@ -3298,7 +3128,8 @@ class $Socket implements $Instance {
         final _callbackType0 = runtime.lookupType(TypedDataTypes.uint8List);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(Uint8List);export=false" + ";types=$_callbackType0",
+          "bool Function(Uint8List);export=false"
+          ";types=$_callbackType0",
           (_callable) => (Uint8List element) {
             return _callable
                     .call(
@@ -3378,8 +3209,8 @@ class $Socket implements $Instance {
               );
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "void Function(EventSink<Uint8List>);export=false" +
-                    ";types=$_callbackType0",
+                "void Function(EventSink<Uint8List>);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (EventSink<Uint8List> sink) {
                   _callable.call(
                     runtime,

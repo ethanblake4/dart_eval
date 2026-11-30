@@ -83,93 +83,60 @@ class $Stopwatch implements $Instance {
     BridgeClassType($type),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'start': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'stop': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'reset': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
     getters: {
       'frequency': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'elapsedTicks': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'elapsed': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration)),
         ),
       ),
-
       'elapsedMicroseconds': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'elapsedMilliseconds': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'isRunning': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Stopwatch.new] constructor

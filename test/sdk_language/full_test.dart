@@ -6,12 +6,18 @@
 @Tags(['sdk-full'])
 library;
 
+import 'dart:io';
+
 import 'package:test/test.dart';
 
 import 'sdk_language.dart';
 
 void main() async {
-  final suite = await SdkSuite.load();
+  final suite = await SdkSuite.load(
+    negativeMode: Platform.environment['DART_EVAL_SDK_NEGATIVE'] == '1'
+        ? 'expect_compile_error'
+        : null,
+  );
   registerSdkSuite(
     'sdk_language full',
     suite.allTests(),

@@ -71,21 +71,16 @@ class $identityHashCodeFn {
     'dart:core',
     'identityHashCode',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
       params: [
         BridgeParameter(
           'object',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,

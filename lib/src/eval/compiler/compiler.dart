@@ -978,11 +978,20 @@ class Compiler implements BridgeDeclarationRegistry, EvalPluginRegistry {
     );
     final typed = backend.compileEntrypoints([
       for (final library in _entrypointLibraries)
-        for (final name
-            in _ctx
-                    .topLevelDeclarationPositions[_ctx.libraryMap[library]]
-                    ?.keys ??
-                const <String>[])
+        for (final name in {
+          ...?_ctx
+              .topLevelDeclarationPositions[_ctx.libraryMap[library]]
+              ?.keys,
+          for (final entry
+              in (_ctx.exportedDeclarationLibraries[_ctx.libraryMap[library]] ??
+                      const <String, int>{})
+                  .entries)
+            if (_ctx.topLevelDeclarationPositions[entry.value]?.containsKey(
+                  entry.key,
+                ) ??
+                false)
+              entry.key,
+        })
           if ((entrypointFunctions.entries
                       .firstWhereOrNull((entry) => library.endsWith(entry.key))
                       ?.value
@@ -1709,6 +1718,69 @@ _resolveImportsAndExports(
           }
           visibleDeclarationsLib[d.$1] = DeclarationOrPrefix(declaration: d.$2);
         }
+      }
+    }
+
+    if (isEntrypoint && l.exports.isNotEmpty) {
+      final exportedLibs = <String, int>{};
+      final ambiguous = <String>{};
+      bool exportCombinatorsAccept(
+        NodeList<Combinator> combinators,
+        String name,
+      ) {
+        if (name.startsWith('_')) return false;
+        for (final combinator in combinators) {
+          if (combinator is ShowCombinator) {
+            if (!combinator.shownNames.any((n) => n.name == name)) {
+              return false;
+            }
+          } else if (combinator is HideCombinator) {
+            if (combinator.hiddenNames.any((n) => n.name == name)) {
+              return false;
+            }
+          }
+        }
+        return true;
+      }
+
+      void collectExports(
+        Library current,
+        bool Function(String) allowed,
+        Set<Uri> visiting,
+      ) {
+        for (final export in current.exports) {
+          final targetUri = current.uri.resolve(selectedDirectiveUri(export));
+          final target = uriMap[targetUri];
+          if (target == null || !visiting.add(targetUri)) continue;
+          bool nextAllowed(String name) =>
+              allowed(name) &&
+              exportCombinatorsAccept(export.combinators, name);
+          final targetId = libraryIds[target]!;
+          for (final d in expandedDeclarationsOf(target)) {
+            final name = d.$1;
+            if (ownDeclarationNames.contains(name) || !nextAllowed(name)) {
+              continue;
+            }
+            final existing = exportedLibs[name];
+            if (existing != null && existing != targetId) {
+              ambiguous.add(name);
+            } else {
+              exportedLibs[name] = targetId;
+            }
+            (usedDeclarationsForLibrary[targetId] ??= {'main'}).add(name);
+            if (!worklist.contains(target)) {
+              worklist.add(target);
+            }
+          }
+          collectExports(target, nextAllowed, visiting);
+          visiting.remove(targetUri);
+        }
+      }
+
+      collectExports(l, (_) => true, {l.uri});
+      ambiguous.forEach(exportedLibs.remove);
+      if (exportedLibs.isNotEmpty) {
+        ctx.exportedDeclarationLibraries[libraryIds[l]!] = exportedLibs;
       }
     }
 

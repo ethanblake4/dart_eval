@@ -77,9 +77,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      generics: {'E': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(CoreTypes.iterable, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
@@ -91,21 +88,15 @@ class $DoubleLinkedQueue<E> implements $Instance {
           BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
         ]),
       ],
+      generics: {'E': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
-
       'from': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
@@ -120,11 +111,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
         ),
         isFactory: true,
       ),
-
       'of': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
@@ -140,41 +129,30 @@ class $DoubleLinkedQueue<E> implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CollectionTypes.queue, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
       ),
-
       'removeFirst': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'removeLast': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'addFirst': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
@@ -184,11 +162,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'addLast': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
@@ -198,11 +174,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
@@ -212,16 +186,14 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'o',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -229,11 +201,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'iterable',
@@ -247,11 +217,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -259,7 +227,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -268,7 +236,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -277,11 +244,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -289,7 +254,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -298,7 +263,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -307,15 +271,11 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -323,7 +283,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -337,16 +296,14 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -361,7 +318,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -370,7 +326,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -378,7 +333,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -386,7 +340,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -395,7 +349,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -404,29 +357,24 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -445,7 +393,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -454,16 +401,14 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -471,11 +416,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -492,7 +435,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -501,11 +443,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'combine',
@@ -519,14 +459,12 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -535,19 +473,16 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -560,14 +495,12 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -576,11 +509,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -588,7 +519,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -597,7 +528,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -606,26 +536,22 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -633,7 +559,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -642,7 +568,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -651,7 +576,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -662,15 +586,13 @@ class $DoubleLinkedQueue<E> implements $Instance {
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -678,11 +600,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -690,17 +609,15 @@ class $DoubleLinkedQueue<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -708,7 +625,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -716,7 +632,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -725,7 +641,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -734,7 +649,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -742,17 +656,15 @@ class $DoubleLinkedQueue<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -760,7 +672,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -768,7 +679,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -777,7 +688,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -786,26 +696,9 @@ class $DoubleLinkedQueue<E> implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -813,7 +706,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -822,35 +715,31 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -858,7 +747,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -867,35 +756,31 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -903,7 +788,7 @@ class $DoubleLinkedQueue<E> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -912,30 +797,40 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'firstEntry': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -944,11 +839,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             ]),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'lastEntry': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -957,15 +849,11 @@ class $DoubleLinkedQueue<E> implements $Instance {
             ]),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'forEachEntry': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -986,7 +874,6 @@ class $DoubleLinkedQueue<E> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -1004,63 +891,41 @@ class $DoubleLinkedQueue<E> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [DoubleLinkedQueue.new] constructor
@@ -1378,7 +1243,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -1417,7 +1283,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -1500,7 +1367,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(E);export=false" + ";types=$_callbackType0",
+          "T Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic e) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1545,7 +1413,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -1611,7 +1480,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(E);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -1671,7 +1541,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(E);export=false" + ";types=$_callbackType0",
+          "void Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             _callable.call(
               runtime,
@@ -1710,8 +1581,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "E Function(E, E);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "E Function(E, E);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic value, dynamic element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1757,7 +1628,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, E);export=false" + ";types=$_callbackType1",
+          "T Function(T, E);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, dynamic element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1798,7 +1670,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -1852,7 +1725,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -1966,7 +1840,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return _callable
                     .call(
@@ -2050,7 +1925,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return _callable
                     .call(
@@ -2105,7 +1981,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2159,7 +2036,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2213,7 +2091,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2312,8 +2191,8 @@ class $DoubleLinkedQueue<E> implements $Instance {
         );
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(DoubleLinkedQueueEntry<E>);export=false" +
-              ";types=$_callbackType0",
+          "void Function(DoubleLinkedQueueEntry<E>);export=false"
+          ";types=$_callbackType0",
           (_callable) => (DoubleLinkedQueueEntry<dynamic> element) {
             _callable.call(
               runtime,
@@ -2371,7 +2250,6 @@ class $DoubleLinkedQueueEntry<E> implements $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'element',
@@ -2380,15 +2258,12 @@ class $DoubleLinkedQueueEntry<E> implements $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'append': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'e',
@@ -2398,11 +2273,9 @@ class $DoubleLinkedQueueEntry<E> implements $Instance {
           ],
         ),
       ),
-
       'prepend': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'e',
@@ -2412,15 +2285,11 @@ class $DoubleLinkedQueueEntry<E> implements $Instance {
           ],
         ),
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'previousEntry': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -2429,11 +2298,8 @@ class $DoubleLinkedQueueEntry<E> implements $Instance {
             ]),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'nextEntry': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -2442,21 +2308,14 @@ class $DoubleLinkedQueueEntry<E> implements $Instance {
             ]),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
-      'element': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-        isStatic: false,
-      ),
+      'element': BridgeFieldDef(BridgeTypeAnnotation(BridgeTypeRef.ref('E'))),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [DoubleLinkedQueueEntry.new] constructor

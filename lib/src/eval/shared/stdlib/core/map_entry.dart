@@ -82,21 +82,18 @@ class $MapEntry<K, V> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       generics: {'K': BridgeGenericParam(), 'V': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'key',
               BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
               false,
             ),
-
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
@@ -107,23 +104,12 @@ class $MapEntry<K, V> implements $Instance {
         isFactory: true,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
-      'key': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
-        isStatic: false,
-      ),
-
-      'value': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
-        isStatic: false,
-      ),
+      'key': BridgeFieldDef(BridgeTypeAnnotation(BridgeTypeRef.ref('K'))),
+      'value': BridgeFieldDef(BridgeTypeAnnotation(BridgeTypeRef.ref('V'))),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [MapEntry.new] constructor

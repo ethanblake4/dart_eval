@@ -25,6 +25,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -43,6 +44,8 @@ import 'package:dart_eval/stdlib/core.dart'
         $StringConversionSink,
         $ClosableStringSink,
         $LineSplitter;
+
+import 'json_hooks.dart' as hooks;
 
 /// dart_eval bridge binding for [ByteConversionSink]
 class $ByteConversionSink$bridge extends ByteConversionSink
@@ -89,40 +92,32 @@ class $ByteConversionSink$bridge extends ByteConversionSink
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-      isMixinClass: true,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.chunkedConversionSink, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(CoreTypes.sink, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
       ],
+      isAbstract: true,
+      isMixinClass: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
-
       'withCallback': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'callback',
@@ -137,15 +132,12 @@ class $ByteConversionSink$bridge extends ByteConversionSink
                         'accumulated',
                         BridgeTypeAnnotation(
                           BridgeTypeRef(CoreTypes.list, [
-                            BridgeTypeAnnotation(
-                              BridgeTypeRef(CoreTypes.int, []),
-                            ),
+                            BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                           ]),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -155,11 +147,9 @@ class $ByteConversionSink$bridge extends ByteConversionSink
         ),
         isFactory: true,
       ),
-
       'from': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
@@ -167,7 +157,7 @@ class $ByteConversionSink$bridge extends ByteConversionSink
                 BridgeTypeRef(CoreTypes.sink, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -179,79 +169,64 @@ class $ByteConversionSink$bridge extends ByteConversionSink
         isFactory: true,
       ),
     },
-
     methods: {
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'chunk',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'close': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'addSlice': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'chunk',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'isLast',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               false,
             ),
           ],
         ),
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [ByteConversionSink.new] constructor
@@ -273,7 +248,8 @@ class $ByteConversionSink$bridge extends ByteConversionSink
         ]);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(List<int>);export=true" + ";types=$_callbackType0",
+          "void Function(List<int>);export=true"
+          ";types=$_callbackType0",
           (_callable) => (List<int> accumulated) {
             _callable.call(
               runtime,
@@ -378,12 +354,14 @@ class $ByteConversionSink$bridge extends ByteConversionSink
 
 /// dart_eval lightweight wrapper binding for [ByteConversionSink]
 class $ByteConversionSink implements $Instance {
+  /// Compile-time declaration shared with the bridge binding.
+  static const $declaration = $ByteConversionSink$bridge.$declaration;
+
   /// Compile-time type specification of [$ByteConversionSink]
   static const $spec = BridgeTypeSpec('dart:convert', 'ByteConversionSink');
 
   /// Compile-time type declaration of [$ByteConversionSink]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override

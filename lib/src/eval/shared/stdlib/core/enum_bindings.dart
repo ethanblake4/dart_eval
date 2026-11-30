@@ -89,32 +89,20 @@ class $Enum implements $Instance {
     BridgeClassType($type, isAbstract: true),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'compareByIndex': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {
-            'T': BridgeGenericParam(
-              $extends: BridgeTypeRef(CoreTypes.enumType, []),
-            ),
-          },
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+          generics: {'T': BridgeGenericParam($extends: $type)},
           params: [
             BridgeParameter(
               'value1',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'value2',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
@@ -122,26 +110,18 @@ class $Enum implements $Instance {
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'compareByName': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {
-            'T': BridgeGenericParam(
-              $extends: BridgeTypeRef(CoreTypes.enumType, []),
-            ),
-          },
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+          generics: {'T': BridgeGenericParam($extends: $type)},
           params: [
             BridgeParameter(
               'value1',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'value2',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
@@ -149,19 +129,15 @@ class $Enum implements $Instance {
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
     getters: {
       'index': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'name': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
@@ -173,10 +149,8 @@ class $Enum implements $Instance {
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Enum.compareByIndex] method

@@ -30,6 +30,7 @@ import 'shims.dart';
 import 'sdk_multitest.dart';
 import 'sdk_native_environment.dart';
 import 'sdk_environment.dart';
+import 'sdk_extract_type_arguments.dart';
 
 String _normalizeRelPath(String relPath) => relPath.replaceAll('\\', '/');
 
@@ -62,18 +63,21 @@ class SuiteConfig {
   /// can be removed — the list is always accurate.
   final Map<String, String> expectFail;
 
-  static SuiteConfig load() {
+  static SuiteConfig load({String? negativeMode}) {
     final file = File('test/sdk_language/suite.yaml');
-    return SuiteConfig.fromYaml(file.readAsStringSync());
+    return SuiteConfig.fromYaml(
+      file.readAsStringSync(),
+      negativeMode: negativeMode,
+    );
   }
 
-  factory SuiteConfig.fromYaml(String source) {
+  factory SuiteConfig.fromYaml(String source, {String? negativeMode}) {
     final yaml = loadYaml(source) as YamlMap;
     return SuiteConfig._(
       yaml['sdk_commit'] as String,
       _parseVersion(yaml.containsKey('min_sdk') ? yaml['min_sdk'] : '3.0'),
       (yaml['core'] as YamlList).map((e) => e as String).toList(),
-      yaml['negative'] as String? ?? 'skip',
+      negativeMode ?? yaml['negative'] as String? ?? 'skip',
       _pathReasonMap(yaml['exclude']),
       _pathReasonMap(yaml['expect_fail']),
     );
@@ -150,6 +154,9 @@ enum TestKind {
   /// (`// [cfe]`, `// [analyzer]`, `// [error line N]`, `// ^^^` markers).
   negative,
 
+  /// A syntax-error multitest case (`//# NN: syntax error`), always checked.
+  syntaxError,
+
   /// A runtime test whose expected outcome is an uncaught exception —
   /// the source carries `//# NN: runtime error` multitest markers.
   runtimeError,
@@ -195,7 +202,9 @@ List<SdkTest> materializeSdkTests(SdkTest test, String source) {
       else
         SdkTest.variant(
           test.relPath,
-          variant.isNegative
+          variant.isSyntaxError
+              ? TestKind.syntaxError
+              : variant.isNegative
               ? TestKind.negative
               : variant.isRuntimeError
               ? TestKind.runtimeError
@@ -232,8 +241,8 @@ class SdkSuite {
   static const _sparseDirs = ['tests/language', 'pkg/expect/lib'];
 
   /// Loads `suite.yaml` and fetches the pinned SDK checkout if missing.
-  static Future<SdkSuite> load() async {
-    final config = SuiteConfig.load();
+  static Future<SdkSuite> load({String? negativeMode}) async {
+    final config = SuiteConfig.load(negativeMode: negativeMode);
     final dir = Directory(
       p.join('.dart_tool', 'sdk_language', config.sdkCommit),
     );
@@ -314,7 +323,9 @@ class SdkSuite {
     }
     if (cases.any(
       (test) =>
-          test.kind == TestKind.runnable || test.kind == TestKind.runtimeError,
+          test.kind == TestKind.runnable ||
+          test.kind == TestKind.runtimeError ||
+          test.kind == TestKind.syntaxError,
     )) {
       return SdkTest(relPath, TestKind.runnable);
     }
@@ -358,21 +369,20 @@ class SdkSuite {
     if (versionReason != null) {
       return classified(TestKind.unsupported, versionReason);
     }
-    // Helpers imported by tests (no main) aren't tests themselves. A part
-    // file may define main() — scan `part` targets relative to the test.
-    var hasMain = RegExp(r'\bmain\s*\(').hasMatch(source);
-    if (!hasMain) {
-      for (final m in RegExp(
-        r'''part\s+['"]([^'"]+)['"]''',
-      ).allMatches(source)) {
-        final partFile = File(p.join(p.dirname(file.path), m.group(1)!));
-        if (partFile.existsSync() &&
-            RegExp(r'\bmain\s*\(').hasMatch(partFile.readAsStringSync())) {
-          hasMain = true;
-          break;
-        }
-      }
+    // Malformed syntax can itself remove main().
+    if (candidate.kind == TestKind.syntaxError) {
+      return _harnessFlag.hasMatch(source)
+          ? classified(TestKind.unsupported, 'requires SDK test harness flags')
+          : candidate;
     }
+    // Helpers imported by tests (no main) aren't tests themselves. A part
+    // file or exported library may define main() — follow `part` and `export`
+    // directives relative to the test.
+    var hasMain = _fileDefinesOrExportsMain(
+      file,
+      rootSource: source,
+      visited: <String>{},
+    );
     if (!hasMain) {
       return classified(TestKind.unsupported, 'no main()');
     }
@@ -407,12 +417,54 @@ class SdkSuite {
     r'//\s*#\s*\d+\s*:\s*runtime error',
   );
 
-  /// SDK test-harness options dart_eval can't honor.
+  /// SDK test-harness options dart_eval can't honor (VM flags / native shared
+  /// objects). Web-only compiler options (`dart2jsOptions`, `dart2wasmOptions`,
+  /// `ddcOptions`) and `Requirements=checked-implicit-downcasts` do not require
+  /// VM flags and run normally.
   static final _harnessFlag = RegExp(
-    r'^//\s*(Requirements|SharedObjects|Flags|dart2jsOptions|'
-    r'dart2wasmOptions|ddcOptions|VMOptions)=',
+    r'^//\s*(SharedObjects|Flags|VMOptions)=',
     multiLine: true,
   );
+
+  static bool _fileDefinesOrExportsMain(
+    File file, {
+    String? rootSource,
+    required Set<String> visited,
+  }) {
+    final canonical = p.normalize(file.path);
+    if (!visited.add(canonical)) return false;
+    final src = rootSource ?? (file.existsSync() ? file.readAsStringSync() : null);
+    if (src == null) return false;
+    if (RegExp(r'\bmain\s*\(').hasMatch(src)) return true;
+    for (final m in RegExp(
+      r'''^\s*(?:part|export)\s+['"][^'"]*['"][^;]*;''',
+      multiLine: true,
+    ).allMatches(src)) {
+      final unit = parseString(
+        content: m.group(0)!,
+        throwIfDiagnostics: false,
+      ).unit;
+      for (final directive in unit.directives) {
+        String? targetPath;
+        if (directive is PartDirective) {
+          targetPath = directive.uri.stringValue;
+        } else if (directive is ExportDirective &&
+            _exportDirectiveAllowsMain(directive)) {
+          targetPath = selectedDirectiveUri(directive);
+        }
+        if (targetPath == null ||
+            targetPath.startsWith('dart:') ||
+            targetPath.startsWith('package:')) {
+          continue;
+        }
+        final target = File(p.join(p.dirname(file.path), targetPath));
+        if (_fileDefinesOrExportsMain(target, visited: visited)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
 
   /// `dart:` libraries implemented by dart_eval's stdlib plugins.
   static const _supportedDartLibs = {
@@ -420,21 +472,31 @@ class SdkSuite {
     'collection',
     'convert',
     'core',
+    'developer',
     'io',
+    'isolate',
     'math',
     'typed_data',
   };
 
   /// `package:` URIs backed by vendored SDK sources or hand shims.
   static const _packageShims = {
+    'async_helper/async_helper.dart': "export 'package:expect/async_helper.dart';\n",
+    'collection/equality.dart': collectionEqualityShim,
     'expect/expect.dart': expectShim,
     'expect/async_helper.dart': asyncHelperShim,
     'expect/config.dart': expectConfigShim,
     'meta/meta.dart': metaShim,
   };
 
+  /// `package:` URIs provided via EvalPlugin bridges rather than guest source.
+  static const _bridgedPackages = {
+    'dart_internal/extract_type_arguments.dart',
+  };
+
   /// `package:expect/` files vendored verbatim from `pkg/expect/lib`.
   static const _vendoredExpectLibs = {
+    'legacy/async_minitest.dart',
     'static_type_helper.dart',
     'variations.dart',
     'minitest.dart',
@@ -468,6 +530,7 @@ class SdkSuite {
         final rel = uri.substring(8);
         if (rel.startsWith('sdk_language/')) continue;
         if (_packageShims.containsKey(rel) ||
+            _bridgedPackages.contains(rel) ||
             _vendoredExpectLibs.any((f) => rel == 'expect/$f')) {
           continue;
         }
@@ -537,10 +600,18 @@ class SdkSuite {
   }
 
   void _collectPackage(String packageRel, Map<String, DartSource> sources) {
+    if (_bridgedPackages.contains(packageRel)) return;
     if (sources.containsKey(packageRel)) return;
     final shim = _packageShims[packageRel];
     if (shim != null) {
       sources[packageRel] = DartSource('package:$packageRel', shim);
+      final base = Uri.parse('package:$packageRel');
+      for (final path in _directiveUris(shim)) {
+        final uri = base.resolveUri(Uri.parse(path));
+        if (uri.scheme == 'package') {
+          _collectPackage(uri.toString().substring(8), sources);
+        }
+      }
       return;
     }
     if (packageRel.startsWith('expect/') &&
@@ -568,6 +639,11 @@ const _asyncHelperUri = 'package:expect/async_helper.dart';
 bool _usesAsyncHelper(List<DartSource> sources) =>
     sources.any((source) => source.uri.toString() == _asyncHelperUri);
 
+bool _usesExtractTypeArguments(List<DartSource> sources) => sources.any(
+  (source) =>
+      source.toString().contains(SdkExtractTypeArgumentsPlugin.libraryUri),
+);
+
 /// Keep the shim's drain function available after compilation.
 void setSdkEntrypoints(
   Compiler compiler,
@@ -583,6 +659,9 @@ void setSdkEntrypoints(
   if (_usesAsyncHelper(sources)) {
     compiler.entrypoints.add(_asyncHelperUri);
     compiler.entrypointFunctions[_asyncHelperUri] = {'drainAsyncTests'};
+  }
+  if (_usesExtractTypeArguments(sources)) {
+    compiler.addPlugin(SdkExtractTypeArgumentsPlugin());
   }
 }
 
@@ -624,10 +703,27 @@ bool isExpectedMissingSdkMainError(
       final path = part.uri.stringValue;
       if (path != null && hasMain(uri.resolve(path))) return true;
     }
+    for (final exp in unit.directives.whereType<ExportDirective>()) {
+      if (_exportDirectiveAllowsMain(exp) &&
+          hasMain(uri.resolve(selectedDirectiveUri(exp)))) {
+        return true;
+      }
+    }
     return false;
   }
 
   return !hasMain(Uri.parse(test.uri));
+}
+
+bool _exportDirectiveAllowsMain(ExportDirective directive) {
+  for (final combinator in directive.combinators) {
+    if (combinator is ShowCombinator) {
+      if (!combinator.shownNames.any((n) => n.name == 'main')) return false;
+    } else if (combinator is HideCombinator) {
+      if (combinator.hiddenNames.any((n) => n.name == 'main')) return false;
+    }
+  }
+  return true;
 }
 
 Future<void> executeSdkMain(
@@ -652,7 +748,13 @@ Future<void> executeSdkMain(
   final source = sources.firstWhere(
     (source) => source.uri.toString() == test.uri,
   );
-  runtime.addPlugin(SdkEnvironmentPlugin(source.toString()));
+  final envPlugin = SdkEnvironmentPlugin(source.toString());
+  if (envPlugin.values.isNotEmpty) {
+    runtime.addPlugin(envPlugin);
+  }
+  if (_usesExtractTypeArguments(sources)) {
+    runtime.addPlugin(SdkExtractTypeArgumentsPlugin());
+  }
   await runtime.executeLib(
     test.uri,
     'main',
@@ -686,6 +788,11 @@ Map<String, Object?> _sdkMainArguments(SdkTest test, List<DartSource> sources) {
       final path = part.uri.stringValue;
       if (path == null) continue;
       final parameters = findParameters(uri.resolve(path));
+      if (parameters != null) return parameters;
+    }
+    for (final exp in unit.directives.whereType<ExportDirective>()) {
+      if (!_exportDirectiveAllowsMain(exp)) continue;
+      final parameters = findParameters(uri.resolve(selectedDirectiveUri(exp)));
       if (parameters != null) return parameters;
     }
     return null;
@@ -764,6 +871,8 @@ Future<TestOutcome> runSdkTestSources(
   Compiler compiler,
   List<DartSource> sources,
 ) async {
+  final expectsCompileError =
+      test.kind == TestKind.negative || test.kind == TestKind.syntaxError;
   setSdkEntrypoints(compiler, test, sources);
   final Program program;
   try {
@@ -771,19 +880,15 @@ Future<TestOutcome> runSdkTestSources(
   } on ArgumentError catch (error) {
     return isExpectedMissingSdkMainError(error, test, sources)
         ? TestOutcome.passed
-        : test.kind == TestKind.negative
+        : expectsCompileError
         ? TestOutcome.failed
         : TestOutcome.compileError;
   } on CompileError {
-    return test.kind == TestKind.negative
-        ? TestOutcome.passed
-        : TestOutcome.compileError;
+    return expectsCompileError ? TestOutcome.passed : TestOutcome.compileError;
   } catch (_) {
-    return test.kind == TestKind.negative
-        ? TestOutcome.failed
-        : TestOutcome.compileError;
+    return expectsCompileError ? TestOutcome.failed : TestOutcome.compileError;
   }
-  if (test.kind == TestKind.negative) {
+  if (expectsCompileError) {
     // Compiled but the SDK expected a static error.
     return TestOutcome.failed;
   }

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dart_eval/dart_eval.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -91,6 +92,44 @@ void main() {
     });
 
     tearDown(() => checkout.deleteSync(recursive: true));
+
+    test(
+      'checks syntax variants without a launcher or static-error opt-in',
+      () async {
+        source('syntax.dart', '''
+void main
+/* //# broken: syntax error
+()
+*/ //# broken: continued
+{}
+''');
+        final fixture = suite.classify('syntax.dart');
+        final variants = suite.variants(fixture);
+        expect(variants.map((v) => v.kind), [
+          TestKind.runnable,
+          TestKind.syntaxError,
+        ]);
+        expect(
+          await runSdkTest(suite, fixture, Compiler()),
+          TestOutcome.passed,
+        );
+      },
+    );
+
+    test('legacy async helper shares the canonical shim and drain', () async {
+      source('legacy.dart', '''
+import 'package:async_helper/async_helper.dart';
+import 'package:expect/async_helper.dart' as canonical;
+import 'dart:async';
+void main() {
+  asyncStart();
+  Future<void>.delayed(Duration.zero, canonical.asyncEnd);
+}
+''');
+      final fixture = suite.classify('legacy.dart');
+      expect(fixture.kind, TestKind.runnable);
+      expect(await runSdkTest(suite, fixture, Compiler()), TestOutcome.passed);
+    });
 
     test(
       'old roots are unsupported before negative and import classification',

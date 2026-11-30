@@ -13,8 +13,17 @@ const expectShim = '''
 class ExpectException implements Exception {
   ExpectException(this.message);
   final String message;
+  static String? Function()? _testNameCallback;
+  static void setTestNameCallback(String? Function() callback) {
+    _testNameCallback = callback;
+  }
   @override
-  String toString() => 'ExpectException(\$message)';
+  String toString() {
+    final name = _testNameCallback?.call();
+    return name == null
+        ? 'ExpectException(\$message)'
+        : 'ExpectException(\$name: \$message)';
+  }
 }
 
 class Expect {
@@ -434,4 +443,87 @@ const factory = Object();
 const literal = Object();
 const optionalTypeArgs = Object();
 const useResult = Object();
+''';
+
+/// Compact `package:collection/equality.dart` covering the const equality
+/// classes referenced by `tests/language/regress/regress14348_test.dart`.
+const collectionEqualityShim = '''
+abstract class Equality<E> {
+  const factory Equality() = DefaultEquality<E>;
+  bool equals(E e1, E e2);
+  int hash(E e);
+  bool isValidKey(Object? o);
+}
+
+class DefaultEquality<E> implements Equality<E> {
+  const DefaultEquality();
+  @override
+  bool equals(Object? e1, Object? e2) => e1 == e2;
+  @override
+  int hash(Object? e) => e.hashCode;
+  @override
+  bool isValidKey(Object? o) => true;
+}
+
+class UnorderedIterableEquality<E> implements Equality<Iterable<E>> {
+  final Equality<E> _elementEquality;
+  const UnorderedIterableEquality([
+    Equality<E> elementEquality = const DefaultEquality<Never>(),
+  ]) : _elementEquality = elementEquality;
+
+  @override
+  bool equals(Iterable<E>? elements1, Iterable<E>? elements2) {
+    if (identical(elements1, elements2)) return true;
+    if (elements1 == null || elements2 == null) return false;
+    final list1 = elements1.toList();
+    final list2 = elements2.toList();
+    if (list1.length != list2.length) return false;
+    for (final e1 in list1) {
+      var found = false;
+      for (var i = 0; i < list2.length; i++) {
+        if (_elementEquality.equals(e1, list2[i])) {
+          list2.removeAt(i);
+          found = true;
+          break;
+        }
+      }
+      if (!found) return false;
+    }
+    return true;
+  }
+
+  @override
+  int hash(Iterable<E>? elements) => elements.hashCode;
+
+  @override
+  bool isValidKey(Object? o) => o is Iterable<E>;
+}
+
+class MapEquality<K, V> implements Equality<Map<K, V>> {
+  final Equality<K> _keyEquality;
+  final Equality<V> _valueEquality;
+  const MapEquality({
+    Equality<K> keys = const DefaultEquality<Never>(),
+    Equality<V> values = const DefaultEquality<Never>(),
+  }) : _keyEquality = keys,
+       _valueEquality = values;
+
+  @override
+  bool equals(Map<K, V>? map1, Map<K, V>? map2) {
+    if (identical(map1, map2)) return true;
+    if (map1 == null || map2 == null) return false;
+    if (map1.length != map2.length) return false;
+    for (final key in map1.keys) {
+      if (!map2.containsKey(key)) return false;
+      if (!_valueEquality.equals(map1[key] as V, map2[key] as V)) return false;
+    }
+    return true;
+  }
+
+  @override
+  int hash(Map<K, V>? map) => map.hashCode;
+
+  @override
+  bool isValidKey(Object? o) => o is Map<K, V>;
+}
 ''';

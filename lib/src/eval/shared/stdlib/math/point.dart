@@ -44,23 +44,20 @@ class $Point<T extends num> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       generics: {
-        'T': BridgeGenericParam($extends: BridgeTypeRef(CoreTypes.num, [])),
+        'T': BridgeGenericParam($extends: BridgeTypeRef(CoreTypes.num)),
       },
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'x',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'y',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
@@ -68,10 +65,8 @@ class $Point<T extends num> implements $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       '+': BridgeMethodDef(
         BridgeFunctionDef(
@@ -80,7 +75,6 @@ class $Point<T extends num> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -94,7 +88,6 @@ class $Point<T extends num> implements $Instance {
           ],
         ),
       ),
-
       '-': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -102,7 +95,6 @@ class $Point<T extends num> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -116,7 +108,6 @@ class $Point<T extends num> implements $Instance {
           ],
         ),
       ),
-
       '*': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -124,21 +115,18 @@ class $Point<T extends num> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'factor',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.num)),
               false,
             ),
           ],
         ),
       ),
-
       'distanceTo': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
           params: [
             BridgeParameter(
               'other',
@@ -152,11 +140,9 @@ class $Point<T extends num> implements $Instance {
           ],
         ),
       ),
-
       'squaredDistanceTo': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -174,26 +160,16 @@ class $Point<T extends num> implements $Instance {
     getters: {
       'magnitude': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.double)),
         ),
       ),
     },
-    setters: {},
     fields: {
-      'x': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-        isStatic: false,
-      ),
-
-      'y': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-        isStatic: false,
-      ),
+      'x': BridgeFieldDef(BridgeTypeAnnotation(BridgeTypeRef.ref('T'))),
+      'y': BridgeFieldDef(BridgeTypeAnnotation(BridgeTypeRef.ref('T'))),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Point.new] constructor

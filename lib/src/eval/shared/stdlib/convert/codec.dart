@@ -25,6 +25,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -45,6 +46,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $LineSplitter;
 
 import './converter.dart';
+import 'json_hooks.dart' as hooks;
 
 /// dart_eval bridge binding for [Codec]
 class $Codec$bridge<S, T> extends Codec<S, T> with $Bridge<Codec<S, T>> {
@@ -78,25 +80,17 @@ class $Codec$bridge<S, T> extends Codec<S, T> with $Bridge<Codec<S, T>> {
       $type,
       isAbstract: true,
       isMixinClass: true,
-
       generics: {'S': BridgeGenericParam(), 'T': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'encode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'input',
@@ -106,11 +100,9 @@ class $Codec$bridge<S, T> extends Codec<S, T> with $Bridge<Codec<S, T>> {
           ],
         ),
       ),
-
       'decode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'encoded',
@@ -120,17 +112,15 @@ class $Codec$bridge<S, T> extends Codec<S, T> with $Bridge<Codec<S, T>> {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -155,13 +145,9 @@ class $Codec$bridge<S, T> extends Codec<S, T> with $Bridge<Codec<S, T>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'decoder': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -170,13 +156,9 @@ class $Codec$bridge<S, T> extends Codec<S, T> with $Bridge<Codec<S, T>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'inverted': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -185,15 +167,11 @@ class $Codec$bridge<S, T> extends Codec<S, T> with $Bridge<Codec<S, T>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [Codec.new] constructor
@@ -281,12 +259,14 @@ class $Codec$bridge<S, T> extends Codec<S, T> with $Bridge<Codec<S, T>> {
 
 /// dart_eval lightweight wrapper binding for [Codec]
 class $Codec<S, T> implements $Instance {
+  /// Compile-time declaration shared with the bridge binding.
+  static const $declaration = $Codec$bridge.$declaration;
+
   /// Compile-time type specification of [$Codec]
   static const $spec = BridgeTypeSpec('dart:convert', 'Codec');
 
   /// Compile-time type declaration of [$Codec]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override

@@ -71,39 +71,27 @@ class $StreamSubscription<T> implements $Instance {
     BridgeClassType(
       $type,
       isAbstract: true,
-
       generics: {'T': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'cancel': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'onData': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'handleData',
@@ -120,7 +108,6 @@ class $StreamSubscription<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -129,33 +116,27 @@ class $StreamSubscription<T> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'onError': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'handleError',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'onDone': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'handleDone',
@@ -165,8 +146,6 @@ class $StreamSubscription<T> implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -175,19 +154,16 @@ class $StreamSubscription<T> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'pause': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'resumeSignal',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.future, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
                   BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
                 ]),
                 nullable: true,
@@ -196,29 +172,22 @@ class $StreamSubscription<T> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'resume': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'asFuture': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'E': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
+          generics: {'E': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'futureValue',
@@ -227,25 +196,19 @@ class $StreamSubscription<T> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
     getters: {
       'isPaused': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   final $Instance _superclass;
@@ -339,7 +302,8 @@ class $StreamSubscription<T> implements $Instance {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "void Function(T);export=false" + ";types=$_callbackType0",
+                "void Function(T);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic data) {
                   _callable.call(
                     runtime,

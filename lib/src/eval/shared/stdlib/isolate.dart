@@ -11,6 +11,7 @@ class DartIsolatePlugin implements EvalPlugin {
   void configureForCompile(BridgeDeclarationRegistry registry) {
     $Isolate.configureForCompile(registry);
     $RawReceivePort.configureForCompile(registry);
+    $ReceivePort.configureForCompile(registry);
     $SendPort.configureForCompile(registry);
     $Capability.configureForCompile(registry);
     $RemoteError.configureForCompile(registry);
@@ -21,6 +22,7 @@ class DartIsolatePlugin implements EvalPlugin {
   void configureForRuntime(Runtime runtime) {
     $Isolate.configureForRuntime(runtime);
     $RawReceivePort.configureForRuntime(runtime);
+    $ReceivePort.configureForRuntime(runtime);
     $SendPort.configureForRuntime(runtime);
     $Capability.configureForRuntime(runtime);
     $RemoteError.configureForRuntime(runtime);

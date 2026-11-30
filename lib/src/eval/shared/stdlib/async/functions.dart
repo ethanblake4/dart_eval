@@ -54,12 +54,11 @@ class $unawaitedFn {
     'unawaited',
     BridgeFunctionDef(
       returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-      namedParams: [],
       params: [
         BridgeParameter(
           'future',
           BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
             ]),
             nullable: true,
@@ -69,7 +68,6 @@ class $unawaitedFn {
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -97,45 +95,8 @@ class $runZonedFn {
     'dart:async',
     'runZoned',
     BridgeFunctionDef(
-      generics: {'R': BridgeGenericParam()},
       returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-      namedParams: [
-        BridgeParameter(
-          'zoneValues',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
-                nullable: true,
-              ),
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
-                nullable: true,
-              ),
-            ]),
-            nullable: true,
-          ),
-          true,
-        ),
-
-        BridgeParameter(
-          'zoneSpecification',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
-          true,
-        ),
-
-        BridgeParameter(
-          'onError',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
-          true,
-        ),
-      ],
+      generics: {'R': BridgeGenericParam()},
       params: [
         BridgeParameter(
           'body',
@@ -143,17 +104,43 @@ class $runZonedFn {
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-                params: [],
-                namedParams: [],
               ),
             ),
           ),
           false,
         ),
       ],
+      namedParams: [
+        BridgeParameter(
+          'zoneValues',
+          BridgeTypeAnnotation(
+            BridgeTypeRef(CoreTypes.map, [
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.object),
+                nullable: true,
+              ),
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.object),
+                nullable: true,
+              ),
+            ]),
+            nullable: true,
+          ),
+          true,
+        ),
+        BridgeParameter(
+          'zoneSpecification',
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
+          true,
+        ),
+        BridgeParameter(
+          'onError',
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
+          true,
+        ),
+      ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -218,36 +205,8 @@ class $runZonedGuardedFn {
     'dart:async',
     'runZonedGuarded',
     BridgeFunctionDef(
-      generics: {'R': BridgeGenericParam()},
       returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R'), nullable: true),
-      namedParams: [
-        BridgeParameter(
-          'zoneValues',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.map, [
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
-                nullable: true,
-              ),
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
-                nullable: true,
-              ),
-            ]),
-            nullable: true,
-          ),
-          true,
-        ),
-
-        BridgeParameter(
-          'zoneSpecification',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
-          true,
-        ),
-      ],
+      generics: {'R': BridgeGenericParam()},
       params: [
         BridgeParameter(
           'body',
@@ -255,14 +214,11 @@ class $runZonedGuardedFn {
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
-                params: [],
-                namedParams: [],
               ),
             ),
           ),
           false,
         ),
-
         BridgeParameter(
           'onError',
           BridgeTypeAnnotation(
@@ -274,28 +230,47 @@ class $runZonedGuardedFn {
                 params: [
                   BridgeParameter(
                     'error',
-                    BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+                    BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
                     false,
                   ),
-
                   BridgeParameter(
                     'stack',
-                    BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.stackTrace, []),
-                    ),
+                    BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace)),
                     false,
                   ),
                 ],
-                namedParams: [],
               ),
             ),
           ),
           false,
         ),
       ],
+      namedParams: [
+        BridgeParameter(
+          'zoneValues',
+          BridgeTypeAnnotation(
+            BridgeTypeRef(CoreTypes.map, [
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.object),
+                nullable: true,
+              ),
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.object),
+                nullable: true,
+              ),
+            ]),
+            nullable: true,
+          ),
+          true,
+        ),
+        BridgeParameter(
+          'zoneSpecification',
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
+          true,
+        ),
+      ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -321,8 +296,8 @@ class $runZonedGuardedFn {
         final _callbackType1 = runtime.lookupType(CoreTypes.stackTrace);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "void Function(Object, StackTrace);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "void Function(Object, StackTrace);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (Object error, StackTrace stack) {
             _callable.call(
               runtime,

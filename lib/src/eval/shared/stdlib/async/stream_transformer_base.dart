@@ -83,42 +83,33 @@ class $StreamTransformerBase$bridge<S, T> extends StreamTransformerBase<S, T>
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
-      generics: {'S': BridgeGenericParam(), 'T': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(AsyncTypes.streamTransformer, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
           BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
         ]),
       ],
+      isAbstract: true,
+      generics: {'S': BridgeGenericParam(), 'T': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                 ]),
               ),
@@ -126,29 +117,22 @@ class $StreamTransformerBase$bridge<S, T> extends StreamTransformerBase<S, T>
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(AsyncTypes.streamTransformer, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [StreamTransformerBase.new] constructor
@@ -194,12 +178,14 @@ class $StreamTransformerBase$bridge<S, T> extends StreamTransformerBase<S, T>
 
 /// dart_eval lightweight wrapper binding for [StreamTransformerBase]
 class $StreamTransformerBase<S, T> implements $Instance {
+  /// Compile-time declaration shared with the bridge binding.
+  static const $declaration = $StreamTransformerBase$bridge.$declaration;
+
   /// Compile-time type specification of [$StreamTransformerBase]
   static const $spec = BridgeTypeSpec('dart:async', 'StreamTransformerBase');
 
   /// Compile-time type declaration of [$StreamTransformerBase]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override
@@ -240,7 +226,25 @@ class $StreamTransformerBase<S, T> implements $Instance {
     Object? c,
   ) {
     final self = target! as $StreamTransformerBase;
-    final result = self.$value.bind((r as $Value?)!.$value);
+    final result = self.$value.bind(
+      (() {
+        final streamPayloadType =
+            runtime.runtimeTypeArgumentAt(self.$getRuntimeType(runtime), 0) ??
+            runtime.lookupType(CoreTypes.dynamic);
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<dynamic>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) =>
+                    TypedInterop.exportExternal(payload, runtime: runtime)
+                        as dynamic,
+              ),
+            )
+            .cast<dynamic>();
+      })(),
+    );
     return $Stream.wrap(
       result.map(
         (e) => (e is List || e is Map || e is Set

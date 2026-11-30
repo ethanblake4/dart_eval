@@ -79,57 +79,49 @@ class $Expando<T extends Object> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       generics: {
-        'T': BridgeGenericParam($extends: BridgeTypeRef(CoreTypes.object, [])),
+        'T': BridgeGenericParam($extends: BridgeTypeRef(CoreTypes.object)),
       },
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'name',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
+                BridgeTypeRef(CoreTypes.string),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       '[]': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T'), nullable: true),
-          namedParams: [],
           params: [
             BridgeParameter(
               'object',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
           ],
         ),
       ),
-
       '[]=': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'object',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T'), nullable: true),
@@ -139,19 +131,13 @@ class $Expando<T extends Object> implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
       'name': BridgeFieldDef(
-        BridgeTypeAnnotation(
-          BridgeTypeRef(CoreTypes.string, []),
-          nullable: true,
-        ),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string), nullable: true),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Expando.new] constructor

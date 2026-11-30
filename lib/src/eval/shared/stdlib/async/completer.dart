@@ -83,34 +83,22 @@ class $Completer<T> implements $Instance {
     BridgeClassType(
       $type,
       isAbstract: true,
-
       generics: {'T': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isFactory: true,
       ),
-
       'sync': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isFactory: true,
       ),
     },
-
     methods: {
       'complete': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'value',
@@ -124,32 +112,27 @@ class $Completer<T> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'completeError': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'error',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'stackTrace',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stackTrace, []),
+                BridgeTypeRef(CoreTypes.stackTrace),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
@@ -157,31 +140,22 @@ class $Completer<T> implements $Instance {
       'future': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isCompleted': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Completer.new] constructor

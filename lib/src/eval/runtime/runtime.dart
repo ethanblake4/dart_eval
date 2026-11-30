@@ -458,10 +458,9 @@ class Runtime {
 
   TypedProgram get guestIsolateTypedProgram => _typedProgram;
 
-  /// Const collection payloads are interned before their guest wrappers exist.
-  bool guestIsolateConstCollection(Object value) => _constIntern.values.any(
-    (bucket) => bucket.any((entry) => identical(entry.$3, value)),
-  );
+  /// Const collection payloads and const instances are tracked by identity.
+  bool guestIsolateConstCollection(Object value) =>
+      _constInternSet.contains(value);
 
   /// Descriptor rows contain only integer references, never runtime resources.
   List<Object?> guestIsolateTypes() {
@@ -554,6 +553,7 @@ class Runtime {
   /// Each entry records the type, key parts and whether they compare loosely
   /// (host `==`) instead of by identity.
   final _constIntern = <int, List<(int, List<Object?>, Object?, bool)>>{};
+  final _constInternSet = Set<Object>.identity();
 
   /// Canonical `String` instances for interned const keys: equal const
   /// strings built at different sites share a key part, mirroring the

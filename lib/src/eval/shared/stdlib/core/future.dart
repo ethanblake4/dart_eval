@@ -826,7 +826,6 @@ class $Future<T> implements Future<T>, $Instance {
   Future<T> whenComplete(FutureOr<void> Function() action) =>
       $value.whenComplete(action);
 
-  @override
   void ignore() => $value.ignore();
 }
 
@@ -891,15 +890,13 @@ $Value? _futureError(Runtime runtime, Object? r, Object? s, Object? c) {
   // wrapper in the host future and can never be wrapped again on surfacing.
   final error = r is $Value ? r : _futureArg(runtime, r);
   final stackTrace = _futureArg(runtime, s);
+  final resolvedTrace = stackTrace is StackTrace
+      ? TypedExceptions.preserveTrace(stackTrace)
+      : stackTrace is TypedInstance
+      ? TypedExceptions.preserveTrace(_GuestStackTrace(stackTrace, runtime))
+      : null;
   return $Future.wrap(
-    Future.error(
-      error ?? Object(),
-      stackTrace is StackTrace
-          ? stackTrace
-          : stackTrace is TypedInstance
-          ? _GuestStackTrace(stackTrace, runtime)
-          : null,
-    ),
+    Future.error(error ?? Object(), resolvedTrace),
     runtime: runtime,
     // An error future never completes with a value — `Future<Never>` passes
     // every `Future<T>` await gate (Never <: T) so `await` still throws it.

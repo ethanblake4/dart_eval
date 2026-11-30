@@ -8,6 +8,8 @@ import 'package:dart_eval/stdlib/core.dart';
 import 'package:dart_eval/stdlib/async.dart' show $TimeoutException;
 import 'package:dart_eval/stdlib/typed_data.dart';
 import 'package:dart_eval/src/eval/runtime/record.dart';
+import 'package:dart_eval/src/eval/runtime/runtime.dart'
+    show TypedRuntimeInterop;
 import 'package:dart_eval/src/eval/shared/stdlib/isolate/ports.dart';
 import 'package:dart_eval/src/eval/shared/stdlib/isolate/isolate.dart';
 import 'typed_closure.dart';
@@ -156,6 +158,7 @@ final class _Encoder {
         ref(value.superclass),
         value.values.map(ref).toList(),
         ref(value.dispatchRoot),
+        runtime.guestIsolateConstCollection(value),
       ]);
     } else if (value is $Record) {
       node.addAll([
@@ -163,6 +166,7 @@ final class _Encoder {
         value.$getRuntimeType(runtime),
         value.mapping,
         value.fields.map(ref).toList(),
+        runtime.guestIsolateConstCollection(value),
       ]);
     } else if (value is $List || value is $Map || value is $Set) {
       final wrapper = value as $Value;
@@ -176,6 +180,7 @@ final class _Encoder {
           raw.map(ref).toList(),
           (value as $List).isolateGrowable,
           frozen || value.isolateReadOnly || raw is UnmodifiableListView,
+          frozen,
         ]);
       } else if (raw is Map) {
         node.addAll([
@@ -204,7 +209,12 @@ final class _Encoder {
       if (raw == null || raw is num || raw is bool || raw is String) {
         node.addAll(['boxed', raw]);
       } else {
-        native(node, raw, true);
+        native(
+          node,
+          raw,
+          true,
+          isConst: runtime.guestIsolateConstCollection(value),
+        );
       }
     } else {
       native(node, value, false);
@@ -216,7 +226,12 @@ final class _Encoder {
       ? null
       : [value.owners, value.arguments, environment(value.parent)];
 
-  void native(List<Object?> node, Object? value, bool boxed) {
+  void native(
+    List<Object?> node,
+    Object? value,
+    bool boxed, {
+    bool isConst = false,
+  }) {
     if (value is TimeoutException) {
       node.addAll(['timeout', boxed, value.message, ref(value.duration)]);
       return;
@@ -231,7 +246,7 @@ final class _Encoder {
       return;
     }
     if (value is Duration) {
-      node.addAll(['duration', boxed, value.inMicroseconds]);
+      node.addAll(['duration', boxed, value.inMicroseconds, isConst]);
       return;
     }
     if (value is StateError ||
@@ -407,6 +422,13 @@ final class _Decoder {
         for (var i = 0; i < refs.length; i++) {
           instance.values[i] = ref(refs[i]);
         }
+        if (node.length > 6 && node[6] == true) {
+          final canonical =
+              runtime.internConst(instance, instance.$getRuntimeType(runtime))
+                  as TypedInstance;
+          save(canonical);
+          return canonical;
+        }
         return instance;
       case 'member':
         final receiverId = node[1] as int;
@@ -444,15 +466,21 @@ final class _Decoder {
       case 'record':
         final refs = (node[3] as List).cast<int>();
         final fields = List<Object?>.filled(refs.length, null);
+        final recordType = type(node[1] as int);
         final record = $Record(
           fields,
           (node[2] as Map).cast<String, int>(),
-          type(node[1] as int),
+          recordType,
           runtime,
         );
         save(record);
         for (var i = 0; i < refs.length; i++) {
           fields[i] = ref(refs[i]);
+        }
+        if (node.length > 4 && node[4] == true) {
+          final canonical = runtime.internConst(record, recordType) as $Record;
+          save(canonical);
+          return canonical;
         }
         return record;
       case 'list':
@@ -463,12 +491,30 @@ final class _Decoder {
           growable: node[3] as bool,
         );
         final readOnly = node[4] as bool;
+        final isConst = node.length > 5 && node[5] == true;
+        final listType = type(node[1] as int);
+        if (isConst) {
+          for (var i = 0; i < refs.length; i++) {
+            raw[i] = ref(refs[i]);
+          }
+          final canonical =
+              runtime.internConst(raw, listType) as List<Object?>;
+          final wrapper = TypedNativeList.wrap(
+            canonical,
+            isolateGrowable: false,
+            isolateReadOnly: true,
+            runtime: runtime,
+            runtimeTypeId: listType,
+          );
+          save(wrapper);
+          return wrapper;
+        }
         final wrapper = TypedNativeList.wrap(
           readOnly ? UnmodifiableListView(raw) : raw,
           isolateGrowable: node[3] as bool,
           isolateReadOnly: readOnly,
           runtime: runtime,
-          runtimeTypeId: type(node[1] as int),
+          runtimeTypeId: listType,
         );
         save(wrapper);
         for (var i = 0; i < refs.length; i++) {
@@ -477,13 +523,28 @@ final class _Decoder {
         return wrapper;
       case 'map':
         final readOnly = node[3] as bool;
-        final raw = node[4] == true
+        final isConst = node[4] == true;
+        final mapType = type(node[1] as int);
+        final raw = isConst
             ? TypedCollections.newConstMap(runtime)
             : TypedCollections.newMap(runtime);
+        if (isConst) {
+          for (final pair in node[2] as List) {
+            raw[ref(pair[0] as int)] = ref(pair[1] as int);
+          }
+          final canonical = runtime.internConst(raw, mapType) as Map;
+          final wrapper = TypedNativeMap.wrap(
+            canonical,
+            runtime: runtime,
+            runtimeTypeId: mapType,
+          );
+          save(wrapper);
+          return wrapper;
+        }
         final wrapper = TypedNativeMap.wrap(
           readOnly ? UnmodifiableMapView(raw) : raw,
           runtime: runtime,
-          runtimeTypeId: type(node[1] as int),
+          runtimeTypeId: mapType,
         );
         save(wrapper);
         for (final pair in node[2] as List) {
@@ -492,17 +553,31 @@ final class _Decoder {
         return wrapper;
       case 'set':
         final readOnly = node[3] as bool;
+        final isConst = node[4] == true;
         final identity = node[5] as bool;
+        final setType = type(node[1] as int);
         final raw = identity
             ? LinkedHashSet<Object?>.identity()
-            : node[4] == true
+            : isConst
             ? TypedCollections.newConstSet(runtime)
             : TypedCollections.newSet(runtime);
+        if (isConst) {
+          raw.addAll((node[2] as List).cast<int>().map(ref));
+          final canonical = runtime.internConst(raw, setType) as Set;
+          final wrapper = $Set.wrap(
+            canonical,
+            isolateIdentity: identity,
+            runtime: runtime,
+            runtimeTypeId: setType,
+          );
+          save(wrapper);
+          return wrapper;
+        }
         final wrapper = $Set.wrap(
           readOnly ? UnmodifiableSetView(raw) : raw,
           isolateIdentity: identity,
           runtime: runtime,
-          runtimeTypeId: type(node[1] as int),
+          runtimeTypeId: setType,
         );
         save(wrapper);
         raw.addAll((node[2] as List).cast<int>().map(ref));
@@ -520,7 +595,14 @@ final class _Decoder {
         return save(node[1] == true ? $DateTime.wrap(value) : value);
       case 'duration':
         final value = Duration(microseconds: node[2] as int);
-        return save(node[1] == true ? $Duration.wrap(value) : value);
+        if (node[1] != true) return save(value);
+        final wrapped = $Duration.wrap(value);
+        if (node.length > 3 && node[3] == true) {
+          return save(
+            runtime.internConst(wrapped, runtime.lookupType(CoreTypes.duration)),
+          );
+        }
+        return save(wrapped);
       case 'timeout':
         final value = TimeoutException(
           node[2] as String?,

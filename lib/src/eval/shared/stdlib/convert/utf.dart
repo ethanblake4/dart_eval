@@ -23,6 +23,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -49,6 +50,7 @@ import 'package:dart_eval/stdlib/async.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -73,6 +75,7 @@ import './byte_conversion.dart';
 import './codec.dart';
 import '../typed_data/typed_data.dart';
 import './string_conversion_sink.dart';
+import 'json_hooks.dart' as hooks;
 
 /// dart_eval wrapper binding for [Utf8Decoder]
 class $Utf8Decoder implements $Instance {
@@ -100,31 +103,30 @@ class $Utf8Decoder implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.converter, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformer, [
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
       ],
     ),
@@ -135,34 +137,30 @@ class $Utf8Decoder implements $Instance {
           namedParams: [
             BridgeParameter(
               'allowMalformed',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -172,47 +170,40 @@ class $Utf8Decoder implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'codeUnits',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -220,27 +211,25 @@ class $Utf8Decoder implements $Instance {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'next',
               BridgeTypeAnnotation(
                 BridgeTypeRef(ConvertTypes.converter, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                 ]),
               ),
@@ -249,19 +238,17 @@ class $Utf8Decoder implements $Instance {
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.byteConversionSink, []),
+            BridgeTypeRef(ConvertTypes.byteConversionSink),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.sink, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
               false,
@@ -270,11 +257,8 @@ class $Utf8Decoder implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Utf8Decoder.new] constructor
@@ -465,14 +449,13 @@ class $Utf8Codec implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
-        BridgeTypeRef(ConvertTypes.encoding, []),
+        BridgeTypeRef(ConvertTypes.encoding),
         BridgeTypeRef(ConvertTypes.codec, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
@@ -485,71 +468,64 @@ class $Utf8Codec implements $Instance {
           namedParams: [
             BridgeParameter(
               'allowMalformed',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'encode': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8List, []),
+            BridgeTypeRef(TypedDataTypes.uint8List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'string',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
       ),
-
       'decode': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [
-            BridgeParameter(
-              'allowMalformed',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.bool, []),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'codeUnits',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'allowMalformed',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.bool),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
+          generics: {'R': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -557,7 +533,7 @@ class $Utf8Codec implements $Instance {
                 BridgeTypeRef(ConvertTypes.codec, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
@@ -568,23 +544,21 @@ class $Utf8Codec implements $Instance {
           ],
         ),
       ),
-
       'decodeStream': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'byteStream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -599,52 +573,39 @@ class $Utf8Codec implements $Instance {
       'encoder': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.utf8Encoder, []),
+            BridgeTypeRef(ConvertTypes.utf8Encoder),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'decoder': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.utf8Decoder, []),
+            BridgeTypeRef(ConvertTypes.utf8Decoder),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'name': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
       ),
-
       'inverted': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.codec, [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Utf8Codec.new] constructor
@@ -819,29 +780,28 @@ class $Utf8Encoder implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.converter, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformerBase, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
         BridgeTypeRef(AsyncTypes.streamTransformer, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
         ]),
@@ -849,34 +809,27 @@ class $Utf8Encoder implements $Instance {
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
               false,
@@ -884,45 +837,38 @@ class $Utf8Encoder implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
       ),
-
       'convert': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.uint8List, []),
+            BridgeTypeRef(TypedDataTypes.uint8List),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'string',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
-
             BridgeParameter(
               'end',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
@@ -930,17 +876,15 @@ class $Utf8Encoder implements $Instance {
           ],
         ),
       ),
-
       'fuse': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'TT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(ConvertTypes.converter, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
             ]),
           ),
-          namedParams: [],
+          generics: {'TT': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'other',
@@ -948,7 +892,7 @@ class $Utf8Encoder implements $Instance {
                 BridgeTypeRef(ConvertTypes.converter, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                   BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
@@ -959,13 +903,11 @@ class $Utf8Encoder implements $Instance {
           ],
         ),
       ),
-
       'startChunkedConversion': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.stringConversionSink, []),
+            BridgeTypeRef(ConvertTypes.stringConversionSink),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
@@ -973,7 +915,7 @@ class $Utf8Encoder implements $Instance {
                 BridgeTypeRef(CoreTypes.sink, [
                   BridgeTypeAnnotation(
                     BridgeTypeRef(CoreTypes.list, [
-                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                      BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     ]),
                   ),
                 ]),
@@ -984,11 +926,8 @@ class $Utf8Encoder implements $Instance {
         ),
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Utf8Encoder.new] constructor

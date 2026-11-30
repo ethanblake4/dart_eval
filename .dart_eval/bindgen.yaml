@@ -533,7 +533,14 @@ libraries:
           send:
             hook: guestSendPortSend
       ReceivePort:
-        include: false
+        file: ports.dart
+        hooks: isolate_hooks.dart
+        imports: [dart:async]
+        constructors:
+          new:
+            hook: guestReceivePort
+          fromRawReceivePort:
+            hook: guestReceivePortFromRaw
       Capability:
         file: isolate.dart
       RemoteError:

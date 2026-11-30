@@ -75,11 +75,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-      isMixinClass: true,
-
-      generics: {'E': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(CoreTypes.set, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
@@ -91,32 +86,26 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
         ]),
       ],
+      isAbstract: true,
+      isMixinClass: true,
+      generics: {'E': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -124,7 +113,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -138,16 +126,14 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'f',
@@ -162,7 +148,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -171,7 +156,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -179,7 +163,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'f',
@@ -187,7 +170,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -196,7 +179,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -205,29 +187,24 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'f',
@@ -246,7 +223,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -255,30 +231,25 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'f',
@@ -295,7 +266,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -304,11 +274,9 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'combine',
@@ -322,14 +290,12 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -338,19 +304,16 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -363,14 +326,12 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -379,11 +340,9 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'f',
@@ -391,7 +350,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -400,7 +359,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -409,26 +367,22 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -436,7 +390,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -445,7 +399,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -454,7 +407,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -465,15 +417,13 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -481,13 +431,9 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -495,17 +441,15 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'n',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -513,7 +457,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -521,7 +464,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -530,7 +473,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -539,7 +481,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -547,17 +488,15 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'n',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -565,7 +504,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -573,7 +511,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -582,7 +520,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -591,26 +528,9 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -618,7 +538,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -627,35 +547,31 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -663,7 +579,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -672,35 +588,31 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -708,7 +620,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -717,34 +629,43 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
@@ -753,14 +674,11 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
@@ -774,56 +692,48 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'remove': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'value',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'lookup': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E'), nullable: true),
-          namedParams: [],
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'removeAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -833,18 +743,16 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'retainAll': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'elements',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -854,11 +762,9 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'removeWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -866,7 +772,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -875,7 +781,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -884,11 +789,9 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'retainWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -896,7 +799,7 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -905,7 +808,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -914,18 +816,16 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'containsAll': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -935,7 +835,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'intersection': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -943,14 +842,13 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.set, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -960,7 +858,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'union': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -968,7 +865,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
@@ -982,7 +878,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'difference': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -990,14 +885,13 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.set, [
                   BridgeTypeAnnotation(
-                    BridgeTypeRef(CoreTypes.object, []),
+                    BridgeTypeRef(CoreTypes.object),
                     nullable: true,
                   ),
                 ]),
@@ -1007,19 +901,14 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
           ],
         ),
       ),
-
       'clear': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'setToString': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'set',
@@ -1032,7 +921,6 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
@@ -1044,67 +932,43 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [SetBase.new] constructor
@@ -1208,7 +1072,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "T Function(E);export=true" + ";types=$_callbackType0",
+                "T Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -1265,7 +1130,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -1325,8 +1191,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "Iterable<T> Function(E);export=true" +
-                    ";types=$_callbackType0",
+                "Iterable<T> Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return TypedInterop.exportIterable(
                     _callable.call(
@@ -1383,7 +1249,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "void Function(E);export=true" + ";types=$_callbackType0",
+                "void Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   _callable.call(
                     runtime,
@@ -1420,8 +1287,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "E Function(E, E);export=true" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "E Function(E, E);export=true"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic value, dynamic element) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -1466,8 +1333,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (s as $Value?)! as EvalCallable,
-                "T Function(T, E);export=true" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "T Function(T, E);export=true"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic previousValue, dynamic element) {
                   return TypedInterop.exportExternal(
                     _callable.call(
@@ -1507,7 +1374,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -1548,7 +1416,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -1631,7 +1500,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic value) {
                   return _callable
                           .call(
@@ -1714,7 +1584,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic value) {
                   return _callable
                           .call(
@@ -1770,7 +1641,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic value) {
                   return _callable
                           .call(
@@ -1820,7 +1692,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic value) {
                   return _callable
                           .call(
@@ -1870,7 +1743,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic value) {
                   return _callable
                           .call(
@@ -1942,7 +1816,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -1976,7 +1851,8 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "bool Function(E);export=true" + ";types=$_callbackType0",
+                "bool Function(E);export=true"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return _callable
                           .call(
@@ -2582,12 +2458,14 @@ class $SetBase$bridge<E> extends SetBase<E> with $Bridge<SetBase<E>> {
 
 /// dart_eval lightweight wrapper binding for [SetBase]
 class $SetBase<E> implements $Instance {
+  /// Compile-time declaration shared with the bridge binding.
+  static const $declaration = $SetBase$bridge.$declaration;
+
   /// Compile-time type specification of [$SetBase]
   static const $spec = BridgeTypeSpec('dart:collection', 'SetBase');
 
   /// Compile-time type declaration of [$SetBase]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override
@@ -2816,7 +2694,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(E);export=false" + ";types=$_callbackType0",
+          "T Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -2878,7 +2757,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2944,7 +2824,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(E);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -3021,7 +2902,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(E);export=false" + ";types=$_callbackType0",
+          "void Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             _callable.call(
               runtime,
@@ -3060,8 +2942,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "E Function(E, E);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "E Function(E, E);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic value, dynamic element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -3110,8 +2992,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, E);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "T Function(T, E);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic previousValue, dynamic element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -3156,7 +3038,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -3210,7 +3093,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -3324,7 +3208,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return _callable
                     .call(
@@ -3408,7 +3293,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return _callable
                     .call(
@@ -3463,7 +3349,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return _callable
                     .call(
@@ -3517,7 +3404,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return _callable
                     .call(
@@ -3571,7 +3459,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return _callable
                     .call(
@@ -3728,7 +3617,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -3767,7 +3657,8 @@ class $SetBase<E> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(E);export=false" + ";types=$_callbackType0",
+          "bool Function(E);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(

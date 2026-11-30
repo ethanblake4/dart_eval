@@ -91,11 +91,10 @@ class $Symbol implements $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'name',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
@@ -103,23 +102,12 @@ class $Symbol implements $Instance {
         isFactory: true,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
-      'unaryMinus': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.symbol, [])),
-        isStatic: true,
-      ),
-
-      'empty': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.symbol, [])),
-        isStatic: true,
-      ),
+      'unaryMinus': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
+      'empty': BridgeFieldDef(BridgeTypeAnnotation($type), isStatic: true),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Symbol.new] constructor

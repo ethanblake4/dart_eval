@@ -105,6 +105,7 @@ extension TypedRuntimeInterop on Runtime {
       if (equal) return existing;
     }
     bucket.add((keyTypeId, key, v, loose));
+    if (v != null) _constInternSet.add(v);
     return v;
   }
 
@@ -1772,6 +1773,29 @@ extension TypedRuntimeInterop on Runtime {
       rest,
       callable: callable as EvalCallable,
     );
+  }
+
+  /// Extracts the reified type arguments for [target] (e.g. `Iterable<T>` or
+  /// `Map<K, V>`) from [value]'s runtime type hierarchy, in [target]'s own
+  /// type parameter order.
+  List<int>? extractSupertypeArguments(
+    Object? value,
+    BridgeTypeSpec target,
+    int arity,
+  ) {
+    if (value is! $Value) return null;
+    final actual = value.$getRuntimeType(this);
+    final targetNominal = lookupType(target);
+    for (final superId in _typeTypes[actual]) {
+      final descriptor = _typeDescriptors[superId];
+      if (descriptor.length == 2 + arity && descriptor[0] == targetNominal) {
+        return descriptor.sublist(2);
+      }
+    }
+    if (_typeTypes[actual].contains(targetNominal)) {
+      return List<int>.filled(arity, lookupType(CoreTypes.dynamic));
+    }
+    return null;
   }
 }
 

@@ -17,6 +17,7 @@ import 'typed_frame.dart';
 import 'typed_closure.dart';
 import 'typed_call_site.dart';
 import 'typed_async.dart';
+import 'typed_exception_state.dart';
 
 /// The dynamic-call boundary uses boxed language values exclusively.
 ///
@@ -595,6 +596,9 @@ abstract final class TypedInterop {
       runtime,
       runtimeTypeId: runtimeTypeId,
     ),
+    Error() || Exception() =>
+      runtime?.wrapRegistered(value) ??
+          TypedExceptionState.boxException(value, runtime),
     _ => runtime == null ? $Object(value) : runtime.wrap(value),
   };
 

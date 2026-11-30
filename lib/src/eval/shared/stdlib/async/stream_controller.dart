@@ -85,10 +85,6 @@ class $StreamController<T> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
-      generics: {'T': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(AsyncTypes.streamSink, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
@@ -103,6 +99,8 @@ class $StreamController<T> implements $Instance {
           BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
         ]),
       ],
+      isAbstract: true,
+      generics: {'T': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
@@ -117,15 +115,12 @@ class $StreamController<T> implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'onPause',
               BridgeTypeAnnotation(
@@ -134,15 +129,12 @@ class $StreamController<T> implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'onResume',
               BridgeTypeAnnotation(
@@ -151,15 +143,12 @@ class $StreamController<T> implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'onCancel',
               BridgeTypeAnnotation(
@@ -170,27 +159,22 @@ class $StreamController<T> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
                       ]),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'sync',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [],
         ),
         isFactory: true,
       ),
-
       'broadcast': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
@@ -203,15 +187,12 @@ class $StreamController<T> implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'onCancel',
               BridgeTypeAnnotation(
@@ -220,80 +201,68 @@ class $StreamController<T> implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'sync',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "false",
             ),
           ],
-          params: [],
         ),
         isFactory: true,
       ),
     },
-
     methods: {
       'addStream': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'cancelOnError',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.bool, []),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'source',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                 ]),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'cancelOnError',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.bool),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
-
         isAbstract: true,
       ),
-
       'close': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'event',
@@ -302,32 +271,27 @@ class $StreamController<T> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addError': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'error',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'stackTrace',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stackTrace, []),
+                BridgeTypeRef(CoreTypes.stackTrace),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
@@ -335,31 +299,23 @@ class $StreamController<T> implements $Instance {
       'done': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'stream': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'sink': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -367,87 +323,59 @@ class $StreamController<T> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'isClosed': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'isPaused': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
-
       'hasListener': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
     fields: {
       'onListen': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef.genericFunction(
             BridgeFunctionDef(
               returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-              params: [],
-              namedParams: [],
             ),
           ),
           nullable: true,
         ),
-        isStatic: false,
       ),
-
       'onPause': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef.genericFunction(
             BridgeFunctionDef(
               returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-              params: [],
-              namedParams: [],
             ),
           ),
           nullable: true,
         ),
-        isStatic: false,
       ),
-
       'onResume': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef.genericFunction(
             BridgeFunctionDef(
               returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-              params: [],
-              namedParams: [],
             ),
           ),
           nullable: true,
         ),
-        isStatic: false,
       ),
-
       'onCancel': BridgeFieldDef(
         BridgeTypeAnnotation(
           BridgeTypeRef.genericFunction(
@@ -457,17 +385,14 @@ class $StreamController<T> implements $Instance {
                   BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
                 ]),
               ),
-              params: [],
-              namedParams: [],
             ),
           ),
           nullable: true,
         ),
-        isStatic: false,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [StreamController.new] constructor
@@ -756,10 +681,10 @@ class $StreamController<T> implements $Instance {
   void $setProperty(Runtime runtime, String identifier, $Value value) {
     switch (identifier) {
       case 'onListen':
-        $value.onListen = value == null || value is $null
+        $value.onListen = value is $null
             ? null
             : runtime.cachedCallback(
-                value! as EvalCallable,
+                value as EvalCallable,
                 "void Function();export=false",
                 (_callable) => () {
                   _callable.call(runtime, null, null, null, 0);
@@ -767,10 +692,10 @@ class $StreamController<T> implements $Instance {
               );
         return;
       case 'onPause':
-        $value.onPause = value == null || value is $null
+        $value.onPause = value is $null
             ? null
             : runtime.cachedCallback(
-                value! as EvalCallable,
+                value as EvalCallable,
                 "void Function();export=false",
                 (_callable) => () {
                   _callable.call(runtime, null, null, null, 0);
@@ -778,10 +703,10 @@ class $StreamController<T> implements $Instance {
               );
         return;
       case 'onResume':
-        $value.onResume = value == null || value is $null
+        $value.onResume = value is $null
             ? null
             : runtime.cachedCallback(
-                value! as EvalCallable,
+                value as EvalCallable,
                 "void Function();export=false",
                 (_callable) => () {
                   _callable.call(runtime, null, null, null, 0);
@@ -789,10 +714,10 @@ class $StreamController<T> implements $Instance {
               );
         return;
       case 'onCancel':
-        $value.onCancel = value == null || value is $null
+        $value.onCancel = value is $null
             ? null
             : runtime.cachedCallback(
-                value! as EvalCallable,
+                value as EvalCallable,
                 "FutureOr<void> Function();export=false",
                 (_callable) => () {
                   return _callable.call(runtime, null, null, null, 0)?.$value

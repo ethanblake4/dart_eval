@@ -244,6 +244,7 @@ String _setterValue(
     0,
     parameter,
     argumentSource: 'value',
+    argumentSourceIsNullable: false,
     exportValues: isBridge,
     includeNamedLabel: false,
     useDefaultValue: false,

@@ -66,14 +66,13 @@ class $base64EncodeFn {
     'dart:convert',
     'base64Encode',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
       params: [
         BridgeParameter(
           'bytes',
           BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           false,
@@ -81,7 +80,6 @@ class $base64EncodeFn {
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -112,20 +110,16 @@ class $base64DecodeFn {
     'dart:convert',
     'base64Decode',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(
-        BridgeTypeRef(TypedDataTypes.uint8List, []),
-      ),
-      namedParams: [],
+      returns: BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.uint8List)),
       params: [
         BridgeParameter(
           'source',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           false,
         ),
       ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -153,7 +147,14 @@ class $jsonEncodeFn {
     'dart:convert',
     'jsonEncode',
     BridgeFunctionDef(
-      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+      returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+      params: [
+        BridgeParameter(
+          'object',
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object), nullable: true),
+          false,
+        ),
+      ],
       namedParams: [
         BridgeParameter(
           'toEncodable',
@@ -161,20 +162,19 @@ class $jsonEncodeFn {
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(
-                  BridgeTypeRef(CoreTypes.object, []),
+                  BridgeTypeRef(CoreTypes.object),
                   nullable: true,
                 ),
                 params: [
                   BridgeParameter(
                     'nonEncodable',
                     BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     false,
                   ),
                 ],
-                namedParams: [],
               ),
             ),
             nullable: true,
@@ -182,19 +182,8 @@ class $jsonEncodeFn {
           true,
         ),
       ],
-      params: [
-        BridgeParameter(
-          'object',
-          BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.object, []),
-            nullable: true,
-          ),
-          false,
-        ),
-      ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -222,6 +211,13 @@ class $jsonDecodeFn {
     'jsonDecode',
     BridgeFunctionDef(
       returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
+      params: [
+        BridgeParameter(
+          'source',
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
+          false,
+        ),
+      ],
       namedParams: [
         BridgeParameter(
           'reviver',
@@ -229,29 +225,27 @@ class $jsonDecodeFn {
             BridgeTypeRef.genericFunction(
               BridgeFunctionDef(
                 returns: BridgeTypeAnnotation(
-                  BridgeTypeRef(CoreTypes.object, []),
+                  BridgeTypeRef(CoreTypes.object),
                   nullable: true,
                 ),
                 params: [
                   BridgeParameter(
                     'key',
                     BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     false,
                   ),
-
                   BridgeParameter(
                     'value',
                     BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.object, []),
+                      BridgeTypeRef(CoreTypes.object),
                       nullable: true,
                     ),
                     false,
                   ),
                 ],
-                namedParams: [],
               ),
             ),
             nullable: true,
@@ -259,16 +253,8 @@ class $jsonDecodeFn {
           true,
         ),
       ],
-      params: [
-        BridgeParameter(
-          'source',
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          false,
-        ),
-      ],
     ),
   );
-
   static $Value? callRegisters(
     Runtime runtime,
     Object? r,
@@ -293,8 +279,8 @@ class $jsonDecodeFn {
               );
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "Object? Function(Object?, Object?);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "Object? Function(Object?, Object?);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (Object? key, Object? value) {
                   return TypedInterop.exportExternal(
                     _callable.call(

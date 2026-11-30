@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:isolate';
 import 'dart:typed_data';
 
@@ -84,6 +85,61 @@ void guestRawReceivePortHandler(
   $Value? target,
   $Value value,
 ) => _setHandler(runtime, (target as $RawReceivePort).$value, value);
+
+final class _GuestReceivePort extends Stream<dynamic> implements ReceivePort {
+  _GuestReceivePort(this._runtime, this._rawPort) {
+    _controller = StreamController<dynamic>(sync: true, onCancel: close);
+    _rawPort.handler = (Object? message) {
+      if (!_controller.isClosed) {
+        _controller.add(TypedTransfer.decode(_runtime, message));
+      }
+    };
+  }
+
+  final Runtime _runtime;
+  final RawReceivePort _rawPort;
+  late final StreamController<dynamic> _controller;
+
+  @override
+  SendPort get sendPort => _rawPort.sendPort;
+
+  @override
+  void close() {
+    _rawPort.close();
+    if (!_controller.isClosed) {
+      _controller.close();
+    }
+  }
+
+  @override
+  StreamSubscription<dynamic> listen(
+    void Function(dynamic message)? onData, {
+    Function? onError,
+    void Function()? onDone,
+    bool? cancelOnError,
+  }) => _controller.stream.listen(
+    onData,
+    onError: onError,
+    onDone: onDone,
+    cancelOnError: cancelOnError,
+  );
+}
+
+$Value? guestReceivePort(Runtime runtime, $Value? _, List<$Value?> args) {
+  final debugName = args.isNotEmpty ? args[0]?.$value as String? ?? '' : '';
+  return $ReceivePort.wrap(
+    _GuestReceivePort(runtime, RawReceivePort(null, debugName)),
+  );
+}
+
+$Value? guestReceivePortFromRaw(
+  Runtime runtime,
+  $Value? _,
+  List<$Value?> args,
+) {
+  final raw = (args[0] as $RawReceivePort).$value;
+  return $ReceivePort.wrap(_GuestReceivePort(runtime, raw));
+}
 
 $Value? guestSendPortSend(
   Runtime runtime,

@@ -25,6 +25,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -43,6 +44,8 @@ import 'package:dart_eval/stdlib/core.dart'
         $StringConversionSink,
         $ClosableStringSink,
         $LineSplitter;
+
+import 'json_hooks.dart' as hooks;
 
 /// dart_eval wrapper binding for [ChunkedConversionSink]
 class $ChunkedConversionSink<T> implements $Instance {
@@ -70,30 +73,21 @@ class $ChunkedConversionSink<T> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
-      generics: {'T': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(CoreTypes.sink, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
         ]),
       ],
+      isAbstract: true,
+      generics: {'T': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
-
       'withCallback': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'callback',
@@ -114,7 +108,6 @@ class $ChunkedConversionSink<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -125,12 +118,10 @@ class $ChunkedConversionSink<T> implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'chunk',
@@ -139,25 +130,17 @@ class $ChunkedConversionSink<T> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'close': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [ChunkedConversionSink.withCallback] constructor
@@ -183,7 +166,8 @@ class $ChunkedConversionSink<T> implements $Instance {
           );
           return runtime.cachedCallback(
             (r as $Value?)! as EvalCallable,
-            "void Function(List<T>);export=false" + ";types=$_callbackType0",
+            "void Function(List<T>);export=false"
+            ";types=$_callbackType0",
             (_callable) => (List<dynamic> accumulated) {
               _callable.call(
                 runtime,

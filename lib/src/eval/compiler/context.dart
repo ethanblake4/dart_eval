@@ -533,6 +533,10 @@ class CompilerContext with ScopeContext {
   /// prefix names). Such prefixes expose a synthetic `loadLibrary` member.
   Map<int, Set<String>> deferredPrefixes = {};
   Map<int, Map<String, int>> topLevelDeclarationPositions = {};
+
+  /// Top-level declarations re-exported by an entrypoint library:
+  /// `exportingLibraryId → {name → declaringLibraryId}`.
+  Map<int, Map<String, int>> exportedDeclarationLibraries = {};
   Map<int, Map<String, int>> bridgeStaticFunctionIndices = {};
   Map<int, Map<String, Map<MemberKind, Map<String, int>>>>
   instanceDeclarationPositions = {};

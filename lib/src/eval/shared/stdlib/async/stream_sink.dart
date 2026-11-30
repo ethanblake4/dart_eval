@@ -70,10 +70,6 @@ class $StreamSink<S> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-
-      generics: {'S': BridgeGenericParam()},
-
       $implements: [
         BridgeTypeRef(AsyncTypes.eventSink, [
           BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
@@ -85,32 +81,27 @@ class $StreamSink<S> implements $Instance {
           BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
         ]),
       ],
+      isAbstract: true,
+      generics: {'S': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
     },
-
     methods: {
       'addStream': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                 ]),
               ),
@@ -118,28 +109,21 @@ class $StreamSink<S> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'close': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'event',
@@ -148,32 +132,27 @@ class $StreamSink<S> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'addError': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'error',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
               false,
             ),
-
             BridgeParameter(
               'stackTrace',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stackTrace, []),
+                BridgeTypeRef(CoreTypes.stackTrace),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
     },
@@ -181,21 +160,16 @@ class $StreamSink<S> implements $Instance {
       'done': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   final $Instance _superclass;
@@ -253,7 +227,25 @@ class $StreamSink<S> implements $Instance {
     Object? c,
   ) {
     final self = target! as $StreamSink;
-    final result = self.$value.addStream((r as $Value?)!.$value);
+    final result = self.$value.addStream(
+      (() {
+        final streamPayloadType =
+            runtime.runtimeTypeArgumentAt(self.$getRuntimeType(runtime), 0) ??
+            runtime.lookupType(CoreTypes.dynamic);
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<dynamic>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) =>
+                    TypedInterop.exportExternal(payload, runtime: runtime)
+                        as dynamic,
+              ),
+            )
+            .cast<dynamic>();
+      })(),
+    );
     return $Future.wrap(
       result.then((e) => runtime.wrapAlways(e, recursive: true)),
       runtime: runtime,

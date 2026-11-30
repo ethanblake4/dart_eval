@@ -98,14 +98,12 @@ class $StreamTransformer<S, T> implements $Instance {
     BridgeClassType(
       $type,
       isAbstract: true,
-
       generics: {'S': BridgeGenericParam(), 'T': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'onListen',
@@ -121,20 +119,18 @@ class $StreamTransformer<S, T> implements $Instance {
                       BridgeParameter(
                         'stream',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.stream, [
+                          BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                             BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                           ]),
                         ),
                         false,
                       ),
-
                       BridgeParameter(
                         'cancelOnError',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -144,7 +140,6 @@ class $StreamTransformer<S, T> implements $Instance {
         ),
         isFactory: true,
       ),
-
       'fromHandlers': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
@@ -163,7 +158,6 @@ class $StreamTransformer<S, T> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                         false,
                       ),
-
                       BridgeParameter(
                         'sink',
                         BridgeTypeAnnotation(
@@ -174,14 +168,12 @@ class $StreamTransformer<S, T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'handleError',
               BridgeTypeAnnotation(
@@ -193,20 +185,16 @@ class $StreamTransformer<S, T> implements $Instance {
                     params: [
                       BridgeParameter(
                         'error',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.object, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
                         false,
                       ),
-
                       BridgeParameter(
                         'stackTrace',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.stackTrace, []),
+                          BridgeTypeRef(CoreTypes.stackTrace),
                         ),
                         false,
                       ),
-
                       BridgeParameter(
                         'sink',
                         BridgeTypeAnnotation(
@@ -217,14 +205,12 @@ class $StreamTransformer<S, T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'handleDone',
               BridgeTypeAnnotation(
@@ -244,7 +230,6 @@ class $StreamTransformer<S, T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -252,15 +237,12 @@ class $StreamTransformer<S, T> implements $Instance {
               true,
             ),
           ],
-          params: [],
         ),
         isFactory: true,
       ),
-
       'fromBind': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'bind',
@@ -268,22 +250,21 @@ class $StreamTransformer<S, T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.stream, [
+                      BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                       ]),
                     ),
                     params: [
                       BridgeParameter(
-                        'null',
+                        '',
                         BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.stream, [
+                          BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                             BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                           ]),
                         ),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -294,23 +275,21 @@ class $StreamTransformer<S, T> implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'castFrom': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {
-            'SS': BridgeGenericParam(),
-            'ST': BridgeGenericParam(),
-            'TS': BridgeGenericParam(),
-            'TT': BridgeGenericParam(),
-          },
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(AsyncTypes.streamTransformer, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('TS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('TT')),
             ]),
           ),
-          namedParams: [],
+          generics: {
+            'SS': BridgeGenericParam(),
+            'ST': BridgeGenericParam(),
+            'TS': BridgeGenericParam(),
+            'TT': BridgeGenericParam(),
+          },
           params: [
             BridgeParameter(
               'source',
@@ -324,23 +303,20 @@ class $StreamTransformer<S, T> implements $Instance {
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'bind': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                 ]),
               ),
@@ -348,31 +324,23 @@ class $StreamTransformer<S, T> implements $Instance {
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(AsyncTypes.streamTransformer, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('RS')),
               BridgeTypeAnnotation(BridgeTypeRef.ref('RT')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'RS': BridgeGenericParam(), 'RT': BridgeGenericParam()},
         ),
-
         isAbstract: true,
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [StreamTransformer.new] constructor
@@ -381,7 +349,7 @@ class $StreamTransformer<S, T> implements $Instance {
       StreamTransformer(
         (() {
           final _callbackType0 = runtime.internParameterizedType(
-            CoreTypes.stream,
+            BridgeTypeSpec('dart:core', 'Stream'),
             [
               runtime.runtimeTypeArgumentAt(
                     (runtime.bridgeConstructorTypeId ??
@@ -394,8 +362,8 @@ class $StreamTransformer<S, T> implements $Instance {
           final _callbackType1 = runtime.lookupType(CoreTypes.bool);
           return runtime.cachedCallback(
             (r as $Value?)! as EvalCallable,
-            "StreamSubscription<T> Function(Stream<S>, bool);export=false" +
-                ";types=$_callbackType0,$_callbackType1",
+            "StreamSubscription<T> Function(Stream<S>, bool);export=false"
+            ";types=$_callbackType0,$_callbackType1",
             (_callable) => (Stream<dynamic> stream, bool cancelOnError) {
               return _callable
                       .call(
@@ -456,8 +424,8 @@ class $StreamTransformer<S, T> implements $Instance {
                 );
                 return runtime.cachedCallback(
                   (r is $Value ? r : null)! as EvalCallable,
-                  "void Function(S, EventSink<T>);export=false" +
-                      ";types=$_callbackType0,$_callbackType1",
+                  "void Function(S, EventSink<T>);export=false"
+                  ";types=$_callbackType0,$_callbackType1",
                   (_callable) => (dynamic data, EventSink<dynamic> sink) {
                     _callable.call(
                       runtime,
@@ -497,8 +465,8 @@ class $StreamTransformer<S, T> implements $Instance {
                 );
                 return runtime.cachedCallback(
                   (s is $Value ? s : null)! as EvalCallable,
-                  "void Function(Object, StackTrace, EventSink<T>);export=false" +
-                      ";types=$_callbackType0,$_callbackType1,$_callbackType2",
+                  "void Function(Object, StackTrace, EventSink<T>);export=false"
+                  ";types=$_callbackType0,$_callbackType1,$_callbackType2",
                   (_callable) =>
                       (
                         Object error,
@@ -547,8 +515,8 @@ class $StreamTransformer<S, T> implements $Instance {
                 );
                 return runtime.cachedCallback(
                   (c is $Value ? c : null)! as EvalCallable,
-                  "void Function(EventSink<T>);export=false" +
-                      ";types=$_callbackType0",
+                  "void Function(EventSink<T>);export=false"
+                  ";types=$_callbackType0",
                   (_callable) => (EventSink<dynamic> sink) {
                     _callable.call(
                       runtime,
@@ -574,7 +542,7 @@ class $StreamTransformer<S, T> implements $Instance {
       StreamTransformer.fromBind(
         (() {
           final _callbackType0 = runtime.internParameterizedType(
-            CoreTypes.stream,
+            BridgeTypeSpec('dart:core', 'Stream'),
             [
               runtime.runtimeTypeArgumentAt(
                     (runtime.bridgeConstructorTypeId ??
@@ -586,8 +554,8 @@ class $StreamTransformer<S, T> implements $Instance {
           );
           return runtime.cachedCallback(
             (r as $Value?)! as EvalCallable,
-            "Stream<T> Function(Stream<S>);export=false" +
-                ";types=$_callbackType0",
+            "Stream<T> Function(Stream<S>);export=false"
+            ";types=$_callbackType0",
             (_callable) => (Stream<dynamic> arg0) {
               return _callable
                       .call(
@@ -660,7 +628,25 @@ class $StreamTransformer<S, T> implements $Instance {
     Object? c,
   ) {
     final self = target! as $StreamTransformer;
-    final result = self.$value.bind((r as $Value?)!.$value);
+    final result = self.$value.bind(
+      (() {
+        final streamPayloadType =
+            runtime.runtimeTypeArgumentAt(self.$getRuntimeType(runtime), 0) ??
+            runtime.lookupType(CoreTypes.dynamic);
+        return TypedInterop.stream((r as $Value?), runtime, exportErrors: true)
+            .map(
+              (value) => TypedInterop.exportStreamPayload<dynamic>(
+                value,
+                runtime,
+                streamPayloadType,
+                (payload) =>
+                    TypedInterop.exportExternal(payload, runtime: runtime)
+                        as dynamic,
+              ),
+            )
+            .cast<dynamic>();
+      })(),
+    );
     return $Stream.wrap(
       result.map(
         (e) => (e is List || e is Map || e is Set

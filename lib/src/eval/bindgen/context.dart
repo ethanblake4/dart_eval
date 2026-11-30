@@ -20,8 +20,15 @@ class BindgenContext {
       return element.name!;
     }
     if (library.isInSdk) {
+      // A public SDK library may export a type defined in a private library.
+      // Refer to it through the public namespace already in scope.
+      final name = element.name!;
+      if (libraryElement?.exportNamespace.get2(name) == element ||
+          dartCoreLibrary?.exportNamespace.get2(name) == element) {
+        return name;
+      }
       imports.add(library.uri.toString());
-      return element.name!;
+      return name;
     }
     final prefix = nativeImports.putIfAbsent(
       library.uri.toString(),
@@ -49,6 +56,12 @@ class BindgenContext {
 
   /// Class currently being emitted; used to inspect member annotations.
   InterfaceElement? classElement;
+
+  /// Resolved value of the current class's configured runtime type expression.
+  BridgeTypeSpec? runtimeTypeSpec;
+
+  /// Metadata for the element currently being emitted.
+  BridgeDeclaration? declaration;
 
   /// The resolved library element, used to resolve YAML type names.
   LibraryElement? libraryElement;

@@ -89,6 +89,9 @@ void compileEnumDeclaration(CompilerContext ctx, EnumDeclaration d) =>
     );
 
 void _compileEnumDeclaration(CompilerContext ctx, EnumDeclaration d) {
+  if (d.body.constants.isEmpty) {
+    throw CompileError('An enum must declare at least one constant', d);
+  }
   final type = TypeRef.lookupDeclaration(ctx, ctx.library, d);
   final clsName = d.namePart.typeName.lexeme;
   ctx.instanceDeclarationPositions[ctx.library]![clsName] = {
@@ -345,10 +348,12 @@ void _compileEnumValue(
             ),
     ),
   );
+  final interned = internConst(ctx, V, V.type);
   ctx.globalRepresentations[index] = MachineRepresentation.object;
   ctx.globalsFinal.add(index);
+  ctx.globalsConst.add(index);
   ctx.globalNames[index] = name;
-  ctx.topLevelVariableInferredTypes[ctx.library]![name] = V.type;
+  ctx.topLevelVariableInferredTypes[ctx.library]![name] = interned.type;
   ctx.runtimeGlobalInitializerMap[index] = pos;
-  ctx.pushOp(Return(V.ssa));
+  ctx.pushOp(Return(interned.ssa));
 }

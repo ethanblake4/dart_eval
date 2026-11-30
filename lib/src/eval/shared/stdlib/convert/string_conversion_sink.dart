@@ -25,6 +25,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Codec,
         $Encoding,
         $JsonEncoder,
+        $JsonUtf8Encoder,
         $JsonDecoder,
         $JsonCodec,
         $AsciiCodec,
@@ -46,6 +47,7 @@ import 'package:dart_eval/stdlib/core.dart'
 
 import './byte_conversion.dart';
 import '../core/string_sink.dart';
+import 'json_hooks.dart' as hooks;
 
 /// dart_eval bridge binding for [StringConversionSink]
 class $StringConversionSink$bridge extends StringConversionSink
@@ -99,32 +101,24 @@ class $StringConversionSink$bridge extends StringConversionSink
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-      isAbstract: true,
-      isMixinClass: true,
-
       $implements: [
         BridgeTypeRef(ConvertTypes.chunkedConversionSink, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
         BridgeTypeRef(CoreTypes.sink, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ]),
       ],
+      isAbstract: true,
+      isMixinClass: true,
     ),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
-        isFactory: false,
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
       ),
-
       'withCallback': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'callback',
@@ -137,13 +131,10 @@ class $StringConversionSink$bridge extends StringConversionSink
                     params: [
                       BridgeParameter(
                         'accumulated',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(CoreTypes.string, []),
-                        ),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -153,17 +144,15 @@ class $StringConversionSink$bridge extends StringConversionSink
         ),
         isFactory: true,
       ),
-
       'from': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.sink, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
                 ]),
               ),
               false,
@@ -172,15 +161,13 @@ class $StringConversionSink$bridge extends StringConversionSink
         ),
         isFactory: true,
       ),
-
       'fromStringSink': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stringSink, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stringSink)),
               false,
             ),
           ],
@@ -188,97 +175,77 @@ class $StringConversionSink$bridge extends StringConversionSink
         isFactory: true,
       ),
     },
-
     methods: {
       'add': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'str',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
       ),
-
       'close': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
-
       'addSlice': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'chunk',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'start',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'end',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
-
             BridgeParameter(
               'isLast',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               false,
             ),
           ],
         ),
-
         isAbstract: true,
       ),
-
       'asUtf8Sink': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.byteConversionSink, []),
+            BridgeTypeRef(ConvertTypes.byteConversionSink),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'allowMalformed',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               false,
             ),
           ],
         ),
       ),
-
       'asStringSink': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(ConvertTypes.closableStringSink, []),
+            BridgeTypeRef(ConvertTypes.closableStringSink),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [StringConversionSink.new] constructor
@@ -298,7 +265,8 @@ class $StringConversionSink$bridge extends StringConversionSink
         final _callbackType0 = runtime.lookupType(CoreTypes.string);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(String);export=true" + ";types=$_callbackType0",
+          "void Function(String);export=true"
+          ";types=$_callbackType0",
           (_callable) => (String accumulated) {
             _callable.call(runtime, null, $String(accumulated), null, 1);
           },
@@ -402,12 +370,14 @@ class $StringConversionSink$bridge extends StringConversionSink
 
 /// dart_eval lightweight wrapper binding for [StringConversionSink]
 class $StringConversionSink implements $Instance {
+  /// Compile-time declaration shared with the bridge binding.
+  static const $declaration = $StringConversionSink$bridge.$declaration;
+
   /// Compile-time type specification of [$StringConversionSink]
   static const $spec = BridgeTypeSpec('dart:convert', 'StringConversionSink');
 
   /// Compile-time type declaration of [$StringConversionSink]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override
@@ -545,22 +515,19 @@ class $ClosableStringSink implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
+      $implements: [BridgeTypeRef(CoreTypes.stringSink)],
       isAbstract: true,
-
-      $implements: [BridgeTypeRef(CoreTypes.stringSink, [])],
     ),
     constructors: {
       'fromStringSink': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'sink',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stringSink, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stringSink)),
               false,
             ),
-
             BridgeParameter(
               'onClose',
               BridgeTypeAnnotation(
@@ -569,8 +536,6 @@ class $ClosableStringSink implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -581,23 +546,16 @@ class $ClosableStringSink implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'close': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [ClosableStringSink.fromStringSink] constructor

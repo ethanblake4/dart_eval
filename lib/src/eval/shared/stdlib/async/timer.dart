@@ -68,14 +68,12 @@ class $Timer implements $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'duration',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration)),
               false,
             ),
-
             BridgeParameter(
               'callback',
               BridgeTypeAnnotation(
@@ -84,8 +82,6 @@ class $Timer implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -95,18 +91,15 @@ class $Timer implements $Instance {
         ),
         isFactory: true,
       ),
-
       'periodic': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'duration',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration)),
               false,
             ),
-
             BridgeParameter(
               'callback',
               BridgeTypeAnnotation(
@@ -118,13 +111,10 @@ class $Timer implements $Instance {
                     params: [
                       BridgeParameter(
                         'timer',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(AsyncTypes.timer, []),
-                        ),
+                        BridgeTypeAnnotation($type),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -135,12 +125,10 @@ class $Timer implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'run': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'callback',
@@ -150,8 +138,6 @@ class $Timer implements $Instance {
                     returns: BridgeTypeAnnotation(
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
-                    params: [],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -159,45 +145,31 @@ class $Timer implements $Instance {
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'cancel': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
     getters: {
       'tick': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
-
         isAbstract: true,
       ),
-
       'isActive': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
-
         isAbstract: true,
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Timer.new] constructor
@@ -225,7 +197,8 @@ class $Timer implements $Instance {
           final _callbackType0 = runtime.lookupType(AsyncTypes.timer);
           return runtime.cachedCallback(
             (s as $Value?)! as EvalCallable,
-            "void Function(Timer);export=false" + ";types=$_callbackType0",
+            "void Function(Timer);export=false"
+            ";types=$_callbackType0",
             (_callable) => (Timer timer) {
               _callable.call(
                 runtime,

@@ -78,10 +78,9 @@ class $Runes implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(CoreTypes.iterable, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
     ),
@@ -89,47 +88,40 @@ class $Runes implements $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'string',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
       ),
-
       'followedBy': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'other',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.iterable, [
-                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                 ]),
               ),
               false,
@@ -137,16 +129,14 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElement',
@@ -157,11 +147,10 @@ class $Runes implements $Instance {
                     params: [
                       BridgeParameter(
                         'e',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -170,15 +159,13 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -186,16 +173,15 @@ class $Runes implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -204,29 +190,24 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'whereType': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'T': BridgeGenericParam()},
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'toElements',
@@ -241,11 +222,10 @@ class $Runes implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -254,16 +234,14 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'element',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -271,11 +249,9 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -288,11 +264,10 @@ class $Runes implements $Instance {
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -301,34 +276,28 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -337,19 +306,16 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-          namedParams: [],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -362,14 +328,12 @@ class $Runes implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -378,11 +342,9 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -390,16 +352,15 @@ class $Runes implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -408,26 +369,22 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
           params: [
             BridgeParameter(
               'test',
@@ -435,16 +392,15 @@ class $Runes implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -453,64 +409,55 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.list, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
           namedParams: [
             BridgeParameter(
               'growable',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               true,
               defaultValueSource: "true",
             ),
           ],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.set, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -518,16 +465,15 @@ class $Runes implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -536,33 +482,29 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
             BridgeTypeRef(CoreTypes.iterable, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -570,16 +512,15 @@ class $Runes implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'value',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -588,28 +529,9 @@ class $Runes implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -617,46 +539,40 @@ class $Runes implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -664,46 +580,40 @@ class $Runes implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.int, []),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'test',
@@ -711,33 +621,44 @@ class $Runes implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
                         'element',
-                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+                        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
@@ -747,71 +668,47 @@ class $Runes implements $Instance {
     getters: {
       'iterator': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.runeIterator, []),
-          ),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.runeIterator)),
         ),
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'isNotEmpty': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
     },
-    setters: {},
     fields: {
       'string': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Runes.new] constructor
@@ -1010,7 +907,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(int);export=false" + ";types=$_callbackType0",
+          "T Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
               _callable.call(runtime, null, $int(e), null, 1),
@@ -1043,7 +941,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -1117,7 +1016,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<T> Function(int);export=false" + ";types=$_callbackType0",
+          "Iterable<T> Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as Iterable<dynamic>;
@@ -1163,7 +1063,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(int);export=false" + ";types=$_callbackType0",
+          "void Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             _callable.call(runtime, null, $int(element), null, 1);
           },
@@ -1188,8 +1089,8 @@ class $Runes implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "int Function(int, int);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "int Function(int, int);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (int value, int element) {
             return _callable
                     .call(runtime, null, $int(value), $int(element), 2)
@@ -1217,7 +1118,8 @@ class $Runes implements $Instance {
         final _callbackType1 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "T Function(T, int);export=false" + ";types=$_callbackType1",
+          "T Function(T, int);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1252,7 +1154,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -1292,7 +1195,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -1378,7 +1282,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -1442,7 +1347,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int value) {
             return _callable.call(runtime, null, $int(value), null, 1)?.$value
                 as bool;
@@ -1480,7 +1386,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -1516,7 +1423,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -1552,7 +1460,8 @@ class $Runes implements $Instance {
         final _callbackType0 = runtime.lookupType(CoreTypes.int);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(int);export=false" + ";types=$_callbackType0",
+          "bool Function(int);export=false"
+          ";types=$_callbackType0",
           (_callable) => (int element) {
             return _callable.call(runtime, null, $int(element), null, 1)?.$value
                 as bool;
@@ -1625,10 +1534,9 @@ class $RuneIterator implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
       $implements: [
         BridgeTypeRef(CoreTypes.iterator, [
-          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+          BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ]),
       ],
     ),
@@ -1636,102 +1544,77 @@ class $RuneIterator implements $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'string',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-        isFactory: false,
       ),
-
       'at': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'string',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'moveNext': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'reset': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'rawIndex',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "0",
             ),
           ],
         ),
       ),
-
       'movePrevious': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
     },
     getters: {
       'current': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'rawIndex': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'currentSize': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         ),
       ),
-
       'currentAsString': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
       ),
     },
@@ -1739,11 +1622,10 @@ class $RuneIterator implements $Instance {
       'rawIndex': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'rawIndex',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
@@ -1752,12 +1634,11 @@ class $RuneIterator implements $Instance {
     },
     fields: {
       'string': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [RuneIterator.new] constructor

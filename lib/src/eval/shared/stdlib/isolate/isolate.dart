@@ -39,12 +39,13 @@ import 'package:dart_eval/stdlib/core.dart'
         $TransferableTypedData;
 
 import './ports.dart';
+
+import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
+
 import '../core/errors.dart';
 import '../core/stack_trace.dart';
 
 import 'dart:typed_data';
-
-import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
 
 import '../typed_data/typed_data.dart';
 import 'isolate_hooks.dart' as hooks;
@@ -123,100 +124,51 @@ class $Isolate implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType($type),
     constructors: {},
-
     methods: {
       'resolvePackageUri': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.uri, []),
+                BridgeTypeRef(CoreTypes.uri),
                 nullable: true,
               ),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'packageUri',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'resolvePackageUriSync': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.uri, []),
+            BridgeTypeRef(CoreTypes.uri),
             nullable: true,
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'packageUri',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.uri)),
               false,
             ),
           ],
         ),
-
         isStatic: true,
       ),
-
       'spawn': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'T': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.isolate, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation($type),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'paused',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-              true,
-              defaultValueSource: "false",
-            ),
-
-            BridgeParameter(
-              'errorsAreFatal',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-              true,
-              defaultValueSource: "true",
-            ),
-
-            BridgeParameter(
-              'onExit',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(IsolateTypes.sendPort, []),
-                nullable: true,
-              ),
-              true,
-            ),
-
-            BridgeParameter(
-              'onError',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(IsolateTypes.sendPort, []),
-                nullable: true,
-              ),
-              true,
-            ),
-
-            BridgeParameter(
-              'debugName',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.string, []),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
+          generics: {'T': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'entryPoint',
@@ -233,35 +185,66 @@ class $Isolate implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'paused',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
+              true,
+              defaultValueSource: "false",
+            ),
+            BridgeParameter(
+              'errorsAreFatal',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
+              true,
+              defaultValueSource: "true",
+            ),
+            BridgeParameter(
+              'onExit',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(IsolateTypes.sendPort),
+                nullable: true,
+              ),
+              true,
+            ),
+            BridgeParameter(
+              'onError',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(IsolateTypes.sendPort),
+                nullable: true,
+              ),
+              true,
+            ),
+            BridgeParameter(
+              'debugName',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.string),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
-
         isStatic: true,
       ),
-
       'pause': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(IsolateTypes.capability, []),
-          ),
-          namedParams: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.capability)),
           params: [
             BridgeParameter(
               'resumeCapability',
               BridgeTypeAnnotation(
-                BridgeTypeRef(IsolateTypes.capability, []),
+                BridgeTypeRef(IsolateTypes.capability),
                 nullable: true,
               ),
               true,
@@ -269,170 +252,151 @@ class $Isolate implements $Instance {
           ],
         ),
       ),
-
       'resume': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'resumeCapability',
-              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.capability, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.capability)),
               false,
             ),
           ],
         ),
       ),
-
       'addOnExitListener': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
+          params: [
+            BridgeParameter(
+              'responsePort',
+              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'response',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'responsePort',
-              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort, [])),
-              false,
-            ),
-          ],
         ),
       ),
-
       'removeOnExitListener': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'responsePort',
-              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort)),
               false,
             ),
           ],
         ),
       ),
-
       'setErrorsFatal': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'errorsAreFatal',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
               false,
             ),
           ],
         ),
       ),
-
       'kill': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
           namedParams: [
             BridgeParameter(
               'priority',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "beforeNextEvent",
             ),
           ],
-          params: [],
         ),
       ),
-
       'ping': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
+          params: [
+            BridgeParameter(
+              'responsePort',
+              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'response',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'priority',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               true,
               defaultValueSource: "immediate",
             ),
           ],
-          params: [
-            BridgeParameter(
-              'responsePort',
-              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort, [])),
-              false,
-            ),
-          ],
         ),
       ),
-
       'addErrorListener': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'port',
-              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort)),
               false,
             ),
           ],
         ),
       ),
-
       'removeErrorListener': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'port',
-              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort)),
               false,
             ),
           ],
         ),
       ),
-
       'exit': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.never)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'finalMessagePort',
               BridgeTypeAnnotation(
-                BridgeTypeRef(IsolateTypes.sendPort, []),
+                BridgeTypeRef(IsolateTypes.sendPort),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'message',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-
         isStatic: true,
       ),
     },
@@ -440,73 +404,49 @@ class $Isolate implements $Instance {
       'debugName': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.string, []),
+            BridgeTypeRef(CoreTypes.string),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'current': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(
-            BridgeTypeRef(IsolateTypes.isolate, []),
-          ),
-          namedParams: [],
-          params: [],
-        ),
-
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isStatic: true,
       ),
-
       'packageConfig': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.uri, []),
+                BridgeTypeRef(CoreTypes.uri),
                 nullable: true,
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isStatic: true,
       ),
-
       'packageConfigSync': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.uri, []),
+            BridgeTypeRef(CoreTypes.uri),
             nullable: true,
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isStatic: true,
       ),
-
       'errors': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'isPinnedToCurrentThread': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
     },
@@ -514,7 +454,6 @@ class $Isolate implements $Instance {
       'onEvent': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          namedParams: [],
           params: [
             BridgeParameter(
               'callback',
@@ -525,15 +464,8 @@ class $Isolate implements $Instance {
                       BridgeTypeRef(CoreTypes.voidType),
                     ),
                     params: [
-                      BridgeParameter(
-                        'null',
-                        BridgeTypeAnnotation(
-                          BridgeTypeRef(IsolateTypes.isolate, []),
-                        ),
-                        false,
-                      ),
+                      BridgeParameter('', BridgeTypeAnnotation($type), false),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -545,38 +477,31 @@ class $Isolate implements $Instance {
     },
     fields: {
       'immediate': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'beforeNextEvent': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
         isStatic: true,
       ),
-
       'controlPort': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(IsolateTypes.sendPort)),
       ),
-
       'pauseCapability': BridgeFieldDef(
         BridgeTypeAnnotation(
-          BridgeTypeRef(IsolateTypes.capability, []),
+          BridgeTypeRef(IsolateTypes.capability),
           nullable: true,
         ),
-        isStatic: false,
       ),
-
       'terminateCapability': BridgeFieldDef(
         BridgeTypeAnnotation(
-          BridgeTypeRef(IsolateTypes.capability, []),
+          BridgeTypeRef(IsolateTypes.capability),
           nullable: true,
         ),
-        isStatic: false,
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Isolate.resolvePackageUri] method
@@ -878,7 +803,27 @@ class $Isolate implements $Instance {
   void $setProperty(Runtime runtime, String identifier, $Value value) {
     switch (identifier) {
       case 'onEvent':
-        $value.onEvent = value.$reified;
+        $value.onEvent = (() {
+          final _callbackType0 = runtime.lookupType(IsolateTypes.isolate);
+          return runtime.cachedCallback(
+            value as EvalCallable,
+            "void Function(Isolate);export=false"
+            ";types=$_callbackType0",
+            (_callable) => (Isolate arg0) {
+              _callable.call(
+                runtime,
+                null,
+                TypedInterop.annotateBridgeType(
+                  $Isolate.wrap(arg0),
+                  runtime,
+                  _callbackType0,
+                ),
+                null,
+                1,
+              );
+            },
+          );
+        })();
         return;
     }
     return _superclass.$setProperty(runtime, identifier, value);
@@ -912,21 +857,12 @@ class $Capability implements $Instance {
     BridgeClassType($type, isAbstract: true),
     constructors: {
       '': BridgeConstructorDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
-          namedParams: [],
-          params: [],
-        ),
+        BridgeFunctionDef(returns: BridgeTypeAnnotation($type)),
         isFactory: true,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Capability.new] constructor
@@ -983,41 +919,33 @@ class $RemoteError implements $Instance {
 
   /// Compile-time class declaration of [$RemoteError]
   static const $declaration = BridgeClassDef(
-    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.error, [])]),
+    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.error)]),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'description',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
-
             BridgeParameter(
               'stackDescription',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               false,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
     fields: {
       'stackTrace': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.stackTrace)),
       ),
     },
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [RemoteError.new] constructor
@@ -1086,15 +1014,12 @@ class $TransferableTypedData implements $Instance {
       'fromList': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'list',
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
-                  BridgeTypeAnnotation(
-                    BridgeTypeRef(TypedDataTypes.typedData, []),
-                  ),
+                  BridgeTypeAnnotation(BridgeTypeRef(TypedDataTypes.typedData)),
                 ]),
               ),
               false,
@@ -1104,25 +1029,18 @@ class $TransferableTypedData implements $Instance {
         isFactory: true,
       ),
     },
-
     methods: {
       'materialize': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(TypedDataTypes.byteBuffer, []),
+            BridgeTypeRef(TypedDataTypes.byteBuffer),
           ),
-          namedParams: [],
-          params: [],
         ),
-
         isAbstract: true,
       ),
     },
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [TransferableTypedData.fromList] constructor

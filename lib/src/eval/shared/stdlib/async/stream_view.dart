@@ -17,6 +17,8 @@ import 'package:dart_eval/dart_eval_bridge.dart';
 
 import 'dart:async';
 
+import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
+import 'package:dart_eval/src/eval/runtime/runtime.dart';
 import 'package:dart_eval/stdlib/core.dart'
     hide
         $Completer,
@@ -32,7 +34,6 @@ import 'package:dart_eval/stdlib/core.dart'
         $StreamTransformerBase,
         $StreamView,
         $StreamController;
-import 'package:dart_eval/src/eval/runtime/runtime.dart';
 import 'package:dart_eval/stdlib/async.dart'
     hide
         $Completer,
@@ -48,7 +49,6 @@ import 'package:dart_eval/stdlib/async.dart'
         $StreamTransformerBase,
         $StreamView,
         $StreamController;
-import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
 
 import './stream_subscription.dart';
 import './event_sink.dart';
@@ -79,25 +79,22 @@ class $StreamView<T> implements $Instance {
   static const $declaration = BridgeClassDef(
     BridgeClassType(
       $type,
-
-      generics: {'T': BridgeGenericParam()},
-
       $implements: [
-        BridgeTypeRef(CoreTypes.stream, [
+        BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
           BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
         ]),
       ],
+      generics: {'T': BridgeGenericParam()},
     ),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'stream',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.stream, [
+                BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                   BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                 ]),
               ),
@@ -105,15 +102,13 @@ class $StreamView<T> implements $Instance {
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'asBroadcastStream': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
@@ -137,14 +132,12 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
             ),
-
             BridgeParameter(
               'onCancel',
               BridgeTypeAnnotation(
@@ -164,7 +157,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -172,10 +164,8 @@ class $StreamView<T> implements $Instance {
               true,
             ),
           ],
-          params: [],
         ),
       ),
-
       'listen': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
@@ -183,42 +173,6 @@ class $StreamView<T> implements $Instance {
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'onError',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
-                nullable: true,
-              ),
-              true,
-            ),
-
-            BridgeParameter(
-              'onDone',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.voidType),
-                    ),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-
-            BridgeParameter(
-              'cancelOnError',
-              BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.bool, []),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'onData',
@@ -235,7 +189,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -243,17 +196,47 @@ class $StreamView<T> implements $Instance {
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'onError',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.object),
+                nullable: true,
+              ),
+              true,
+            ),
+            BridgeParameter(
+              'onDone',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.voidType),
+                    ),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+            BridgeParameter(
+              'cancelOnError',
+              BridgeTypeAnnotation(
+                BridgeTypeRef(CoreTypes.bool),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'where': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -261,7 +244,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -270,7 +253,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -279,16 +261,14 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'map': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'S': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
+          generics: {'S': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'convert',
@@ -303,7 +283,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -312,16 +291,14 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'asyncMap': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'E': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
+          generics: {'E': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'convert',
@@ -340,7 +317,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -349,16 +325,14 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'asyncExpand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'E': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
+          generics: {'E': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'convert',
@@ -366,7 +340,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.stream, [
+                      BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
                         BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
                       ]),
                       nullable: true,
@@ -378,7 +352,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -387,14 +360,20 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'handleError': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
+          params: [
+            BridgeParameter(
+              'onError',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'test',
@@ -402,7 +381,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -411,7 +390,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -419,25 +397,16 @@ class $StreamView<T> implements $Instance {
               true,
             ),
           ],
-          params: [
-            BridgeParameter(
-              'onError',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.object, [])),
-              false,
-            ),
-          ],
         ),
       ),
-
       'expand': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'S': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
+          generics: {'S': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'convert',
@@ -456,7 +425,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -465,15 +433,13 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'pipe': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'streamConsumer',
@@ -487,16 +453,14 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'transform': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'S': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
+          generics: {'S': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'streamTransformer',
@@ -511,15 +475,13 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'reduce': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'combine',
@@ -533,14 +495,12 @@ class $StreamView<T> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -549,23 +509,20 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'fold': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'S': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
             ]),
           ),
-          namedParams: [],
+          generics: {'S': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'initialValue',
               BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
               false,
             ),
-
             BridgeParameter(
               'combine',
               BridgeTypeAnnotation(
@@ -578,14 +535,12 @@ class $StreamView<T> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('S')),
                         false,
                       ),
-
                       BridgeParameter(
                         'element',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -594,39 +549,35 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'join': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'separator',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
           ],
         ),
       ),
-
       'contains': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'needle',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.object, []),
+                BridgeTypeRef(CoreTypes.object),
                 nullable: true,
               ),
               false,
@@ -634,15 +585,13 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'forEach': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'action',
@@ -659,7 +608,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -668,15 +616,13 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'every': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -684,7 +630,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -693,7 +639,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -702,15 +647,13 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'any': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -718,7 +661,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -727,7 +670,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -736,24 +678,20 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'cast': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'R': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('R')),
             ]),
           ),
-          namedParams: [],
-          params: [],
+          generics: {'R': BridgeGenericParam()},
         ),
       ),
-
       'toList': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.list, [
                   BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
@@ -761,15 +699,12 @@ class $StreamView<T> implements $Instance {
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'toSet': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(
                 BridgeTypeRef(CoreTypes.set, [
                   BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
@@ -777,20 +712,16 @@ class $StreamView<T> implements $Instance {
               ),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'drain': BridgeMethodDef(
         BridgeFunctionDef(
-          generics: {'E': BridgeGenericParam()},
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
             ]),
           ),
-          namedParams: [],
+          generics: {'E': BridgeGenericParam()},
           params: [
             BridgeParameter(
               'futureValue',
@@ -800,33 +731,29 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'take': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'takeWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -834,7 +761,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -843,7 +770,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -852,33 +778,29 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'skip': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'count',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'skipWhile': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'test',
@@ -886,7 +808,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -895,7 +817,6 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
@@ -904,15 +825,13 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'distinct': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'equals',
@@ -920,7 +839,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -928,14 +847,12 @@ class $StreamView<T> implements $Instance {
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
-
                       BridgeParameter(
                         'next',
                         BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
@@ -945,30 +862,13 @@ class $StreamView<T> implements $Instance {
           ],
         ),
       ),
-
       'firstWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -976,7 +876,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -985,39 +885,35 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'lastWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -1025,7 +921,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -1034,39 +930,35 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'singleWhere': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [
-            BridgeParameter(
-              'orElse',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
-                    params: [],
-                    namedParams: [],
-                  ),
-                ),
-                nullable: true,
-              ),
-              true,
-            ),
-          ],
           params: [
             BridgeParameter(
               'test',
@@ -1074,7 +966,7 @@ class $StreamView<T> implements $Instance {
                 BridgeTypeRef.genericFunction(
                   BridgeFunctionDef(
                     returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.bool, []),
+                      BridgeTypeRef(CoreTypes.bool),
                     ),
                     params: [
                       BridgeParameter(
@@ -1083,41 +975,58 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
               ),
               false,
             ),
           ],
+          namedParams: [
+            BridgeParameter(
+              'orElse',
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
+                  ),
+                ),
+                nullable: true,
+              ),
+              true,
+            ),
+          ],
         ),
       ),
-
       'elementAt': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
           params: [
             BridgeParameter(
               'index',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
               false,
             ),
           ],
         ),
       ),
-
       'timeout': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.stream, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Stream'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
+          params: [
+            BridgeParameter(
+              'timeLimit',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration)),
+              false,
+            ),
+          ],
           namedParams: [
             BridgeParameter(
               'onTimeout',
@@ -1138,19 +1047,11 @@ class $StreamView<T> implements $Instance {
                         false,
                       ),
                     ],
-                    namedParams: [],
                   ),
                 ),
                 nullable: true,
               ),
               true,
-            ),
-          ],
-          params: [
-            BridgeParameter(
-              'timeLimit',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.duration, [])),
-              false,
             ),
           ],
         ),
@@ -1159,81 +1060,90 @@ class $StreamView<T> implements $Instance {
     getters: {
       'isBroadcast': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
         ),
       ),
-
       'length': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'isEmpty': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool, [])),
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'first': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'last': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
-
       'single': BridgeMethodDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation(
-            BridgeTypeRef(CoreTypes.future, [
+            BridgeTypeRef(BridgeTypeSpec('dart:core', 'Future'), [
               BridgeTypeAnnotation(BridgeTypeRef.ref('T')),
             ]),
           ),
-          namedParams: [],
-          params: [],
         ),
       ),
     },
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [StreamView.new] constructor
   static $Value? $new(Runtime runtime, Object? r, Object? s, Object? c) {
-    return $StreamView.wrap(StreamView((r as $Value?)!.$value));
+    return $StreamView.wrap(
+      StreamView(
+        (() {
+          final streamPayloadType =
+              runtime.runtimeTypeArgumentAt(
+                (runtime.bridgeConstructorTypeId ??
+                    runtime.lookupType(AsyncTypes.streamView)),
+                0,
+              ) ??
+              runtime.lookupType(CoreTypes.dynamic);
+          return TypedInterop.stream(
+                (r as $Value?),
+                runtime,
+                exportErrors: true,
+              )
+              .map(
+                (value) => TypedInterop.exportStreamPayload<dynamic>(
+                  value,
+                  runtime,
+                  streamPayloadType,
+                  (payload) =>
+                      TypedInterop.exportExternal(payload, runtime: runtime)
+                          as dynamic,
+                ),
+              )
+              .cast<dynamic>();
+        })(),
+      ),
+    );
   }
 
   final $Instance _superclass;
@@ -1443,8 +1353,8 @@ class $StreamView<T> implements $Instance {
               );
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "void Function(StreamSubscription<T>);export=false" +
-                    ";types=$_callbackType0",
+                "void Function(StreamSubscription<T>);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (StreamSubscription<dynamic> subscription) {
                   _callable.call(
                     runtime,
@@ -1476,8 +1386,8 @@ class $StreamView<T> implements $Instance {
               );
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "void Function(StreamSubscription<T>);export=false" +
-                    ";types=$_callbackType0",
+                "void Function(StreamSubscription<T>);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (StreamSubscription<dynamic> subscription) {
                   _callable.call(
                     runtime,
@@ -1529,7 +1439,8 @@ class $StreamView<T> implements $Instance {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r as $Value?)! as EvalCallable,
-                "void Function(T);export=false" + ";types=$_callbackType0",
+                "void Function(T);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic value) {
                   _callable.call(
                     runtime,
@@ -1611,7 +1522,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(T);export=false" + ";types=$_callbackType0",
+          "bool Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic event) {
             return _callable
                     .call(
@@ -1661,7 +1573,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "S Function(T);export=false" + ";types=$_callbackType0",
+          "S Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic event) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -1706,7 +1619,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "FutureOr<E> Function(T);export=false" + ";types=$_callbackType0",
+          "FutureOr<E> Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic event) {
             return _callable
                     .call(
@@ -1751,7 +1665,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Stream<E>? Function(T);export=false" + ";types=$_callbackType0",
+          "Stream<E>? Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic event) {
             return _callable
                     .call(
@@ -1815,8 +1730,8 @@ class $StreamView<T> implements $Instance {
               final _callbackType0 = runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "bool Function(dynamic);export=false" +
-                    ";types=$_callbackType0",
+                "bool Function(dynamic);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (dynamic error) {
                   return _callable
                           .call(
@@ -1866,7 +1781,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "Iterable<S> Function(T);export=false" + ";types=$_callbackType0",
+          "Iterable<S> Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -1952,8 +1868,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "T Function(T, T);export=false" +
-              ";types=$_callbackType0,$_callbackType1",
+          "T Function(T, T);export=false"
+          ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic previous, dynamic element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -2008,7 +1924,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (s as $Value?)! as EvalCallable,
-          "S Function(S, T);export=false" + ";types=$_callbackType1",
+          "S Function(S, T);export=false"
+          ";types=$_callbackType1",
           (_callable) => (dynamic previous, dynamic element) {
             return TypedInterop.exportExternal(
               _callable.call(
@@ -2095,7 +2012,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "void Function(T);export=false" + ";types=$_callbackType0",
+          "void Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             _callable.call(
               runtime,
@@ -2139,7 +2057,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(T);export=false" + ";types=$_callbackType0",
+          "bool Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2184,7 +2103,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(T);export=false" + ";types=$_callbackType0",
+          "bool Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2378,7 +2298,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(T);export=false" + ";types=$_callbackType0",
+          "bool Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2452,7 +2373,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(T);export=false" + ";types=$_callbackType0",
+          "bool Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2513,8 +2435,8 @@ class $StreamView<T> implements $Instance {
                   runtime.lookupType(CoreTypes.dynamic);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
-                "bool Function(T, T);export=false" +
-                    ";types=$_callbackType0,$_callbackType1",
+                "bool Function(T, T);export=false"
+                ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic previous, dynamic next) {
                   return _callable
                           .call(
@@ -2568,7 +2490,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(T);export=false" + ";types=$_callbackType0",
+          "bool Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2631,7 +2554,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(T);export=false" + ";types=$_callbackType0",
+          "bool Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2694,7 +2618,8 @@ class $StreamView<T> implements $Instance {
             runtime.lookupType(CoreTypes.dynamic);
         return runtime.cachedCallback(
           (r as $Value?)! as EvalCallable,
-          "bool Function(T);export=false" + ";types=$_callbackType0",
+          "bool Function(T);export=false"
+          ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return _callable
                     .call(
@@ -2792,8 +2717,8 @@ class $StreamView<T> implements $Instance {
               );
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
-                "void Function(EventSink<T>);export=false" +
-                    ";types=$_callbackType0",
+                "void Function(EventSink<T>);export=false"
+                ";types=$_callbackType0",
                 (_callable) => (EventSink<dynamic> sink) {
                   _callable.call(
                     runtime,

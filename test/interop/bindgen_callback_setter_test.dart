@@ -48,9 +48,10 @@ class Callbacks<T> {
         ).replaceAll(RegExp(r'\s+'), ' ');
         expect(
           emitted,
-          contains('runtime.cachedCallback(value! as EvalCallable'),
+          contains('runtime.cachedCallback(value as EvalCallable'),
         );
         expect(emitted, contains('value is \$null ? null'));
+        expect(emitted, isNot(contains('value == null')));
         expect(emitted, contains('void Function(int);export=$bridge'));
         expect(emitted, contains('FutureOr<void> Function();export=$bridge'));
         expect(emitted, contains('as FutureOr<void>'));

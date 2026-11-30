@@ -84,7 +84,6 @@ class $Exception implements Exception, $Instance {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
@@ -96,13 +95,8 @@ class $Exception implements Exception, $Instance {
         isFactory: true,
       ),
     },
-
-    methods: {},
-    getters: {},
-    setters: {},
-    fields: {},
-    wrap: true,
     bridge: false,
+    wrap: true,
   );
 
   /// Wrapper for the [Exception.new] constructor
@@ -169,73 +163,55 @@ class $FormatException$bridge extends FormatException
 
   /// Compile-time class declaration of [$FormatException]
   static const $declaration = BridgeClassDef(
-    BridgeClassType(
-      $type,
-
-      $implements: [BridgeTypeRef(CoreTypes.exception, [])],
-    ),
+    BridgeClassType($type, $implements: [BridgeTypeRef(CoreTypes.exception)]),
     constructors: {
       '': BridgeConstructorDef(
         BridgeFunctionDef(
           returns: BridgeTypeAnnotation($type),
-          namedParams: [],
           params: [
             BridgeParameter(
               'message',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
               true,
               defaultValueSource: "\"\"",
             ),
-
             BridgeParameter(
               'source',
               BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
               true,
             ),
-
             BridgeParameter(
               'offset',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.int, []),
+                BridgeTypeRef(CoreTypes.int),
                 nullable: true,
               ),
               true,
             ),
           ],
         ),
-        isFactory: false,
       ),
     },
-
     methods: {
       'toString': BridgeMethodDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-          namedParams: [],
-          params: [],
+          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
         ),
       ),
     },
-    getters: {},
-    setters: {},
     fields: {
       'message': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string, [])),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.string)),
       ),
-
       'source': BridgeFieldDef(
         BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.dynamic)),
-        isStatic: false,
       ),
-
       'offset': BridgeFieldDef(
-        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int, []), nullable: true),
-        isStatic: false,
+        BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int), nullable: true),
       ),
     },
-    wrap: false,
     bridge: true,
+    wrap: false,
   );
 
   /// Proxy for the [FormatException.new] constructor
@@ -317,7 +293,6 @@ class $FormatException implements $Instance {
 
   /// Compile-time type declaration of [$FormatException]
   static const $type = BridgeTypeRef($spec);
-
   final $Instance _superclass;
 
   @override

@@ -358,4 +358,68 @@ void main() {
       expect(events.first, $int(1), reason: kind);
     }
   });
+
+  test('Future.error preserves stack trace across async* boundaries', () async {
+    final program = Compiler().compile({
+      'test': {
+        'main.dart': '''
+import 'dart:async';
+Future<bool> main() async {
+  StackTrace? expected;
+  Stream<int> foo() async* {
+    try {
+      throw 'oops';
+    } catch (e, s) {
+      expected = s;
+      await Future<void>.error(e, s);
+    }
+    yield 1;
+  }
+  try {
+    await foo().first;
+    return false;
+  } catch (e, s) {
+    return e == 'oops' && s == expected;
+  }
+}
+''',
+      },
+    });
+    for (final runtime in [
+      Runtime.ofProgram(program),
+      Runtime(program.write().buffer),
+    ]) {
+      final result = await (runtime.executeLib('package:test/main.dart', 'main') as Future);
+      expect(result, $bool(true));
+    }
+  });
+
+  test('StreamTransformer.fromHandlers can forward TypeError as data', () async {
+    final program = Compiler().compile({
+      'test': {
+        'main.dart': '''
+import 'dart:async';
+Future<bool> main() async {
+  Stream<dynamic> bad() async* {
+    dynamic x = 42;
+    yield* x;
+  }
+  final t = StreamTransformer<dynamic, dynamic>.fromHandlers(
+    handleError: (e, s, sink) => sink.add(e),
+    handleDone: (sink) => sink.close(),
+  );
+  final err = await bad().transform(t).single;
+  return err is TypeError;
+}
+''',
+      },
+    });
+    for (final runtime in [
+      Runtime.ofProgram(program),
+      Runtime(program.write().buffer),
+    ]) {
+      final result = await (runtime.executeLib('package:test/main.dart', 'main') as Future);
+      expect(result, $bool(true));
+    }
+  });
 }

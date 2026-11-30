@@ -214,13 +214,22 @@ class TypedBackend {
     return compileEntrypoints([(library, function)]);
   }
 
+  int _entrypointLibraryId(int libraryId, String function) =>
+      context.topLevelDeclarationPositions[libraryId]?.containsKey(function) ==
+          true
+      ? libraryId
+      : context.exportedDeclarationLibraries[libraryId]?[function] ?? libraryId;
+
   TypedProgram compileEntrypoints(Iterable<(String, String)> entrypoints) {
     final roots = entrypoints.toList();
     final reachable = <int>[];
     final seen = <int>{};
     for (final (library, function) in roots) {
       final libraryId = context.libraryMap[library];
-      final id = context.topLevelDeclarationPositions[libraryId]?[function];
+      final targetLib = libraryId == null
+          ? null
+          : _entrypointLibraryId(libraryId, function);
+      final id = context.topLevelDeclarationPositions[targetLib]?[function];
       if (id == null) {
         throw ArgumentError('Unknown entrypoint $library::$function');
       }
@@ -681,8 +690,8 @@ class TypedBackend {
   }
 
   Declaration? _constructorOwner(String library, String name) {
-    final declarations =
-        context.topLevelDeclarationsMap[context.libraryMap[library]]!;
+    final libraryId = _entrypointLibraryId(context.libraryMap[library]!, name);
+    final declarations = context.topLevelDeclarationsMap[libraryId]!;
     final declaration = declarations[name]?.declaration;
     if (declaration is ConstructorDeclaration) {
       // The export name's prefix is the owning class — for a class type
@@ -706,7 +715,7 @@ class TypedBackend {
       _constructorOwner(library, name) is EnumDeclaration;
 
   TypedExport _export(String library, String name, Map<int, int> indices) {
-    final libraryId = context.libraryMap[library]!;
+    final libraryId = _entrypointLibraryId(context.libraryMap[library]!, name);
     final functionId = context.topLevelDeclarationPositions[libraryId]![name]!;
     final parameters =
         context.functionParameters[functionId] ?? const <FormalParameter>[];

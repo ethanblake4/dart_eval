@@ -84,6 +84,41 @@ $_check
       await executeSdkMain(runtime, sdkTest, sources);
     }
   });
+
+  test('SDK launcher executes a re-exported main', () async {
+    final sdkTest = SdkTest('export_main.dart', TestKind.runnable);
+    final sources = [
+      DartSource(sdkTest.uri, "export 'target_main.dart';\n"),
+      DartSource('package:sdk_language/target_main.dart', '''
+void main(List<String> args, message) { check(args, message); }
+$_check
+'''),
+    ];
+    final compiler = Compiler();
+    setSdkEntrypoints(compiler, sdkTest, sources);
+    final program = compiler.compileSources(sources);
+    for (final runtime in [
+      Runtime.ofProgram(program),
+      Runtime(program.write().buffer),
+    ]) {
+      await executeSdkMain(runtime, sdkTest, sources);
+    }
+  });
+
+  test('default compilation handles re-exported classes and variables', () {
+    final program = Compiler().compile({
+      'p': {
+        'lib.dart': '''
+class C { int v = 42; }
+final int top = 7;
+int answer() => C().v + top;
+''',
+        'main.dart': "export 'lib.dart';\n",
+      },
+    });
+    final runtime = Runtime.ofProgram(program);
+    expect(runtime.executeLib('package:p/main.dart', 'answer'), 49);
+  });
 }
 
 const _check = '''
