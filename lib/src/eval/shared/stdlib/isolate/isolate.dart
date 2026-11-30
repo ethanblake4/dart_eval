@@ -22,6 +22,7 @@ import 'package:dart_eval/stdlib/async.dart'
         $Isolate,
         $RawReceivePort,
         $SendPort,
+        $ReceivePort,
         $Capability,
         $RemoteError,
         $TransferableTypedData;
@@ -34,18 +35,18 @@ import 'package:dart_eval/stdlib/core.dart'
         $Isolate,
         $RawReceivePort,
         $SendPort,
+        $ReceivePort,
         $Capability,
         $RemoteError,
         $TransferableTypedData;
 
 import './ports.dart';
-
-import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
-
 import '../core/errors.dart';
 import '../core/stack_trace.dart';
 
 import 'dart:typed_data';
+
+import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
 
 import '../typed_data/typed_data.dart';
 import 'isolate_hooks.dart' as hooks;
@@ -444,36 +445,6 @@ class $Isolate implements $Instance {
           ),
         ),
       ),
-      'isPinnedToCurrentThread': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool)),
-        ),
-      ),
-    },
-    setters: {
-      'onEvent': BridgeMethodDef(
-        BridgeFunctionDef(
-          returns: BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.voidType)),
-          params: [
-            BridgeParameter(
-              'callback',
-              BridgeTypeAnnotation(
-                BridgeTypeRef.genericFunction(
-                  BridgeFunctionDef(
-                    returns: BridgeTypeAnnotation(
-                      BridgeTypeRef(CoreTypes.voidType),
-                    ),
-                    params: [
-                      BridgeParameter('', BridgeTypeAnnotation($type), false),
-                    ],
-                  ),
-                ),
-              ),
-              false,
-            ),
-          ],
-        ),
-      ),
     },
     fields: {
       'immediate': BridgeFieldDef(
@@ -645,9 +616,6 @@ class $Isolate implements $Instance {
             runtime.lookupType(CoreTypes.dynamic),
           ]),
         );
-      case 'isPinnedToCurrentThread':
-        final _isPinnedToCurrentThread = $value.isPinnedToCurrentThread;
-        return $bool(_isPinnedToCurrentThread);
       case 'pause':
         return $Closure(__pause.func, this);
 
@@ -801,31 +769,6 @@ class $Isolate implements $Instance {
 
   @override
   void $setProperty(Runtime runtime, String identifier, $Value value) {
-    switch (identifier) {
-      case 'onEvent':
-        $value.onEvent = (() {
-          final _callbackType0 = runtime.lookupType(IsolateTypes.isolate);
-          return runtime.cachedCallback(
-            value as EvalCallable,
-            "void Function(Isolate);export=false"
-            ";types=$_callbackType0",
-            (_callable) => (Isolate arg0) {
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.annotateBridgeType(
-                  $Isolate.wrap(arg0),
-                  runtime,
-                  _callbackType0,
-                ),
-                null,
-                1,
-              );
-            },
-          );
-        })();
-        return;
-    }
     return _superclass.$setProperty(runtime, identifier, value);
   }
 }

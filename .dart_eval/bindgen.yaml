@@ -517,6 +517,11 @@ libraries:
         getters:
           packageConfigSync:
             include: false
+          isPinnedToCurrentThread:
+            include: false
+        setters:
+          onEvent:
+            include: false
       RawReceivePort:
         file: ports.dart
         hooks: isolate_hooks.dart
