@@ -167,7 +167,7 @@ void compileIrrefutablePattern(
     applyConditionPromotions(ctx, guard.expression, true);
   }
   final promotedBindings = guard == null
-      ? [if (slot?.local.binding case final binding?) binding]
+      ? [?slot?.local.binding]
       : ctx.locals.take(ctx.locals.length - 1).expand((frame) => frame.values);
   for (final binding in promotedBindings) {
     final value = binding.current;

@@ -7,7 +7,7 @@ import 'package:dart_eval/src/eval/compiler/expression/expression.dart';
 import 'package:dart_eval/src/eval/compiler/variable/value_facts.dart';
 import 'package:dart_eval/src/eval/ir/alu.dart';
 import 'package:dart_eval/src/eval/ir/collection.dart';
-import 'package:dart_eval/src/eval/ir/logic.dart';
+import 'package:dart_eval/src/eval/ir/logic.dart' as logic;
 import 'package:dart_eval/src/eval/ir/memory.dart';
 import 'package:dart_eval/src/eval/ir/objects.dart';
 import 'package:dart_eval/src/eval/ir/types.dart';
@@ -1690,7 +1690,7 @@ final class CallResolver {
     if (negateSuperEquality) {
       result = Variable.ssa(
         ctx,
-        LogicalNot(ctx.svar('super_not_equal'), result.unboxIfNeeded(ctx).ssa),
+        logic.LogicalNot(ctx.svar('super_not_equal'), result.unboxIfNeeded(ctx).ssa),
         CoreTypes.bool.ref(ctx),
         rep: ValueRep.bool,
       );

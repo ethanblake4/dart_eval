@@ -51,7 +51,7 @@ TypeRef inferredConstructorType(
   if (type is! InterfaceTypeRef || parameters.isEmpty) return type;
   final argumentsByParameter = {
     for (final parameter in parameters)
-      if (arguments[parameter.name] case final argument?) parameter: argument,
+      parameter: ?arguments[parameter.name],
   };
   final defaults =
       parameters.any(

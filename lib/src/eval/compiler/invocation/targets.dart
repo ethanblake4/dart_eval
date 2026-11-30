@@ -14,7 +14,7 @@ import 'package:dart_eval/src/eval/ir/bridge.dart';
 import 'package:dart_eval/src/eval/ir/closures.dart';
 import 'package:dart_eval/src/eval/ir/collection.dart';
 import 'package:dart_eval/src/eval/ir/flow.dart';
-import 'package:dart_eval/src/eval/ir/logic.dart';
+import 'package:dart_eval/src/eval/ir/logic.dart' as logic;
 import 'package:dart_eval/src/eval/ir/objects.dart';
 import 'package:dart_eval/src/eval/ir/types.dart';
 import '../values/abi.dart';
@@ -649,7 +649,7 @@ final class EqualityCall extends CallTarget {
     ctx.pushOp(DynamicEquals(result, boxed.first.ssa, boxed.last.ssa));
     if (negated) {
       final negated = ctx.svar('not_equal_result');
-      ctx.pushOp(LogicalNot(negated, result));
+      ctx.pushOp(logic.LogicalNot(negated, result));
       result = negated;
     }
     final boolType = call.returnType;

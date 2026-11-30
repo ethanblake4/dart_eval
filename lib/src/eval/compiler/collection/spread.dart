@@ -11,7 +11,7 @@ import 'package:dart_eval/src/eval/compiler/statement/statement.dart';
 import 'package:dart_eval/src/eval/compiler/type.dart';
 import 'package:dart_eval/src/eval/compiler/variable.dart';
 import 'package:dart_eval/src/eval/ir/collection.dart';
-import 'package:dart_eval/src/eval/ir/logic.dart';
+import 'package:dart_eval/src/eval/ir/logic.dart' as logic;
 import 'package:dart_eval/src/eval/ir/memory.dart';
 import '../values/value_rep.dart';
 import '../invocation/accessors.dart';
@@ -138,7 +138,7 @@ List<TypeRef> compileCollectionSpread(
         );
         return Variable.ssa(
           ctx,
-          LogicalNot(ctx.svar('spread_not_null'), nullTest.ssa),
+          logic.LogicalNot(ctx.svar('spread_not_null'), nullTest.ssa),
           nullTest.type,
         );
       },

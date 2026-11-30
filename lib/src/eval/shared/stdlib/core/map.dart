@@ -687,10 +687,12 @@ class $Map<K, V> implements Map<K, V>, $Instance {
         runtime: runtime,
         runtimeTypeId: valueType,
       );
-      if (keyType != null)
+      if (keyType != null) {
         runtime.assertTypedTypeArgument(boxedKey, ownerType, 0);
-      if (valueType != null)
+      }
+      if (valueType != null) {
         runtime.assertTypedTypeArgument(boxedValue, ownerType, 1);
+      }
       final entry = transform.call(runtime, null, boxedKey, boxedValue, 2);
       final nativeEntry = (entry as $Value).$value as MapEntry;
       final mappedKey = TypedInterop.boxExternal(

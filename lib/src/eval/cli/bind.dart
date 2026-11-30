@@ -574,9 +574,8 @@ void _writeBindingJson(String outputPath, BridgeSerializer serializer) {
 
 void _validateJsonPlugins(BindgenConfig config) {
   final plugins = <BindgenPluginConfig>[
-    if (config.plugin case final plugin?) plugin,
-    for (final library in config.libraries)
-      if (library.plugin case final plugin?) plugin,
+    ?config.plugin,
+    for (final library in config.libraries) ?library.plugin,
   ];
   for (final plugin in plugins) {
     if (plugin.extraDeclarations.isNotEmpty) {

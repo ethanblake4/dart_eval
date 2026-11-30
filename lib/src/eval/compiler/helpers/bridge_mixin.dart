@@ -1,10 +1,5 @@
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer/dart/ast/token.dart';
-// ignore: implementation_imports
-import 'package:analyzer/src/dart/ast/token.dart' show StringToken;
-// ignore: implementation_imports
-import 'package:analyzer/src/dart/ast/ast.dart' as ast;
 import 'package:control_flow_graph/control_flow_graph.dart';
 import 'package:dart_eval/dart_eval_bridge.dart';
 
@@ -54,32 +49,15 @@ bool isBridgeMixinField(FieldDeclaration field) => _fields[field] != null;
   }
   final sequence = _sequences[ctx] ?? 0;
   _sequences[ctx] = sequence + 1;
-  final field = ast.FieldDeclarationImpl(
-    comment: null,
-    metadata: [],
-    augmentKeyword: null,
-    externalKeyword: null,
-    staticKeyword: null,
-    abstractKeyword: null,
-    covariantKeyword: null,
-    fields: ast.VariableDeclarationListImpl(
-      comment: null,
-      metadata: [],
-      lateKeyword: null,
-      keyword: Token(Keyword.VAR, 0),
-      type: null,
-      variables: [
-        ast.VariableDeclarationImpl(
-          comment: null,
-          metadata: [],
-          name: StringToken(TokenType.IDENTIFIER, '#bridgeMixin$sequence', 0),
-          equals: null,
-          initializer: null,
-        ),
-      ],
-    ),
-    semicolon: Token(TokenType.SEMICOLON, 0),
-  );
+  final field =
+      (parseString(
+                content: 'class _ { var _bridgeMixin\$$sequence; }',
+                throwIfDiagnostics: false,
+              ).unit.declarations.single
+              as ClassDeclaration)
+          .body
+          .members
+          .single as FieldDeclaration;
   _fields[field] = type;
   final methods = <MethodDeclaration>[];
   void add(String name, MemberKind kind, BridgeMethodDef definition) {

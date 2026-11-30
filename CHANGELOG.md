@@ -1,3 +1,11 @@
+## 1.0.1
+
+- Widen dependency constraints to support `analyzer` `>=13.3.0 <15.0.0`,
+  `directed_graph` `>=0.5.5 <2.0.0`, and `package_config` `>=2.1.0 <4.0.0`.
+- Remove internal `package:analyzer/src/` AST imports in compiler lowering
+  helpers (`primary_constructor`, `value_class`, `bridge_mixin`).
+- Fix all static analysis lints.
+
 ## 1.0.0
 
 Introducing dart_eval v1, built on [control_flow_graph](https://pub.dev/packages/control_flow_graph)

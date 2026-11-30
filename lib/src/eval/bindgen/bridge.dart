@@ -33,15 +33,16 @@ String _interfaceConstructor(
   ClassElement element,
   ConstructorElement constructor,
 ) {
-  final namedConstructor = constructor.name == null
+  final namedConstructor =
+      constructor.name == null || constructor.name == 'new'
       ? ''
-      : '.' + constructor.name!;
-  final bridgeName = ctx.wrapperName(element) + r'$bridge' + namedConstructor;
-  return '  ' +
-      bridgeName +
-      '(' +
-      parameterHeader(constructor.formalParameters, preserveTypes: true) +
-      ') {}';
+      : '.${constructor.name!}';
+  final bridgeName = '${ctx.wrapperName(element)}\$bridge$namedConstructor';
+  final params = parameterHeader(
+    constructor.formalParameters,
+    preserveTypes: true,
+  );
+  return '  $bridgeName($params);';
 }
 
 String _$forwardedConstructor(

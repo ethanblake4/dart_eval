@@ -201,7 +201,7 @@ void _compileExternalField(
           TypeRef.$this(ctx)!,
           rep: ValueRep.boxed,
         ),
-        positional: [if (value != null) value],
+        positional: [?value],
       );
       ctx.instanceDeclarationPositions[library]![parentName]![setter
               ? MemberKind.setter

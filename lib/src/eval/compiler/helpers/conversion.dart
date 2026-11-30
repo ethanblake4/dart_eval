@@ -8,7 +8,7 @@ import 'package:dart_eval/src/eval/compiler/macros/branch.dart';
 import 'package:dart_eval/src/eval/compiler/statement/statement.dart';
 import 'package:dart_eval/src/eval/compiler/type.dart';
 import 'package:dart_eval/src/eval/compiler/variable.dart';
-import 'package:dart_eval/src/eval/ir/logic.dart';
+import 'package:dart_eval/src/eval/ir/logic.dart' as logic;
 import 'package:dart_eval/src/eval/ir/memory.dart';
 import 'package:dart_eval/src/eval/ir/numeric.dart';
 import 'package:dart_eval/src/eval/ir/types.dart';
@@ -207,7 +207,7 @@ Variable convertForAssignment(
           );
           return Variable.ssa(
             ctx,
-            LogicalNot(ctx.svar('conversion_nonnull'), isNull.ssa),
+            logic.LogicalNot(ctx.svar('conversion_nonnull'), isNull.ssa),
             isNull.type,
           );
         },

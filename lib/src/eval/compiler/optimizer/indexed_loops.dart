@@ -143,8 +143,7 @@ void _versionLoop(
       id: cfg.BasicBlock<cfg.Operation>([], label: '${prefix}_$id'),
   };
   final labels = {
-    for (final id in blocks)
-      if (graph[id]!.label case final label?) label: copies[id]!.label!,
+    for (final id in blocks) ?graph[id]!.label: copies[id]!.label!,
   };
   final indices = {
     for (final box in reads.values.map((read) => read.$2).toSet())

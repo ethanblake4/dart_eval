@@ -893,8 +893,7 @@ final class TypeFactory {
     final resolved = signature.substitute(
       Substitution.of({
         for (final parameter in owner!.typeParameters)
-          if (memberTypeParameters[parameter.name] case final type?)
-            parameter: type,
+          parameter: ?memberTypeParameters[parameter.name],
         for (var i = 0; i < signature.typeParameters.length; i++)
           signature.typeParameters[i]: TypeParameterTypeRef(
             declared.signature.typeParameters[i],

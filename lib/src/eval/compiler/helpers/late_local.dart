@@ -29,8 +29,7 @@ import 'conversion.dart';
     names.add('#this');
   }
   final captures = <String, LocalBinding>{
-    for (final name in names)
-      if (ctx.lookupBinding(name) case final binding?) name: binding,
+    for (final name in names) name: ?ctx.lookupBinding(name),
   };
   final values = <String, Variable>{
     for (final entry in captures.entries)

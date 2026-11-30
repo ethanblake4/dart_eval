@@ -58,7 +58,7 @@ import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
 
 /// dart_eval bridge binding for [Iterator]
 class $Iterator$bridge<E> with $Bridge<Iterator<E>> implements Iterator<E> {
-  $Iterator$bridge.new() {}
+  $Iterator$bridge();
 
   /// Configure this class for use in a [Runtime]
   static void configureForRuntime(Runtime runtime) {

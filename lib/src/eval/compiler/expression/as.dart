@@ -12,7 +12,7 @@ import 'package:dart_eval/src/eval/shared/types.dart';
 import 'package:dart_eval/src/eval/compiler/macros/branch.dart';
 import 'package:dart_eval/src/eval/compiler/statement/statement.dart';
 import 'package:dart_eval/src/eval/ir/memory.dart';
-import 'package:dart_eval/src/eval/ir/logic.dart';
+import 'package:dart_eval/src/eval/ir/logic.dart' as logic;
 import '../values/value_rep.dart';
 import '../helpers/type_check.dart';
 
@@ -107,7 +107,7 @@ Variable compileAsExpression(AsExpression e, CompilerContext ctx) {
         );
         return Variable.ssa(
           ctx,
-          LogicalNot(ctx.svar('cast_nonnull'), isNull.ssa),
+          logic.LogicalNot(ctx.svar('cast_nonnull'), isNull.ssa),
           isNull.type,
         );
       },

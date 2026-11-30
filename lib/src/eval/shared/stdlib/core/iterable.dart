@@ -856,8 +856,9 @@ class $Iterable<E> implements Iterable<E>, $Instance {
       runtime: runtime,
       runtimeTypeId: elementType,
     );
-    if (elementType != null)
+    if (elementType != null) {
       runtime.assertTypedTypeArgument(boxed, ownerType, 0);
+    }
     return boxed;
   }
 
@@ -1073,8 +1074,9 @@ class $Iterable<E> implements Iterable<E>, $Instance {
         : runtime.internParameterizedType(CoreTypes.iterable, [elementType]);
     final $result = $this.map((e) {
       final value = toElement.call(runtime, null, e, null, 1);
-      if (resultType != null)
+      if (resultType != null) {
         runtime.assertTypedTypeArgument(value, resultType, 0);
+      }
       return value;
     });
     return $Iterable.wrap($result, runtime: runtime, runtimeTypeId: resultType);

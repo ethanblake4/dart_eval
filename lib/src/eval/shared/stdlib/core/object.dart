@@ -581,4 +581,7 @@ final class _HashCodeValue {
 
   @override
   final int hashCode;
+
+  @override
+  bool operator ==(Object other) => identical(this, other);
 }

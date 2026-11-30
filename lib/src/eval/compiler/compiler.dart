@@ -725,7 +725,7 @@ class Compiler implements BridgeDeclarationRegistry, EvalPluginRegistry {
               if (!field.value.isStatic) _ctx.memberNameKey(field.key),
           };
           for (final parent in [
-            if (bridge.type.$extends case final superclass?) superclass,
+            ?bridge.type.$extends,
             ...bridge.type.$implements,
             ...bridge.type.$with,
           ]) {
@@ -1139,12 +1139,14 @@ class Compiler implements BridgeDeclarationRegistry, EvalPluginRegistry {
       return;
     }
 
-    final declaration = declarationOrBridge.declaration!;
+    var declaration = declarationOrBridge.declaration!;
     if (declaration is ClassDeclaration || declaration is EnumDeclaration) {
-      lowerPrimaryConstructor(declaration);
+      declaration = lowerPrimaryConstructor(declaration);
+      declarationOrBridge.declaration = declaration;
     }
     if (declaration is ClassDeclaration) {
-      lowerValueClass(declaration, visibleDeclarations);
+      declaration = lowerValueClass(declaration, visibleDeclarations);
+      declarationOrBridge.declaration = declaration;
     }
 
     // Extensions declare no top-level name binding themselves; their

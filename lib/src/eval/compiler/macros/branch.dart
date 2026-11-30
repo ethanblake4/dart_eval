@@ -12,7 +12,7 @@ import 'package:dart_eval/src/eval/compiler/type.dart';
 import 'package:dart_eval/src/eval/compiler/variable.dart';
 import 'package:control_flow_graph/control_flow_graph.dart';
 import 'package:dart_eval/src/eval/ir/flow.dart';
-import 'package:dart_eval/src/eval/ir/logic.dart';
+import 'package:dart_eval/src/eval/ir/logic.dart' as logic;
 import 'package:dart_eval/src/eval/ir/memory.dart';
 import '../values/value_rep.dart';
 import '../variable/binding.dart';
@@ -45,7 +45,7 @@ Variable compileNonNullCondition(CompilerContext ctx, Variable value) {
   final isNull = compileNullCondition(ctx, value);
   return Variable.ssa(
     ctx,
-    LogicalNot(ctx.svar('nonnull_ne'), isNull.ssa),
+    logic.LogicalNot(ctx.svar('nonnull_ne'), isNull.ssa),
     boolType,
     rep: ValueRep.bool,
   );

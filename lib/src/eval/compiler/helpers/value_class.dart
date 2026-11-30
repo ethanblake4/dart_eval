@@ -1,24 +1,21 @@
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import '../../bridge/declaration.dart';
-// The analyzer's public AST does not expose member replacement.
-// ignore: implementation_imports
-import 'package:analyzer/src/dart/ast/ast.dart' as ast;
 
 /// The value-class experiment expresses generated members as ordinary Dart.
 /// Keep explicit constructors and operators, and let normal compilation handle
 /// field initialization, argument checks, dispatch and serialization.
-void lowerValueClass(
+ClassDeclaration lowerValueClass(
   ClassDeclaration declaration,
   Map<String, DeclarationOrPrefix> visibleDeclarations,
 ) {
   if (!declaration.metadata.any(
     (annotation) => _isValueClassMarker(annotation, visibleDeclarations),
   )) {
-    return;
+    return declaration;
   }
   final body = declaration.body;
-  if (body is! BlockClassBody) return;
+  if (body is! BlockClassBody) return declaration;
   final members = body.members;
   final fields = [
     for (final field in members.whereType<FieldDeclaration>())
@@ -65,21 +62,16 @@ void lowerValueClass(
     }
     generated.writeln('return hash; }');
   }
-  if (generated.isEmpty) return;
-  final synthetic =
-      parseString(
-            content: 'class $name${parameters?.toSource() ?? ''} {$generated}',
-            throwIfDiagnostics: false,
-          ).unit.declarations.single
-          as ClassDeclaration;
-  (declaration as ast.ClassDeclarationImpl).body = ast.BlockClassBodyImpl(
-    leftBracket: body.leftBracket,
-    members: [
-      ...members.cast<ast.ClassMemberImpl>(),
-      ...synthetic.body.members.cast<ast.ClassMemberImpl>(),
-    ],
-    rightBracket: body.rightBracket,
-  );
+  if (generated.isEmpty) return declaration;
+  final source = declaration.toSource();
+  final closeBrace = source.lastIndexOf('}');
+  final combined =
+      '${source.substring(0, closeBrace)}\n$generated${source.substring(closeBrace)}';
+  return parseString(
+        content: combined,
+        throwIfDiagnostics: false,
+      ).unit.declarations.single
+      as ClassDeclaration;
 }
 
 bool _isValueClassMarker(

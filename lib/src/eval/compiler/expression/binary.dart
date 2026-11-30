@@ -14,7 +14,7 @@ import 'package:dart_eval/src/eval/compiler/statement/statement.dart';
 import 'package:dart_eval/src/eval/compiler/type.dart';
 import 'package:dart_eval/src/eval/compiler/variable.dart';
 import 'package:dart_eval/src/eval/ir/memory.dart';
-import 'package:dart_eval/src/eval/ir/logic.dart';
+import 'package:dart_eval/src/eval/ir/logic.dart' as logic;
 
 import '../errors.dart';
 import 'expression.dart';
@@ -178,7 +178,7 @@ Variable compileBinaryExpression(
         ? test
         : Variable.ssa(
             ctx,
-            LogicalNot(ctx.svar('not_null'), test.ssa),
+            logic.LogicalNot(ctx.svar('not_null'), test.ssa),
             CoreTypes.bool.ref(ctx),
             rep: ValueRep.bool,
           );
@@ -276,7 +276,7 @@ Variable? _compileObjectSuperEquality(
   if (method == '==') return identity;
   return Variable.ssa(
     ctx,
-    LogicalNot(ctx.svar('not_identical'), identity.unboxIfNeeded(ctx).ssa),
+    logic.LogicalNot(ctx.svar('not_identical'), identity.unboxIfNeeded(ctx).ssa),
     boolType,
     rep: ValueRep.bool,
   );
@@ -360,7 +360,7 @@ Variable _compileShortCircuit(
       if (operator == '&&') return L;
       return Variable.ssa(
         ctx,
-        LogicalNot(ctx.svar('short_circuit_test'), L.ssa),
+        logic.LogicalNot(ctx.svar('short_circuit_test'), L.ssa),
         boolType,
       );
     },

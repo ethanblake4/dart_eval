@@ -1,26 +1,23 @@
+import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer/dart/ast/token.dart';
-// The public AST has no construction or replacement API. Keep the pinned
-// analyzer implementation dependency confined to this syntax-lowering step.
-// ignore: implementation_imports
-import 'package:analyzer/src/dart/ast/ast.dart' as ast;
 
-/// Lowering preserves the class header's name token as the constructor name.
-/// Ordinary constructor declarations have their own name token.
-bool isLoweredPrimaryConstructor(ConstructorDeclaration constructor) {
-  final owner = constructor.parent?.parent;
-  final name = switch (owner) {
-    ClassDeclaration() => owner.namePart.typeName,
-    EnumDeclaration() => owner.namePart.typeName,
-    _ => null,
-  };
-  return name != null && identical(constructor.typeName?.token, name);
-}
+final _loweredPrimaryConstructors = Expando<bool>('loweredPrimaryConstructor');
+final _loweredPrimaryFieldNames = Expando<Set<String>>(
+  'loweredPrimaryFieldNames',
+);
+
+/// Whether [constructor] was synthesized from a primary constructor header.
+bool isLoweredPrimaryConstructor(ConstructorDeclaration constructor) =>
+    _loweredPrimaryConstructors[constructor] == true;
 
 /// A declaring parameter's default remains on its lowered field formal.
-/// Shared name tokens distinguish synthesized fields from body declarations.
 Expression? primaryConstructorFieldDefault(VariableDeclaration field) {
   final owner = field.parent?.parent?.parent?.parent;
+  if (owner == null) return null;
+  final fieldNames = _loweredPrimaryFieldNames[owner];
+  if (fieldNames == null || !fieldNames.contains(field.name.lexeme)) {
+    return null;
+  }
   final members = switch (owner) {
     ClassDeclaration() => owner.body.members,
     EnumDeclaration() => owner.body.members,
@@ -30,7 +27,7 @@ Expression? primaryConstructorFieldDefault(VariableDeclaration field) {
     if (!isLoweredPrimaryConstructor(constructor)) continue;
     for (final parameter in constructor.parameters.parameters) {
       if (parameter is FieldFormalParameter &&
-          identical(parameter.name, field.name)) {
+          parameter.name.lexeme == field.name.lexeme) {
         return parameter.defaultClause?.value;
       }
     }
@@ -38,153 +35,177 @@ Expression? primaryConstructorFieldDefault(VariableDeclaration field) {
   return null;
 }
 
-/// Reuses ordinary constructor registration, signatures and field lowering.
-/// Original tokens and expression nodes retain their source locations.
-void lowerPrimaryConstructor(Declaration declaration) {
+/// Rewrites a primary constructor declaration into an equivalent class or enum
+/// declaration using only the public analyzer parser API, returning the lowered
+/// declaration (or [declaration] unchanged if it has no primary constructor).
+Declaration lowerPrimaryConstructor(Declaration declaration) {
   final header = switch (declaration) {
     ClassDeclaration() => declaration.namePart,
     EnumDeclaration() => declaration.namePart,
     _ => null,
   };
-  if (header is! PrimaryConstructorDeclaration) return;
+  if (header is! PrimaryConstructorDeclaration) return declaration;
+
   final body = header.body;
   final members = switch (declaration) {
     ClassDeclaration() => declaration.body.members,
     EnumDeclaration() => declaration.body.members,
     _ => throw StateError('Unsupported primary constructor owner'),
   };
-  final fields = <ast.FieldDeclarationImpl>[];
-  final parameters = <ast.FormalParameterImpl>[];
+
+  final fieldDecls = <String>[];
+  final loweredFieldNames = <String>{};
+  final positionalParams = <String>[];
+  final optionalPositionalParams = <String>[];
+  final namedParams = <String>[];
+
   for (final parameter in header.formalParameters.parameters) {
-    if (parameter is! RegularFormalParameter ||
-        parameter.constFinalOrVarKeyword == null) {
-      parameters.add(parameter as ast.FormalParameterImpl);
-      continue;
+    final String paramSource;
+    if (parameter is RegularFormalParameter &&
+        parameter.constFinalOrVarKeyword != null) {
+      final name = parameter.name!.lexeme;
+      loweredFieldNames.add(name);
+      final suffix = parameter.functionTypedSuffix;
+      final typeSource = suffix == null
+          ? parameter.type?.toSource()
+          : '${parameter.type?.toSource() ?? ''} Function'
+                '${suffix.typeParameters?.toSource() ?? ''}'
+                '${suffix.formalParameters.toSource()}'
+                '${suffix.question != null ? '?' : ''}';
+      final keyword = typeSource == null || parameter.isFinal
+          ? parameter.constFinalOrVarKeyword!.lexeme
+          : '';
+      final cov = parameter.covariantKeyword != null ? 'covariant ' : '';
+      fieldDecls.add(
+        '$cov${keyword.isEmpty ? '' : '$keyword '}'
+        '${typeSource == null ? '' : '$typeSource '}$name;',
+      );
+      final meta = parameter.metadata.map((m) => '${m.toSource()} ').join();
+      final req = parameter.requiredKeyword != null ? 'required ' : '';
+      final def = parameter.defaultClause != null
+          ? ' ${parameter.defaultClause!.toSource()}'
+          : '';
+      paramSource = '$meta$req${cov}this.$name$def';
+    } else {
+      paramSource = parameter.toSource();
     }
-    final suffix = parameter.functionTypedSuffix;
-    final fieldType = suffix == null
-        ? parameter.type as ast.TypeAnnotationImpl?
-        : ast.GenericFunctionTypeImpl(
-            returnType: parameter.type as ast.TypeAnnotationImpl?,
-            functionKeyword: Token(Keyword.FUNCTION, parameter.name!.offset),
-            typeParameters: suffix.typeParameters as ast.TypeParameterListImpl?,
-            parameters: suffix.formalParameters as ast.FormalParameterListImpl,
-            question: suffix.question,
-          );
-    final field = ast.VariableDeclarationImpl(
-      comment: null,
-      metadata: [],
-      name: parameter.name!,
-      equals: null,
-      initializer: null,
-    );
-    fields.add(
-      ast.FieldDeclarationImpl(
-        comment: null,
-        metadata: [],
-        augmentKeyword: null,
-        externalKeyword: null,
-        staticKeyword: null,
-        abstractKeyword: null,
-        covariantKeyword: parameter.covariantKeyword,
-        fields: ast.VariableDeclarationListImpl(
-          comment: null,
-          metadata: [],
-          lateKeyword: null,
-          keyword: fieldType == null || parameter.isFinal
-              ? parameter.constFinalOrVarKeyword
-              : null,
-          type: fieldType,
-          variables: [field],
-        ),
-        semicolon: Token(TokenType.SEMICOLON, parameter.end),
-      ),
-    );
-    final original = parameter as ast.FormalParameterImpl;
-    parameters.add(
-      ast.FieldFormalParameterImpl(
-        comment: original.documentationComment,
-        metadata: original.metadata.toList(),
-        kind: original.kind,
-        requiredKeyword: original.requiredKeyword,
-        covariantKeyword: original.covariantKeyword,
-        constFinalOrVarKeyword: null,
-        type: null,
-        thisKeyword: Token(Keyword.THIS, parameter.offset),
-        period: Token(TokenType.PERIOD, parameter.name!.offset),
-        name: parameter.name!,
-        functionTypedSuffix: null,
-        defaultClause: original.defaultClause,
-      ),
-    );
+
+    if (parameter.isRequiredPositional) {
+      positionalParams.add(paramSource);
+    } else if (parameter.isOptionalPositional) {
+      optionalPositionalParams.add(paramSource);
+    } else {
+      namedParams.add(paramSource);
+    }
   }
-  final originalParameters = header.formalParameters;
-  final constructor = ast.ConstructorDeclarationImpl(
-    comment: body?.documentationComment as ast.CommentImpl?,
-    metadata: body?.metadata.cast<ast.AnnotationImpl>().toList() ?? [],
-    augmentKeyword: null,
-    externalKeyword: null,
-    constKeyword: declaration is EnumDeclaration
-        ? header.constKeyword ?? Token(Keyword.CONST, header.offset)
-        : header.constKeyword,
-    factoryKeyword: null,
-    newKeyword: null,
-    typeName: ast.SimpleIdentifierImpl(token: header.typeName),
-    period: header.constructorName?.period,
-    name: header.constructorName?.name,
-    parameters: ast.FormalParameterListImpl(
-      leftParenthesis: originalParameters.leftParenthesis,
-      parameters: parameters,
-      leftDelimiter: originalParameters.leftDelimiter,
-      rightDelimiter: originalParameters.rightDelimiter,
-      rightParenthesis: originalParameters.rightParenthesis,
-    ),
-    separator: body?.colon,
-    initializers:
-        body?.initializers.cast<ast.ConstructorInitializerImpl>().toList() ??
-        [],
-    redirectedConstructor: null,
-    body:
-        body?.body as ast.FunctionBodyImpl? ??
-        ast.EmptyFunctionBodyImpl(
-          semicolon: Token(TokenType.SEMICOLON, originalParameters.end),
-        ),
-  );
-  final loweredName = ast.NameWithTypeParametersImpl(
-    typeName: header.typeName,
-    typeParameters: header.typeParameters as ast.TypeParameterListImpl?,
-  );
-  final loweredMembers = <ast.ClassMemberImpl>[
-    ...fields,
-    constructor,
+
+  final paramList = StringBuffer('(');
+  if (positionalParams.isNotEmpty) {
+    paramList.write(positionalParams.join(', '));
+  }
+  if (optionalPositionalParams.isNotEmpty) {
+    if (positionalParams.isNotEmpty) paramList.write(', ');
+    paramList.write('[${optionalPositionalParams.join(', ')}]');
+  }
+  if (namedParams.isNotEmpty) {
+    if (positionalParams.isNotEmpty) paramList.write(', ');
+    paramList.write('{${namedParams.join(', ')}}');
+  }
+  paramList.write(')');
+
+  final ctorMeta =
+      body?.metadata.map((m) => '${m.toSource()} ').join() ?? '';
+  final isConst = declaration is EnumDeclaration || header.constKeyword != null;
+  final ctorName = header.constructorName?.toSource() ?? '';
+  final ctorInits = body != null && body.initializers.isNotEmpty
+      ? ' : ${body.initializers.map((i) => i.toSource()).join(', ')}'
+      : '';
+  final ctorBody = body?.body.toSource() ?? ';';
+  final ctorSource =
+      '$ctorMeta${isConst ? 'const ' : ''}'
+      '${header.typeName.lexeme}$ctorName$paramList$ctorInits$ctorBody';
+
+  final otherMembers = [
     for (final member in members)
-      if (member is! PrimaryConstructorBody) member as ast.ClassMemberImpl,
+      if (member is! PrimaryConstructorBody) member.toSource(),
   ];
+
+  final out = StringBuffer();
+  for (final m in declaration.metadata) {
+    out.writeln(m.toSource());
+  }
+
   if (declaration is EnumDeclaration) {
     final originalBody = declaration.body as BlockEnumBody;
-    final lowered = declaration as ast.EnumDeclarationImpl;
-    lowered.namePart = loweredName;
-    lowered.body = ast.BlockEnumBodyImpl(
-      leftBracket: originalBody.leftBracket,
-      constants: originalBody.constants
-          .cast<ast.EnumConstantDeclarationImpl>()
-          .toList(),
-      semicolon: originalBody.semicolon,
-      members: loweredMembers,
-      rightBracket: originalBody.rightBracket,
-    );
-    return;
+    out.write('enum ${header.typeName.lexeme}');
+    if (header.typeParameters != null) {
+      out.write(header.typeParameters!.toSource());
+    }
+    if (declaration.withClause != null) {
+      out.write(' ${declaration.withClause!.toSource()}');
+    }
+    if (declaration.implementsClause != null) {
+      out.write(' ${declaration.implementsClause!.toSource()}');
+    }
+    out.writeln(' {');
+    out.write(originalBody.constants.map((c) => c.toSource()).join(', '));
+    out.writeln(';');
+    for (final f in fieldDecls) {
+      out.writeln(f);
+    }
+    out.writeln(ctorSource);
+    for (final m in otherMembers) {
+      out.writeln(m);
+    }
+    out.writeln('}');
+  } else if (declaration is ClassDeclaration) {
+    if (declaration.abstractKeyword != null) out.write('abstract ');
+    if (declaration.baseKeyword != null) out.write('base ');
+    if (declaration.interfaceKeyword != null) out.write('interface ');
+    if (declaration.finalKeyword != null) out.write('final ');
+    if (declaration.sealedKeyword != null) out.write('sealed ');
+    if (declaration.mixinKeyword != null) out.write('mixin ');
+    out.write('class ${header.typeName.lexeme}');
+    if (header.typeParameters != null) {
+      out.write(header.typeParameters!.toSource());
+    }
+    if (declaration.extendsClause != null) {
+      out.write(' ${declaration.extendsClause!.toSource()}');
+    }
+    if (declaration.withClause != null) {
+      out.write(' ${declaration.withClause!.toSource()}');
+    }
+    if (declaration.implementsClause != null) {
+      out.write(' ${declaration.implementsClause!.toSource()}');
+    }
+    out.writeln(' {');
+    for (final f in fieldDecls) {
+      out.writeln(f);
+    }
+    out.writeln(ctorSource);
+    for (final m in otherMembers) {
+      out.writeln(m);
+    }
+    out.writeln('}');
   }
-  final lowered = declaration as ast.ClassDeclarationImpl;
-  final ClassBody originalBody = lowered.body;
-  lowered.namePart = loweredName;
-  lowered.body = ast.BlockClassBodyImpl(
-    leftBracket: originalBody is BlockClassBody
-        ? originalBody.leftBracket
-        : Token(TokenType.OPEN_CURLY_BRACKET, originalBody.offset),
-    members: loweredMembers,
-    rightBracket: originalBody is BlockClassBody
-        ? originalBody.rightBracket
-        : Token(TokenType.CLOSE_CURLY_BRACKET, originalBody.end),
-  );
+
+  final parsed = parseString(
+    content: out.toString(),
+    throwIfDiagnostics: false,
+  ).unit.declarations.single;
+  final parsedMembers = switch (parsed) {
+    ClassDeclaration() => parsed.body.members,
+    EnumDeclaration() => parsed.body.members,
+    _ => const <ClassMember>[],
+  };
+  final loweredCtor = parsedMembers
+      .whereType<ConstructorDeclaration>()
+      .firstOrNull;
+  if (loweredCtor != null) {
+    _loweredPrimaryConstructors[loweredCtor] = true;
+  }
+  if (loweredFieldNames.isNotEmpty) {
+    _loweredPrimaryFieldNames[parsed] = loweredFieldNames;
+  }
+  return parsed;
 }
