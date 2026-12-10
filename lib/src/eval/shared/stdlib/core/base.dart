@@ -1449,14 +1449,23 @@ class $String implements $Instance {
   ) {
     target as $String;
     final pattern = r as $Value;
+    final listType = runtime.internParameterizedType(CoreTypes.list, [
+      runtime.lookupType(CoreTypes.string),
+    ]);
     if (pattern is TypedInstance) {
-      return $List.wrap(_splitGuestPattern(runtime, target.$value, pattern));
+      return $List.wrap(
+        _splitGuestPattern(runtime, target.$value, pattern),
+        runtimeTypeId: listType,
+        runtime: runtime,
+      );
     }
     final hostPattern = pattern is $String
         ? pattern.$value
         : pattern.$reified as Pattern;
     return $List.wrap(
       target.$value.split(hostPattern).map((e) => $String(e)).toList(),
+      runtimeTypeId: listType,
+      runtime: runtime,
     );
   }
 

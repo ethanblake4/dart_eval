@@ -87,7 +87,11 @@ class $Iterable<E> implements Iterable<E>, $Instance {
       ),
       'generate': BridgeConstructorDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
+          returns: BridgeTypeAnnotation(
+            BridgeTypeRef(CoreTypes.iterable, [
+              BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+            ]),
+          ),
           params: [
             BridgeParameter(
               'count',
@@ -113,7 +117,11 @@ class $Iterable<E> implements Iterable<E>, $Instance {
       ),
       'empty': BridgeConstructorDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
+          returns: BridgeTypeAnnotation(
+            BridgeTypeRef(CoreTypes.iterable, [
+              BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+            ]),
+          ),
           params: [],
           namedParams: [],
           generics: {'E': BridgeGenericParam()},
@@ -1032,7 +1040,17 @@ class $Iterable<E> implements Iterable<E>, $Instance {
   ) {
     final $this = _boxedValues(runtime, target!);
     final $result = $this.cast();
-    return $Iterable.wrap($result);
+    final typeArguments = runtime.bridgeCallTypeArguments;
+    final elementType = typeArguments.isEmpty
+        ? runtime.lookupType(CoreTypes.dynamic)
+        : typeArguments.first;
+    return $Iterable.wrap(
+      $result,
+      runtime: runtime,
+      runtimeTypeId: runtime.internParameterizedType(CoreTypes.iterable, [
+        elementType,
+      ]),
+    );
   }
 
   @override
@@ -1125,12 +1143,29 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     Object? c,
   ) {
     final $this = _boxedValues(runtime, target!);
-    final toElements = (r as $Value?) as EvalCallable;
-    final $result = $this.expand(
-      (element) =>
-          toElements.call(runtime, null, element, null, 1)!.$value as Iterable,
-    );
-    return $Iterable.wrap($result);
+    final toElements = TypedInterop.nonGenericCallable(r);
+    final typeArguments = runtime.bridgeCallTypeArguments;
+    final elementType = typeArguments.isEmpty
+        ? (() {
+            final returnType = runtime.typedCallbackReturnType(toElements);
+            return returnType == null
+                ? null
+                : runtime.runtimeTypeArgumentAt(returnType, 0);
+          })()
+        : typeArguments[0];
+    final resultType = elementType == null
+        ? null
+        : runtime.internParameterizedType(CoreTypes.iterable, [elementType]);
+    final $result = $this.expand((element) {
+      final expanded = toElements.call(runtime, null, element, null, 1)!;
+      final values = _boxedValues(runtime, expanded);
+      if (resultType == null) return values;
+      return values.map((value) {
+        runtime.assertTypedTypeArgument(value, resultType, 0);
+        return value;
+      });
+    });
+    return $Iterable.wrap($result, runtime: runtime, runtimeTypeId: resultType);
   }
 
   @override
@@ -1307,8 +1342,18 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     Object? c,
   ) {
     final $this = _boxedValues(runtime, target!);
-    final $result = $this.toList();
-    return $List.wrap($result);
+    final elementType = runtime.runtimeTypeArgumentAt(
+      target.$getRuntimeType(runtime),
+      0,
+    );
+    final $result = TypedCollections.newSet(runtime)..addAll($this);
+    return $Set.wrap(
+      $result,
+      runtime: runtime,
+      runtimeTypeId: elementType == null
+          ? null
+          : runtime.internParameterizedType(CoreTypes.set, [elementType]),
+    );
   }
 
   @override
@@ -1472,7 +1517,20 @@ class $Iterable<E> implements Iterable<E>, $Instance {
   ) {
     final source = ((r as $Value?)?.$reified as Iterable).cast();
     final $result = Iterable.castFrom(source);
-    return $Iterable.wrap($result);
+    final returnTypeId = runtime.bridgeCallReturnTypeId;
+    final typeArguments = runtime.bridgeCallTypeArguments;
+    final runtimeTypeId =
+        returnTypeId ??
+        runtime.internParameterizedType(CoreTypes.iterable, [
+          typeArguments.length >= 2
+              ? typeArguments[1]
+              : runtime.lookupType(CoreTypes.dynamic),
+        ]);
+    return $Iterable.wrap(
+      $result,
+      runtime: runtime,
+      runtimeTypeId: runtimeTypeId,
+    );
   }
 
   static $Value? _$static$method$iterableToShortString(
@@ -1519,11 +1577,17 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     final generator =
         s as EvalFunction? ??
         $Function((runtime, target, r, s, c) => (r as $Value?));
+    final runtimeTypeId = runtime.bridgeConstructorTypeId;
     return $Iterable.wrap(
-      Iterable.generate(
-        count,
-        (index) => generator.call(runtime, null, $int(index), null, 1),
-      ),
+      Iterable.generate(count, (index) {
+        final value = generator.call(runtime, null, $int(index), null, 1);
+        if (runtimeTypeId != null) {
+          runtime.assertTypedTypeArgument(value, runtimeTypeId, 0);
+        }
+        return value;
+      }),
+      runtimeTypeId: runtimeTypeId,
+      runtime: runtime,
     );
   }
 
@@ -1533,6 +1597,10 @@ class $Iterable<E> implements Iterable<E>, $Instance {
     Object? s,
     Object? c,
   ) {
-    return $Iterable.wrap(Iterable.empty());
+    return $Iterable.wrap(
+      Iterable.empty(),
+      runtimeTypeId: runtime.bridgeConstructorTypeId,
+      runtime: runtime,
+    );
   }
 }

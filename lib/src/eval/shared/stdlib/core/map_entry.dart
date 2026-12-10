@@ -121,10 +121,14 @@ class $MapEntry<K, V> implements $Instance {
         TypedInterop.exportExternal((s as $Value?), runtime: runtime)
             as dynamic,
       ),
+      runtimeTypeId: runtime.bridgeConstructorTypeId,
+      runtime: runtime,
     );
   }
 
   final $Instance _superclass;
+  final int? _runtimeTypeId;
+  final Runtime? _runtime;
 
   @override
   final MapEntry<K, V> $value;
@@ -133,10 +137,17 @@ class $MapEntry<K, V> implements $Instance {
   MapEntry<K, V> get $reified => $value;
 
   /// Wrap a [MapEntry] in a [$MapEntry]
-  $MapEntry.wrap(this.$value) : _superclass = $Object($value);
+  $MapEntry.wrap(this.$value, {int? runtimeTypeId, Runtime? runtime})
+    : _superclass = $Object($value),
+      _runtimeTypeId = runtimeTypeId,
+      _runtime = runtime;
 
   @override
   int $getRuntimeType(Runtime runtime) {
+    final typeId = _runtimeTypeId;
+    if (typeId != null) {
+      return runtime.importRuntimeType(_runtime ?? runtime, typeId);
+    }
     final data = Runtime.bridgeData[this];
     return data == null
         ? runtime.lookupType($spec)

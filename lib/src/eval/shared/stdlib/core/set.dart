@@ -71,7 +71,11 @@ class $Set<E> implements Set<E>, $Instance {
       ),
       'from': BridgeConstructorDef(
         BridgeFunctionDef(
-          returns: BridgeTypeAnnotation($type),
+          returns: BridgeTypeAnnotation(
+            BridgeTypeRef(CoreTypes.set, [
+              BridgeTypeAnnotation(BridgeTypeRef.ref('E')),
+            ]),
+          ),
           params: [
             BridgeParameter(
               'elements',
@@ -421,8 +425,17 @@ class $Set<E> implements Set<E>, $Instance {
 
   static $Value? __$Set$from(Runtime runtime, Object? r, Object? s, Object? c) {
     final other = (r as $Value?)?.$value as Iterable;
-
-    return $Set.wrap(Set.from(other));
+    final wrapper = $Set<Object?>.wrap(
+      TypedCollections.newSet(runtime),
+      runtimeTypeId: runtime.bridgeConstructorTypeId,
+      runtime: runtime,
+    );
+    for (final element in other) {
+      final boxed = TypedInterop.boxExternal(element, runtime: runtime);
+      wrapper._checkElement(runtime, boxed);
+      wrapper.$value.add(boxed);
+    }
+    return wrapper;
   }
 
   static $Value? __$Set$of(Runtime runtime, Object? r, Object? s, Object? c) {

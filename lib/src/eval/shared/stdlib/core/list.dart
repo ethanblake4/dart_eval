@@ -1379,7 +1379,17 @@ class $List<E> implements List<E>, $Instance {
   ) {
     final $this = target?.$value as List;
     final $result = $this.cast();
-    return $List.wrap($result);
+    final typeArguments = runtime.bridgeCallTypeArguments;
+    final elementType = typeArguments.isEmpty
+        ? runtime.lookupType(CoreTypes.dynamic)
+        : typeArguments.first;
+    return $List.wrap(
+      $result,
+      runtime: runtime,
+      runtimeTypeId: runtime.internParameterizedType(CoreTypes.list, [
+        elementType,
+      ]),
+    );
   }
 
   @override
@@ -1746,10 +1756,15 @@ class $List<E> implements List<E>, $Instance {
     Object? s,
     Object? c,
   ) {
-    final $this = target?.$value as List;
+    final wrapper = target as $List;
+    final $this = wrapper.$value;
     final other = (r as $Value?)?.$value as List;
     final $result = $this + other;
-    return $List.wrap($result);
+    return $List.wrap(
+      $result,
+      runtimeTypeId: wrapper.$getRuntimeType(runtime),
+      runtime: runtime,
+    );
   }
 
   @override
@@ -1784,11 +1799,12 @@ class $List<E> implements List<E>, $Instance {
     Object? s,
     Object? c,
   ) {
-    final $this = target?.$value as List;
+    final wrapper = target as $List;
+    final $this = wrapper.$value;
     final start = (r as $Value?)?.$value as int;
     final end = (s as $Value?)?.$value as int;
     final $result = $this.getRange(start, end);
-    return $Iterable.wrap($result);
+    return $Iterable._elementView(runtime, wrapper, $result);
   }
 
   @override
@@ -1898,12 +1914,24 @@ class $List<E> implements List<E>, $Instance {
     Object? s,
     Object? c,
   ) {
-    final $this = target?.$value as List;
+    final wrapper = target as $List;
+    final $this = wrapper.$value;
     final $result = $this.asMap();
-    return $Map.wrap({
-      for (var entry in $result.entries)
-        $int(entry.key): runtime.wrap(entry.value, recursive: true),
-    });
+    final elementType = runtime.runtimeTypeArgumentAt(
+      wrapper.$getRuntimeType(runtime),
+      0,
+    );
+    return $Map.wrap(
+      {
+        for (var entry in $result.entries)
+          $int(entry.key): runtime.wrap(entry.value, recursive: true),
+      },
+      runtime: runtime,
+      runtimeTypeId: runtime.internParameterizedType(CoreTypes.map, [
+        runtime.lookupType(CoreTypes.int),
+        elementType ?? runtime.lookupType(CoreTypes.dynamic),
+      ]),
+    );
   }
 
   static $Value? _$static$method$castFrom(
@@ -1914,7 +1942,16 @@ class $List<E> implements List<E>, $Instance {
   ) {
     final source = (r as $Value?)?.$value;
     final $result = List.castFrom(source);
-    return $List.wrap($result);
+    final returnTypeId = runtime.bridgeCallReturnTypeId;
+    final typeArguments = runtime.bridgeCallTypeArguments;
+    final runtimeTypeId =
+        returnTypeId ??
+        runtime.internParameterizedType(CoreTypes.list, [
+          typeArguments.length >= 2
+              ? typeArguments[1]
+              : runtime.lookupType(CoreTypes.dynamic),
+        ]);
+    return $List.wrap($result, runtime: runtime, runtimeTypeId: runtimeTypeId);
   }
 
   static $Value? _$static$method$copyRange(

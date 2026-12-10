@@ -761,7 +761,27 @@ class $Map<K, V> implements Map<K, V>, $Instance {
       case 'remove':
         return $Closure(__remove.func, this);
       case 'entries':
-        return $Iterable.wrap(entries.map((e) => $MapEntry.wrap(e)));
+        final ownerType = $getRuntimeType(runtime);
+        final keyType = runtime.runtimeTypeArgumentAt(ownerType, 0);
+        final valueType = runtime.runtimeTypeArgumentAt(ownerType, 1);
+        final entryType = keyType == null || valueType == null
+            ? null
+            : runtime.internParameterizedType($MapEntry.$spec, [
+                keyType,
+                valueType,
+              ]);
+        return $Iterable.wrap(
+          entries.map(
+            (e) =>
+                $MapEntry.wrap(e, runtime: runtime, runtimeTypeId: entryType),
+          ),
+          runtime: runtime,
+          runtimeTypeId: entryType == null
+              ? null
+              : runtime.internParameterizedType(CoreTypes.iterable, [
+                  entryType,
+                ]),
+        );
       case 'isEmpty':
         return $bool($value.isEmpty);
       case 'keys':

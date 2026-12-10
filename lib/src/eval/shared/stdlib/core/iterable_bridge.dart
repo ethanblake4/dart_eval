@@ -914,8 +914,17 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
               );
             })(),
     );
+    final runtimeTypeId = runtime.bridgeConstructorTypeId;
     return $Iterable.wrap(
-      (result).map((e) => runtime.wrapAlways(e, recursive: true)),
+      (result).map((e) {
+        final value = runtime.wrapAlways(e, recursive: true);
+        if (runtimeTypeId != null) {
+          runtime.assertTypedTypeArgument(value, runtimeTypeId, 0);
+        }
+        return value;
+      }),
+      runtimeTypeId: runtimeTypeId,
+      runtime: runtime,
     );
   }
 
@@ -938,8 +947,11 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
         },
       ),
     );
+    final runtimeTypeId = runtime.bridgeConstructorTypeId;
     return $Iterable.wrap(
       (result).map((e) => runtime.wrapAlways(e, recursive: true)),
+      runtimeTypeId: runtimeTypeId,
+      runtime: runtime,
     );
   }
 
@@ -948,6 +960,8 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
     final result = Iterable.empty();
     return $Iterable.wrap(
       (result).map((e) => runtime.wrapAlways(e, recursive: true)),
+      runtimeTypeId: runtime.bridgeConstructorTypeId,
+      runtime: runtime,
     );
   }
 
@@ -956,8 +970,19 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
     final value = Iterable.castFrom(
       TypedInterop.exportIterable((r as $Value?), runtime),
     );
+    final returnTypeId = runtime.bridgeCallReturnTypeId;
+    final typeArguments = runtime.bridgeCallTypeArguments;
+    final runtimeTypeId =
+        returnTypeId ??
+        runtime.internParameterizedType(CoreTypes.iterable, [
+          typeArguments.length >= 2
+              ? typeArguments[1]
+              : runtime.lookupType(CoreTypes.dynamic),
+        ]);
     return $Iterable.wrap(
       (value).map((e) => runtime.wrapAlways(e, recursive: true)),
+      runtimeTypeId: runtimeTypeId,
+      runtime: runtime,
     );
   }
 
