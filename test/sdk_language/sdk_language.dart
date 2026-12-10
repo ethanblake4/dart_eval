@@ -253,37 +253,71 @@ class SdkSuite {
   static Future<void> _ensureCheckout(Directory dir, String sha) async {
     final marker = File(p.join(dir.path, '.complete'));
     if (marker.existsSync()) return;
-    if (!dir.existsSync()) dir.createSync(recursive: true);
-
-    Future<void> git(List<String> args) async {
-      final result = await Process.run('git', args, workingDirectory: dir.path);
-      if (result.exitCode != 0) {
-        throw StateError('git ${args.join(' ')} failed: ${result.stderr}');
+    dir.parent.createSync(recursive: true);
+    final lock = File('${dir.path}.lock');
+    while (true) {
+      if (marker.existsSync()) return;
+      try {
+        lock.createSync(exclusive: true);
+        break;
+      } on FileSystemException {
+        if (!lock.existsSync()) continue;
+        final age = DateTime.now().difference(lock.statSync().modified);
+        if (age > const Duration(minutes: 10)) {
+          try {
+            lock.deleteSync();
+          } on FileSystemException {
+            // Another isolate removed it first.
+          }
+          continue;
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 100));
       }
     }
+    try {
+      if (marker.existsSync()) return;
+      if (!dir.existsSync()) dir.createSync(recursive: true);
 
-    if (!File(p.join(dir.path, '.git', 'HEAD')).existsSync()) {
-      await git(['init', '-q']);
+      Future<void> git(List<String> args) async {
+        final result = await Process.run(
+          'git',
+          args,
+          workingDirectory: dir.path,
+        );
+        if (result.exitCode != 0) {
+          throw StateError('git ${args.join(' ')} failed: ${result.stderr}');
+        }
+      }
+
+      if (!File(p.join(dir.path, '.git', 'HEAD')).existsSync()) {
+        await git(['init', '-q']);
+        await git([
+          'remote',
+          'add',
+          'origin',
+          'https://github.com/dart-lang/sdk.git',
+        ]);
+        await git(['sparse-checkout', 'init', '--cone']);
+        await git(['sparse-checkout', 'set', ..._sparseDirs]);
+      }
       await git([
-        'remote',
-        'add',
+        'fetch',
+        '-q',
+        '--depth',
+        '1',
+        '--filter=blob:none',
         'origin',
-        'https://github.com/dart-lang/sdk.git',
+        sha,
       ]);
-      await git(['sparse-checkout', 'init', '--cone']);
-      await git(['sparse-checkout', 'set', ..._sparseDirs]);
+      await git(['checkout', '-q', 'FETCH_HEAD']);
+      marker.writeAsStringSync(sha);
+    } finally {
+      try {
+        if (lock.existsSync()) lock.deleteSync();
+      } on FileSystemException {
+        // Ignore cleanup races.
+      }
     }
-    await git([
-      'fetch',
-      '-q',
-      '--depth',
-      '1',
-      '--filter=blob:none',
-      'origin',
-      sha,
-    ]);
-    await git(['checkout', '-q', 'FETCH_HEAD']);
-    marker.writeAsStringSync(sha);
   }
 
   /// All candidate tests under `tests/language` (recursively), classified.

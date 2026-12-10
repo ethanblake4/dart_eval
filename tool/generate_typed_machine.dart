@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:dart_style/dart_style.dart';
+import 'package:pub_semver/pub_semver.dart';
+
 /// The sole instruction specification. Operand order, byte widths, register
 /// dependencies and handler bodies are generated together from these entries.
 class Instruction {
@@ -2280,15 +2283,23 @@ abstract final class TypedMachine {
 }
 ''',
   );
+  final formatter = DartFormatter(languageVersion: Version(3, 8, 0));
   final outputs = {
-    'lib/src/eval/runtime/typed/typed_ops.g.dart': constants.toString(),
-    'lib/src/eval/runtime/typed/typed_machine.g.dart':
-        '${machine.toString().trimRight()}\n',
+    'lib/src/eval/runtime/typed/typed_ops.g.dart': formatter.format(
+      constants.toString(),
+    ),
+    'lib/src/eval/runtime/typed/typed_machine.g.dart': formatter.format(
+      '${machine.toString().trimRight()}\n',
+    ),
   };
   for (final output in outputs.entries) {
     final file = File(output.key);
     if (arguments.contains('--check')) {
-      if (!file.existsSync() || file.readAsStringSync() != output.value) {
+      final actual = file.existsSync()
+          ? file.readAsStringSync().replaceAll('\r\n', '\n')
+          : null;
+      final expected = output.value.replaceAll('\r\n', '\n');
+      if (actual != expected) {
         stderr.writeln('Generated file is stale: ${output.key}');
         exitCode = 1;
       }
