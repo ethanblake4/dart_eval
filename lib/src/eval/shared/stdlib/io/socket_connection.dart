@@ -1832,9 +1832,10 @@ class $Socket implements $Instance {
       (r is $Value ? r : null) == null
           ? ""
           : TypedInterop.exportExternal(
-              (r is $Value ? r : null),
-              runtime: runtime,
-            ) as Object?,
+                  (r is $Value ? r : null),
+                  runtime: runtime,
+                )
+                as Object?,
     );
     return null;
   }
@@ -2185,19 +2186,20 @@ class $Socket implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (Uint8List event) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.annotateBridgeType(
-                  $Uint8List.wrap(event),
-                  runtime,
-                  _callbackType0,
-                ),
-                null,
-                1,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.annotateBridgeType(
+                      $Uint8List.wrap(event),
+                      runtime,
+                      _callbackType0,
+                    ),
+                    null,
+                    1,
+                  ),
+                  runtime: runtime,
+                )
+                as dynamic;
           },
         );
       })(),
@@ -2514,19 +2516,20 @@ class $Socket implements $Instance {
           ";types=$_callbackType1",
           (_callable) => (dynamic previous, Uint8List element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                runtime.wrapAlways(previous, recursive: true),
-                TypedInterop.annotateBridgeType(
-                  $Uint8List.wrap(element),
-                  runtime,
-                  _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                  _callable.call(
+                    runtime,
+                    null,
+                    runtime.wrapAlways(previous, recursive: true),
+                    TypedInterop.annotateBridgeType(
+                      $Uint8List.wrap(element),
+                      runtime,
+                      _callbackType1,
+                    ),
+                    2,
+                  ),
+                  runtime: runtime,
+                )
+                as dynamic;
           },
         );
       })(),

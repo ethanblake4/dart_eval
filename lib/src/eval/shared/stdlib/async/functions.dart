@@ -156,9 +156,10 @@ class $runZonedFn {
         "R Function();export=false",
         (_callable) => () {
           return TypedInterop.exportExternal(
-            _callable.call(runtime, null, null, null, 0),
-            runtime: runtime,
-          ) as dynamic;
+                _callable.call(runtime, null, null, null, 0),
+                runtime: runtime,
+              )
+              as dynamic;
         },
       ),
       zoneValues: ((s is $Value ? s : null)?.$reified as Map?)
@@ -286,9 +287,10 @@ class $runZonedGuardedFn {
         "R Function();export=false",
         (_callable) => () {
           return TypedInterop.exportExternal(
-            _callable.call(runtime, null, null, null, 0),
-            runtime: runtime,
-          ) as dynamic;
+                _callable.call(runtime, null, null, null, 0),
+                runtime: runtime,
+              )
+              as dynamic;
         },
       ),
       (() {

@@ -1,3 +1,12 @@
+## 1.0.2
+
+- Fix `String.split` returning raw `List<dynamic>` instead of `List<String>`,
+  which caused a `TypeError` inside `Iterable.map` (#314).
+- Preserve parameterized runtime types for `List` (`+`, `getRange`, `asMap`,
+  `cast`, `castFrom`), `Iterable` (`cast`, `expand`, `castFrom`, `generate`,
+  `empty`, `withIterator`), `Set.from`, `Map.entries`, and `MapEntry`.
+- Fix `Iterable.toSet` returning a `List` instead of a typed `Set`.
+
 ## 1.0.1
 
 - Widen dependency constraints to support `analyzer` `>=13.3.0 <15.0.0`,

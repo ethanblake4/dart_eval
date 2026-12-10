@@ -40,7 +40,10 @@ bool main() {
       Runtime.ofProgram(program),
       Runtime(program.write().buffer),
     ]) {
-      expect(runtime.executeLib('package:operator_return/main.dart', 'main'), true);
+      expect(
+        runtime.executeLib('package:operator_return/main.dart', 'main'),
+        true,
+      );
     }
   });
 

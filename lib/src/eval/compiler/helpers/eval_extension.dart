@@ -60,7 +60,6 @@ class EvalExtension {
   }
 }
 
-
 /// Member registration key for [member] of the extension named [extName].
 /// `operator -` is the only arity-overloadable operator — unary and binary
 /// forms can coexist in one extension — so it is keyed by positional arity.
@@ -78,4 +77,3 @@ String extensionMemberKey(String extName, MethodDeclaration member) {
 /// Total positional parameter count (required + optional) of [member].
 int positionalArityOf(MethodDeclaration member) =>
     member.parameters?.parameters.where((p) => p.isPositional).length ?? 0;
-

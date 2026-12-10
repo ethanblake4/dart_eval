@@ -58,7 +58,10 @@ void main() {
       Runtime.ofProgram(program),
       Runtime(program.write().buffer),
     ]) {
-      expect(runtime.executeLib('package:mixin_upper_bound/main.dart', 'main'), 1);
+      expect(
+        runtime.executeLib('package:mixin_upper_bound/main.dart', 'main'),
+        1,
+      );
     }
   });
 }

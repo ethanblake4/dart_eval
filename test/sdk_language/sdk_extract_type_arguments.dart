@@ -69,8 +69,7 @@ final class SdkExtractTypeArgumentsPlugin extends EvalPlugin {
     runtime.registerBridgeFuncRegisters(
       libraryUri,
       'extractIterableTypeArgument',
-      (runtime, r, s, c) =>
-          _extract(runtime, r, s, CoreTypes.iterable, 1),
+      (runtime, r, s, c) => _extract(runtime, r, s, CoreTypes.iterable, 1),
     );
     runtime.registerBridgeFuncRegisters(
       libraryUri,
@@ -100,6 +99,10 @@ final class SdkExtractTypeArgumentsPlugin extends EvalPlugin {
         runtime: runtime,
       );
     }
-    throw ArgumentError.value(extract, 'extract', 'expected a generic function');
+    throw ArgumentError.value(
+      extract,
+      'extract',
+      'expected a generic function',
+    );
   }
 }

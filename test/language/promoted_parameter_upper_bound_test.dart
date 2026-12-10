@@ -26,15 +26,21 @@ int main() => choose<Object?>(true, null) == null ? narrow<int>(1) : 0;
 ''';
 
 void main() {
-  test('nullable promotion bounds preserve the original parameter identity', () {
-    final program = Compiler().compile({
-      'promoted_parameter': {'main.dart': _source},
-    });
-    for (final runtime in [
-      Runtime.ofProgram(program),
-      Runtime(program.write().buffer),
-    ]) {
-      expect(runtime.executeLib('package:promoted_parameter/main.dart', 'main'), 1);
-    }
-  });
+  test(
+    'nullable promotion bounds preserve the original parameter identity',
+    () {
+      final program = Compiler().compile({
+        'promoted_parameter': {'main.dart': _source},
+      });
+      for (final runtime in [
+        Runtime.ofProgram(program),
+        Runtime(program.write().buffer),
+      ]) {
+        expect(
+          runtime.executeLib('package:promoted_parameter/main.dart', 'main'),
+          1,
+        );
+      }
+    },
+  );
 }

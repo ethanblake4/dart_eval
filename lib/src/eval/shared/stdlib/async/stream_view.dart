@@ -1341,16 +1341,14 @@ class $StreamView<T> implements $Instance {
           (r is $Value ? r : null) == null || (r is $Value ? r : null) is $null
           ? null
           : (() {
-              final _callbackType0 = runtime.internParameterizedType(
-                AsyncTypes.streamSubscription,
-                [
-                  runtime.runtimeTypeArgumentAt(
-                        self.$getRuntimeType(runtime),
-                        0,
-                      ) ??
-                      runtime.lookupType(CoreTypes.dynamic),
-                ],
-              );
+              final _callbackType0 = runtime
+                  .internParameterizedType(AsyncTypes.streamSubscription, [
+                    runtime.runtimeTypeArgumentAt(
+                          self.$getRuntimeType(runtime),
+                          0,
+                        ) ??
+                        runtime.lookupType(CoreTypes.dynamic),
+                  ]);
               return runtime.cachedCallback(
                 (r is $Value ? r : null)! as EvalCallable,
                 "void Function(StreamSubscription<T>);export=false"
@@ -1374,16 +1372,14 @@ class $StreamView<T> implements $Instance {
           (s is $Value ? s : null) == null || (s is $Value ? s : null) is $null
           ? null
           : (() {
-              final _callbackType0 = runtime.internParameterizedType(
-                AsyncTypes.streamSubscription,
-                [
-                  runtime.runtimeTypeArgumentAt(
-                        self.$getRuntimeType(runtime),
-                        0,
-                      ) ??
-                      runtime.lookupType(CoreTypes.dynamic),
-                ],
-              );
+              final _callbackType0 = runtime
+                  .internParameterizedType(AsyncTypes.streamSubscription, [
+                    runtime.runtimeTypeArgumentAt(
+                          self.$getRuntimeType(runtime),
+                          0,
+                        ) ??
+                        runtime.lookupType(CoreTypes.dynamic),
+                  ]);
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
                 "void Function(StreamSubscription<T>);export=false"
@@ -1577,19 +1573,20 @@ class $StreamView<T> implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (dynamic event) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  event,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      event,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    null,
+                    1,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                null,
-                1,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1872,23 +1869,24 @@ class $StreamView<T> implements $Instance {
           ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic previous, dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  previous,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      previous,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                TypedInterop.boxExternal(
-                  element,
-                  runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1928,19 +1926,20 @@ class $StreamView<T> implements $Instance {
           ";types=$_callbackType1",
           (_callable) => (dynamic previous, dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                runtime.wrapAlways(previous, recursive: true),
-                TypedInterop.boxExternal(
-                  element,
+                  _callable.call(
+                    runtime,
+                    null,
+                    runtime.wrapAlways(previous, recursive: true),
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -2518,9 +2517,10 @@ class $StreamView<T> implements $Instance {
               "T Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -2582,9 +2582,10 @@ class $StreamView<T> implements $Instance {
               "T Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -2646,9 +2647,10 @@ class $StreamView<T> implements $Instance {
               "T Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -2705,16 +2707,14 @@ class $StreamView<T> implements $Instance {
           (s is $Value ? s : null) == null || (s is $Value ? s : null) is $null
           ? null
           : (() {
-              final _callbackType0 = runtime.internParameterizedType(
-                AsyncTypes.eventSink,
-                [
-                  runtime.runtimeTypeArgumentAt(
-                        self.$getRuntimeType(runtime),
-                        0,
-                      ) ??
-                      runtime.lookupType(CoreTypes.dynamic),
-                ],
-              );
+              final _callbackType0 = runtime
+                  .internParameterizedType(AsyncTypes.eventSink, [
+                    runtime.runtimeTypeArgumentAt(
+                          self.$getRuntimeType(runtime),
+                          0,
+                        ) ??
+                        runtime.lookupType(CoreTypes.dynamic),
+                  ]);
               return runtime.cachedCallback(
                 (s is $Value ? s : null)! as EvalCallable,
                 "void Function(EventSink<T>);export=false"

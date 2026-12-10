@@ -57,9 +57,7 @@ final class TypedAsyncState {
     // `Completer<T>.complete` chains the value only when it is a
     // `Future<T>` — `Future<int>` completing `Future<Future<int>>` is the
     // payload itself, not a future to flatten.
-    if (runtime != null &&
-        runtimeTypeId >= 0 &&
-        value is $Value) {
+    if (runtime != null && runtimeTypeId >= 0 && value is $Value) {
       final chain = runtime.isTypedValueType(
         value,
         _futureChainTarget(runtime, runtimeTypeId),
@@ -78,9 +76,7 @@ final class TypedAsyncState {
         descriptor[0] != runtime.lookupType(CoreTypes.future)) {
       return futureType;
     }
-    return runtime.internParameterizedType(CoreTypes.future, [
-      descriptor[2],
-    ]);
+    return runtime.internParameterizedType(CoreTypes.future, [descriptor[2]]);
   }
 
   void _completeError(
@@ -237,15 +233,7 @@ abstract final class TypedAsync {
               rethrow;
             }
             try {
-              resume(
-                program,
-                frame,
-                pc,
-                boxed,
-                null,
-                null,
-                runtime,
-              );
+              resume(program, frame, pc, boxed, null, null, runtime);
             } catch (error, trace) {
               resume(program, frame, pc, null, error, trace, runtime);
             }

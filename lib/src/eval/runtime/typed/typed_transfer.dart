@@ -497,8 +497,7 @@ final class _Decoder {
           for (var i = 0; i < refs.length; i++) {
             raw[i] = ref(refs[i]);
           }
-          final canonical =
-              runtime.internConst(raw, listType) as List<Object?>;
+          final canonical = runtime.internConst(raw, listType) as List<Object?>;
           final wrapper = TypedNativeList.wrap(
             canonical,
             isolateGrowable: false,
@@ -599,7 +598,10 @@ final class _Decoder {
         final wrapped = $Duration.wrap(value);
         if (node.length > 3 && node[3] == true) {
           return save(
-            runtime.internConst(wrapped, runtime.lookupType(CoreTypes.duration)),
+            runtime.internConst(
+              wrapped,
+              runtime.lookupType(CoreTypes.duration),
+            ),
           );
         }
         return save(wrapped);

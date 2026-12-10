@@ -54,11 +54,7 @@ JsonCodec nativeJsonCodecWithReviver(
   Object? Function(Object?, Object?) reviver,
 ) => nativeJsonCodec(runtime, reviver: reviver);
 
-$Value? guestJsonEncode(
-  Runtime runtime,
-  $Value? target,
-  List<$Value?> args,
-) {
+$Value? guestJsonEncode(Runtime runtime, $Value? target, List<$Value?> args) {
   final callback = args[1];
   final toEncodable = callback == null || callback is $null
       ? _defaultToEncodable(runtime)

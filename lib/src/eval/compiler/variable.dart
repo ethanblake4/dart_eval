@@ -160,13 +160,7 @@ class Variable {
     } else {
       throw CompileError('Cannot convert $rep to $target', source);
     }
-    return Variable.of(
-      ctx,
-      dest,
-      type,
-      rep: target,
-      facts: facts,
-    );
+    return Variable.of(ctx, dest, type, rep: target, facts: facts);
   }
 
   /// Emits the op that wraps this non-boxed value into its `$Value` at
@@ -359,11 +353,11 @@ class Variable {
           isConstInt: false,
         );
     return Variable(
-      name == null ? ssa : SSA(name),
-      type ?? this.type,
-      rep: rep ?? this.rep,
-      facts: newFacts,
-    )
+        name == null ? ssa : SSA(name),
+        type ?? this.type,
+        rep: rep ?? this.rep,
+        facts: newFacts,
+      )
       ..binding = binding
       ..writeEpoch = writeEpoch;
   }

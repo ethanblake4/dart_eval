@@ -283,23 +283,24 @@ class $jsonDecodeFn {
                 ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (Object? key, Object? value) {
                   return TypedInterop.exportExternal(
-                    _callable.call(
-                      runtime,
-                      null,
-                      TypedInterop.annotateBridgeType(
-                        (key == null ? const $null() : $Object(key)),
-                        runtime,
-                        _callbackType0,
-                      ),
-                      TypedInterop.annotateBridgeType(
-                        (value == null ? const $null() : $Object(value)),
-                        runtime,
-                        _callbackType1,
-                      ),
-                      2,
-                    ),
-                    runtime: runtime,
-                  ) as Object?;
+                        _callable.call(
+                          runtime,
+                          null,
+                          TypedInterop.annotateBridgeType(
+                            (key == null ? const $null() : $Object(key)),
+                            runtime,
+                            _callbackType0,
+                          ),
+                          TypedInterop.annotateBridgeType(
+                            (value == null ? const $null() : $Object(value)),
+                            runtime,
+                            _callbackType1,
+                          ),
+                          2,
+                        ),
+                        runtime: runtime,
+                      )
+                      as Object?;
                 },
               );
             })(),

@@ -842,14 +842,12 @@ class $Runes implements $Instance {
     return (() {
       final bridgeTypeArguments = runtime.bridgeCallTypeArguments;
       return (() {
-        final iterableType = runtime.internParameterizedType(
-          CoreTypes.iterable,
-          [
-            (bridgeTypeArguments.length > 0
-                ? bridgeTypeArguments[0]
-                : runtime.lookupType(CoreTypes.dynamic)),
-          ],
-        );
+        final iterableType = runtime
+            .internParameterizedType(CoreTypes.iterable, [
+              (bridgeTypeArguments.length > 0
+                  ? bridgeTypeArguments[0]
+                  : runtime.lookupType(CoreTypes.dynamic)),
+            ]);
         return $Iterable.wrap(
           (result).map((e) {
             final value = (e is List || e is Map || e is Set
@@ -911,9 +909,10 @@ class $Runes implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (int e) {
             return TypedInterop.exportExternal(
-              _callable.call(runtime, null, $int(e), null, 1),
-              runtime: runtime,
-            ) as dynamic;
+                  _callable.call(runtime, null, $int(e), null, 1),
+                  runtime: runtime,
+                )
+                as dynamic;
           },
         );
       })(),
@@ -979,14 +978,12 @@ class $Runes implements $Instance {
     return (() {
       final bridgeTypeArguments = runtime.bridgeCallTypeArguments;
       return (() {
-        final iterableType = runtime.internParameterizedType(
-          CoreTypes.iterable,
-          [
-            (bridgeTypeArguments.length > 0
-                ? bridgeTypeArguments[0]
-                : runtime.lookupType(CoreTypes.dynamic)),
-          ],
-        );
+        final iterableType = runtime
+            .internParameterizedType(CoreTypes.iterable, [
+              (bridgeTypeArguments.length > 0
+                  ? bridgeTypeArguments[0]
+                  : runtime.lookupType(CoreTypes.dynamic)),
+            ]);
         return $Iterable.wrap(
           (result).map((e) {
             final value = (e is List || e is Map || e is Set
@@ -1122,15 +1119,16 @@ class $Runes implements $Instance {
           ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, int element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                runtime.wrapAlways(previousValue, recursive: true),
-                $int(element),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                  _callable.call(
+                    runtime,
+                    null,
+                    runtime.wrapAlways(previousValue, recursive: true),
+                    $int(element),
+                    2,
+                  ),
+                  runtime: runtime,
+                )
+                as dynamic;
           },
         );
       })(),

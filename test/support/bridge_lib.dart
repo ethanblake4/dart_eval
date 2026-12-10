@@ -122,7 +122,10 @@ class $TestClass extends TestClass with $Bridge {
       case 'runTest':
         return $Function((Runtime rt, $Value? target, r, s, c) {
           return $bool(
-            super.runTest((r as $Value?)!.$value, b: (s as $Value?)!.$value ?? 'hello'),
+            super.runTest(
+              (r as $Value?)!.$value,
+              b: (s as $Value?)!.$value ?? 'hello',
+            ),
           );
         });
       case 'someNumber':

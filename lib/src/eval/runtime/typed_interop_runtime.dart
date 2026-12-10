@@ -1416,18 +1416,22 @@ extension TypedRuntimeInterop on Runtime {
       final variance = variances != null && index - 2 < variances.length
           ? variances[index - 2]
           : TypeParameterVariance.covariant;
-      if (variance != TypeParameterVariance.contravariant && !_isTypedDescriptorSubtypeInEnvironment(
-        source[index],
-        target[index],
-        actualOwnerType,
-        callableTypeArguments,
-        signatureParameterRenames: signatureParameterRenames,
-      )) {
+      if (variance != TypeParameterVariance.contravariant &&
+          !_isTypedDescriptorSubtypeInEnvironment(
+            source[index],
+            target[index],
+            actualOwnerType,
+            callableTypeArguments,
+            signatureParameterRenames: signatureParameterRenames,
+          )) {
         return false;
       }
       if (variance != TypeParameterVariance.covariant &&
           !_isTypedDescriptorSubtypeInEnvironment(
-            target[index], source[index], actualOwnerType, callableTypeArguments,
+            target[index],
+            source[index],
+            actualOwnerType,
+            callableTypeArguments,
             signatureParameterRenames: signatureParameterRenames,
           )) {
         return false;

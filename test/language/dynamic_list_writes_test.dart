@@ -119,8 +119,12 @@ void main() {
 int _listenersChecksum() {
   var state = 0;
   final listeners = <void Function(int)>[
-    (int value) { state += value; },
-    (int value) { state ^= value * 3; },
+    (int value) {
+      state += value;
+    },
+    (int value) {
+      state ^= value * 3;
+    },
   ];
   for (var i = 0; i < 4; i++) {
     for (final listener in listeners) {

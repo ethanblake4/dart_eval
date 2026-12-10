@@ -433,7 +433,8 @@ class SdkSuite {
   }) {
     final canonical = p.normalize(file.path);
     if (!visited.add(canonical)) return false;
-    final src = rootSource ?? (file.existsSync() ? file.readAsStringSync() : null);
+    final src =
+        rootSource ?? (file.existsSync() ? file.readAsStringSync() : null);
     if (src == null) return false;
     if (RegExp(r'\bmain\s*\(').hasMatch(src)) return true;
     for (final m in RegExp(
@@ -481,7 +482,8 @@ class SdkSuite {
 
   /// `package:` URIs backed by vendored SDK sources or hand shims.
   static const _packageShims = {
-    'async_helper/async_helper.dart': "export 'package:expect/async_helper.dart';\n",
+    'async_helper/async_helper.dart':
+        "export 'package:expect/async_helper.dart';\n",
     'collection/equality.dart': collectionEqualityShim,
     'expect/expect.dart': expectShim,
     'expect/async_helper.dart': asyncHelperShim,
@@ -490,9 +492,7 @@ class SdkSuite {
   };
 
   /// `package:` URIs provided via EvalPlugin bridges rather than guest source.
-  static const _bridgedPackages = {
-    'dart_internal/extract_type_arguments.dart',
-  };
+  static const _bridgedPackages = {'dart_internal/extract_type_arguments.dart'};
 
   /// `package:expect/` files vendored verbatim from `pkg/expect/lib`.
   static const _vendoredExpectLibs = {

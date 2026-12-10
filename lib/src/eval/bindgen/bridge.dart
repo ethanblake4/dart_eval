@@ -33,8 +33,7 @@ String _interfaceConstructor(
   ClassElement element,
   ConstructorElement constructor,
 ) {
-  final namedConstructor =
-      constructor.name == null || constructor.name == 'new'
+  final namedConstructor = constructor.name == null || constructor.name == 'new'
       ? ''
       : '.${constructor.name!}';
   final bridgeName = '${ctx.wrapperName(element)}\$bridge$namedConstructor';

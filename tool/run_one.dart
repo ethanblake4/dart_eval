@@ -18,12 +18,11 @@ Future<void> main(List<String> args) async {
 
   final suite = await SdkSuite.load();
   final fixture = suite.classify(args.single);
-  stderr.writeln(
-    'kind: ${fixture.kind} ${fixture.unsupportedReason ?? ''}',
-  );
+  stderr.writeln('kind: ${fixture.kind} ${fixture.unsupportedReason ?? ''}');
 
   final variants = suite.variants(fixture);
-  final isMultitest = variants.length > 1 ||
+  final isMultitest =
+      variants.length > 1 ||
       variants.any((variant) => variant.variantKey != null);
   final compiler = Compiler();
   var failed = false;
@@ -90,7 +89,9 @@ Future<void> main(List<String> args) async {
 
     if (variant.kind == TestKind.negative) {
       failed = true;
-      print('${prefix}FAILED: expected a compile error but compilation succeeded');
+      print(
+        '${prefix}FAILED: expected a compile error but compilation succeeded',
+      );
       continue;
     }
 
@@ -108,7 +109,9 @@ Future<void> main(List<String> args) async {
       await executeSdkMain(runtime, variant, sources);
       if (variant.kind == TestKind.runtimeError) {
         failed = true;
-        print('${prefix}FAILED: expected a runtime error but main returned normally');
+        print(
+          '${prefix}FAILED: expected a runtime error but main returned normally',
+        );
       } else {
         print('${prefix}PASSED');
       }

@@ -31,8 +31,7 @@ Future<void> main(List<String> args) {
 Future<void> _run(List<String> args) async {
   final suite = await SdkSuite.load();
   var tests = suite.allTests().where(
-    (t) =>
-        t.kind == TestKind.runnable || t.kind == TestKind.runtimeError,
+    (t) => t.kind == TestKind.runnable || t.kind == TestKind.runtimeError,
   );
   if (args.isNotEmpty) {
     tests = tests.where((t) => args.any((a) => t.relPath.startsWith(a)));
@@ -94,8 +93,7 @@ Future<void> _run(List<String> args) async {
       // stale entry has to be removed from suite.yaml.
       if (suite.config.expectedFailure(t.relPath) != null) {
         failures.putIfAbsent('EXPECT_FAIL_PASSED', () => []).add(t.relPath);
-        details['EXPECT_FAIL_PASSED'] =
-            'listed in expect_fail but now passes';
+        details['EXPECT_FAIL_PASSED'] = 'listed in expect_fail but now passes';
         writeTsv();
       } else {
         passed++;

@@ -907,9 +907,10 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 ";types=$_callbackType0",
                 (_callable) => (int index) {
                   return TypedInterop.exportExternal(
-                    _callable.call(runtime, null, $int(index), null, 1),
-                    runtime: runtime,
-                  ) as dynamic;
+                        _callable.call(runtime, null, $int(index), null, 1),
+                        runtime: runtime,
+                      )
+                      as dynamic;
                 },
               );
             })(),
@@ -1055,14 +1056,12 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           return (() {
             final bridgeTypeArguments = runtime.bridgeCallTypeArguments;
             return (() {
-              final iterableType = runtime.internParameterizedType(
-                CoreTypes.iterable,
-                [
-                  (bridgeTypeArguments.length > 0
-                      ? bridgeTypeArguments[0]
-                      : runtime.lookupType(CoreTypes.dynamic)),
-                ],
-              );
+              final iterableType = runtime
+                  .internParameterizedType(CoreTypes.iterable, [
+                    (bridgeTypeArguments.length > 0
+                        ? bridgeTypeArguments[0]
+                        : runtime.lookupType(CoreTypes.dynamic)),
+                  ]);
               return $Iterable.wrap(
                 (result).map((e) {
                   final value = (e is List || e is Map || e is Set
@@ -1083,16 +1082,14 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
             TypedInterop.exportIterable((r as $Value?), runtime),
           );
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1122,19 +1119,20 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 ";types=$_callbackType0",
                 (_callable) => (dynamic e) {
                   return TypedInterop.exportExternal(
-                    _callable.call(
-                      runtime,
-                      null,
-                      TypedInterop.boxExternal(
-                        e,
+                        _callable.call(
+                          runtime,
+                          null,
+                          TypedInterop.boxExternal(
+                            e,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType0,
+                          ),
+                          null,
+                          1,
+                        ),
                         runtime: runtime,
-                        runtimeTypeId: _callbackType0,
-                      ),
-                      null,
-                      1,
-                    ),
-                    runtime: runtime,
-                  ) as dynamic;
+                      )
+                      as dynamic;
                 },
               );
             })(),
@@ -1142,14 +1140,12 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           return (() {
             final bridgeTypeArguments = runtime.bridgeCallTypeArguments;
             return (() {
-              final iterableType = runtime.internParameterizedType(
-                CoreTypes.iterable,
-                [
-                  (bridgeTypeArguments.length > 0
-                      ? bridgeTypeArguments[0]
-                      : runtime.lookupType(CoreTypes.dynamic)),
-                ],
-              );
+              final iterableType = runtime
+                  .internParameterizedType(CoreTypes.iterable, [
+                    (bridgeTypeArguments.length > 0
+                        ? bridgeTypeArguments[0]
+                        : runtime.lookupType(CoreTypes.dynamic)),
+                  ]);
               return $Iterable.wrap(
                 (result).map((e) {
                   final value = (e is List || e is Map || e is Set
@@ -1198,16 +1194,14 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
             })(),
           );
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1261,14 +1255,12 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
           return (() {
             final bridgeTypeArguments = runtime.bridgeCallTypeArguments;
             return (() {
-              final iterableType = runtime.internParameterizedType(
-                CoreTypes.iterable,
-                [
-                  (bridgeTypeArguments.length > 0
-                      ? bridgeTypeArguments[0]
-                      : runtime.lookupType(CoreTypes.dynamic)),
-                ],
-              );
+              final iterableType = runtime
+                  .internParameterizedType(CoreTypes.iterable, [
+                    (bridgeTypeArguments.length > 0
+                        ? bridgeTypeArguments[0]
+                        : runtime.lookupType(CoreTypes.dynamic)),
+                  ]);
               return $Iterable.wrap(
                 (result).map((e) {
                   final value = (e is List || e is Map || e is Set
@@ -1345,23 +1337,24 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic value, dynamic element) {
                   return TypedInterop.exportExternal(
-                    _callable.call(
-                      runtime,
-                      null,
-                      TypedInterop.boxExternal(
-                        value,
+                        _callable.call(
+                          runtime,
+                          null,
+                          TypedInterop.boxExternal(
+                            value,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType0,
+                          ),
+                          TypedInterop.boxExternal(
+                            element,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType1,
+                          ),
+                          2,
+                        ),
                         runtime: runtime,
-                        runtimeTypeId: _callbackType0,
-                      ),
-                      TypedInterop.boxExternal(
-                        element,
-                        runtime: runtime,
-                        runtimeTypeId: _callbackType1,
-                      ),
-                      2,
-                    ),
-                    runtime: runtime,
-                  ) as E;
+                      )
+                      as E;
                 },
               );
             })(),
@@ -1391,23 +1384,24 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                 ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic previousValue, dynamic element) {
                   return TypedInterop.exportExternal(
-                    _callable.call(
-                      runtime,
-                      null,
-                      TypedInterop.boxExternal(
-                        previousValue,
+                        _callable.call(
+                          runtime,
+                          null,
+                          TypedInterop.boxExternal(
+                            previousValue,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType0,
+                          ),
+                          TypedInterop.boxExternal(
+                            element,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType1,
+                          ),
+                          2,
+                        ),
                         runtime: runtime,
-                        runtimeTypeId: _callbackType0,
-                      ),
-                      TypedInterop.boxExternal(
-                        element,
-                        runtime: runtime,
-                        runtimeTypeId: _callbackType1,
-                      ),
-                      2,
-                    ),
-                    runtime: runtime,
-                  ) as dynamic;
+                      )
+                      as dynamic;
                 },
               );
             })(),
@@ -1532,16 +1526,14 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
         return $Function((runtime, target, r, s, c) {
           final result = super.take((r as $int).$value);
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1589,16 +1581,14 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
             })(),
           );
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1616,16 +1606,14 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
         return $Function((runtime, target, r, s, c) {
           final result = super.skip((r as $int).$value);
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1673,16 +1661,14 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
             })(),
           );
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1737,9 +1723,10 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                     "E Function();export=true",
                     (_callable) => () {
                       return TypedInterop.exportExternal(
-                        _callable.call(runtime, null, null, null, 0),
-                        runtime: runtime,
-                      ) as E;
+                            _callable.call(runtime, null, null, null, 0),
+                            runtime: runtime,
+                          )
+                          as E;
                     },
                   ),
           );
@@ -1788,9 +1775,10 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                     "E Function();export=true",
                     (_callable) => () {
                       return TypedInterop.exportExternal(
-                        _callable.call(runtime, null, null, null, 0),
-                        runtime: runtime,
-                      ) as E;
+                            _callable.call(runtime, null, null, null, 0),
+                            runtime: runtime,
+                          )
+                          as E;
                     },
                   ),
           );
@@ -1839,9 +1827,10 @@ class $Iterable$bridge<E> extends Iterable<E> with $Bridge<Iterable<E>> {
                     "E Function();export=true",
                     (_callable) => () {
                       return TypedInterop.exportExternal(
-                        _callable.call(runtime, null, null, null, 0),
-                        runtime: runtime,
-                      ) as E;
+                            _callable.call(runtime, null, null, null, 0),
+                            runtime: runtime,
+                          )
+                          as E;
                     },
                   ),
           );

@@ -276,7 +276,10 @@ Variable? _compileObjectSuperEquality(
   if (method == '==') return identity;
   return Variable.ssa(
     ctx,
-    logic.LogicalNot(ctx.svar('not_identical'), identity.unboxIfNeeded(ctx).ssa),
+    logic.LogicalNot(
+      ctx.svar('not_identical'),
+      identity.unboxIfNeeded(ctx).ssa,
+    ),
     boolType,
     rep: ValueRep.bool,
   );

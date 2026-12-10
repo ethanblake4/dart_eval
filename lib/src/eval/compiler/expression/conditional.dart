@@ -64,11 +64,8 @@ Variable compileConditionalExpression(
     final s = ctx.typeSystem.greatestClosure(boundType);
     if (!type.isAssignableTo(ctx, s, forceAllowDynamic: false) &&
         arms.every(
-          (arm) => arm.value.type.isAssignableTo(
-            ctx,
-            s,
-            forceAllowDynamic: false,
-          ),
+          (arm) =>
+              arm.value.type.isAssignableTo(ctx, s, forceAllowDynamic: false),
         )) {
       type = s;
     }

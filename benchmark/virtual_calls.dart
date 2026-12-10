@@ -4,8 +4,8 @@ import 'package:dart_eval/dart_eval.dart';
 // Run with: dart compile exe benchmark/virtual_calls.dart -o virtual_calls.exe
 // Then: virtual_calls.exe [iterations] [samples]
 TypedProgram compile(String source) => Compiler().compileTyped({
-      'virtual_calls': {'main.dart': source},
-    }, entrypoint: 'package:virtual_calls/main.dart');
+  'virtual_calls': {'main.dart': source},
+}, entrypoint: 'package:virtual_calls/main.dart');
 
 void main(List<String> args) {
   final iterations = args.isEmpty ? 1000000 : int.parse(args[0]);

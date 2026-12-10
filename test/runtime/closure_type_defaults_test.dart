@@ -4,9 +4,7 @@ import 'package:test/test.dart';
 void main() {
   test('unbound closures discard runtime defaults for context-free calls', () {
     final program = Compiler().compile({
-      'defaults': {
-        'main.dart': 'dynamic main() => <T extends num>() => T;',
-      },
+      'defaults': {'main.dart': 'dynamic main() => <T extends num>() => T;'},
     });
     final typed = program.typedProgram;
     final index = typed.closures.indexWhere(

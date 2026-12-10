@@ -979,9 +979,7 @@ class Compiler implements BridgeDeclarationRegistry, EvalPluginRegistry {
     final typed = backend.compileEntrypoints([
       for (final library in _entrypointLibraries)
         for (final name in {
-          ...?_ctx
-              .topLevelDeclarationPositions[_ctx.libraryMap[library]]
-              ?.keys,
+          ...?_ctx.topLevelDeclarationPositions[_ctx.libraryMap[library]]?.keys,
           for (final entry
               in (_ctx.exportedDeclarationLibraries[_ctx.libraryMap[library]] ??
                       const <String, int>{})

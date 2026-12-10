@@ -1448,19 +1448,20 @@ class $HashSet<E> implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (dynamic e) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  e,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      e,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    null,
+                    1,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                null,
-                1,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1662,23 +1663,24 @@ class $HashSet<E> implements $Instance {
           ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic value, dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  value,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      value,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                TypedInterop.boxExternal(
-                  element,
-                  runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1709,19 +1711,20 @@ class $HashSet<E> implements $Instance {
           ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                runtime.wrapAlways(previousValue, recursive: true),
-                TypedInterop.boxExternal(
-                  element,
+                  _callable.call(
+                    runtime,
+                    null,
+                    runtime.wrapAlways(previousValue, recursive: true),
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -2086,9 +2089,10 @@ class $HashSet<E> implements $Instance {
               "E Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -2141,9 +2145,10 @@ class $HashSet<E> implements $Instance {
               "E Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -2196,9 +2201,10 @@ class $HashSet<E> implements $Instance {
               "E Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );

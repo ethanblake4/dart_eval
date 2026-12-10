@@ -100,7 +100,11 @@ TypeRef unmatchedPatternType(
   final TypeRef? tested = switch (pattern) {
     DeclaredVariablePattern(:final type?) || WildcardPattern(:final type?) =>
       TypeRef.fromAnnotation(ctx, ctx.library, type),
-    ObjectPattern(:final type, fields: []) => objectPatternType(ctx, type, bound),
+    ObjectPattern(:final type, fields: []) => objectPatternType(
+      ctx,
+      type,
+      bound,
+    ),
     ConstantPattern(:final expression) =>
       _isNullExpression(ctx, expression) ? CoreTypes.nullType.ref(ctx) : null,
     RelationalPattern(:final operator, :final operand)

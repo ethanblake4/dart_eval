@@ -348,17 +348,15 @@ class $StreamTransformer<S, T> implements $Instance {
     return $StreamTransformer.wrap(
       StreamTransformer(
         (() {
-          final _callbackType0 = runtime.internParameterizedType(
-            BridgeTypeSpec('dart:core', 'Stream'),
-            [
-              runtime.runtimeTypeArgumentAt(
-                    (runtime.bridgeConstructorTypeId ??
-                        runtime.lookupType(AsyncTypes.streamTransformer)),
-                    0,
-                  ) ??
-                  runtime.lookupType(CoreTypes.dynamic),
-            ],
-          );
+          final _callbackType0 = runtime
+              .internParameterizedType(BridgeTypeSpec('dart:core', 'Stream'), [
+                runtime.runtimeTypeArgumentAt(
+                      (runtime.bridgeConstructorTypeId ??
+                          runtime.lookupType(AsyncTypes.streamTransformer)),
+                      0,
+                    ) ??
+                    runtime.lookupType(CoreTypes.dynamic),
+              ]);
           final _callbackType1 = runtime.lookupType(CoreTypes.bool);
           return runtime.cachedCallback(
             (r as $Value?)! as EvalCallable,
@@ -541,17 +539,15 @@ class $StreamTransformer<S, T> implements $Instance {
     return $StreamTransformer.wrap(
       StreamTransformer.fromBind(
         (() {
-          final _callbackType0 = runtime.internParameterizedType(
-            BridgeTypeSpec('dart:core', 'Stream'),
-            [
-              runtime.runtimeTypeArgumentAt(
-                    (runtime.bridgeConstructorTypeId ??
-                        runtime.lookupType(AsyncTypes.streamTransformer)),
-                    0,
-                  ) ??
-                  runtime.lookupType(CoreTypes.dynamic),
-            ],
-          );
+          final _callbackType0 = runtime
+              .internParameterizedType(BridgeTypeSpec('dart:core', 'Stream'), [
+                runtime.runtimeTypeArgumentAt(
+                      (runtime.bridgeConstructorTypeId ??
+                          runtime.lookupType(AsyncTypes.streamTransformer)),
+                      0,
+                    ) ??
+                    runtime.lookupType(CoreTypes.dynamic),
+              ]);
           return runtime.cachedCallback(
             (r as $Value?)! as EvalCallable,
             "Stream<T> Function(Stream<S>);export=false"

@@ -310,10 +310,10 @@ class $ZLibCodec implements $Instance {
         strategy: _arg3OrNull == null
             ? ZLibOption.strategyDefault
             : (_arg3OrNull as $int).$value,
-        dictionary: (TypedInterop.exportExternal(
-          _arg4OrNull,
-          runtime: runtime,
-        ) as List?)?.cast<int>(),
+        dictionary:
+            (TypedInterop.exportExternal(_arg4OrNull, runtime: runtime)
+                    as List?)
+                ?.cast<int>(),
         raw: _arg5OrNull == null ? false : (_arg5OrNull as $bool).$value,
         gzip: _arg6OrNull == null ? false : (_arg6OrNull as $bool).$value,
       ),
@@ -706,10 +706,10 @@ class $GZipCodec implements $Instance {
         strategy: _arg3OrNull == null
             ? ZLibOption.strategyDefault
             : (_arg3OrNull as $int).$value,
-        dictionary: (TypedInterop.exportExternal(
-          _arg4OrNull,
-          runtime: runtime,
-        ) as List?)?.cast<int>(),
+        dictionary:
+            (TypedInterop.exportExternal(_arg4OrNull, runtime: runtime)
+                    as List?)
+                ?.cast<int>(),
         raw: _arg5OrNull == null ? false : (_arg5OrNull as $bool).$value,
         gzip: _arg6OrNull == null ? true : (_arg6OrNull as $bool).$value,
       ),
@@ -1138,10 +1138,10 @@ class $ZLibEncoder implements $Instance {
         strategy: _arg4OrNull == null
             ? ZLibOption.strategyDefault
             : (_arg4OrNull as $int).$value,
-        dictionary: (TypedInterop.exportExternal(
-          _arg5OrNull,
-          runtime: runtime,
-        ) as List?)?.cast<int>(),
+        dictionary:
+            (TypedInterop.exportExternal(_arg5OrNull, runtime: runtime)
+                    as List?)
+                ?.cast<int>(),
         raw: _arg6OrNull == null ? false : (_arg6OrNull as $bool).$value,
       ),
     );
@@ -1595,10 +1595,10 @@ class $ZLibDecoder implements $Instance {
         windowBits: (s is $Value ? s : null) == null
             ? ZLibOption.defaultWindowBits
             : (s as $int).$value,
-        dictionary: (TypedInterop.exportExternal(
-          _arg2OrNull,
-          runtime: runtime,
-        ) as List?)?.cast<int>(),
+        dictionary:
+            (TypedInterop.exportExternal(_arg2OrNull, runtime: runtime)
+                    as List?)
+                ?.cast<int>(),
         raw: _arg3OrNull == null ? false : (_arg3OrNull as $bool).$value,
       ),
     );

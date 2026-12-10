@@ -1365,13 +1365,11 @@ class $UnmodifiableListView<E> implements $Instance {
       case 'reversed':
         final _reversed = $value.reversed;
         return (() {
-          final iterableType = runtime.internParameterizedType(
-            CoreTypes.iterable,
-            [
-              runtime.runtimeTypeArgumentAt($getRuntimeType(runtime), 0) ??
-                  runtime.lookupType(CoreTypes.dynamic),
-            ],
-          );
+          final iterableType = runtime
+              .internParameterizedType(CoreTypes.iterable, [
+                runtime.runtimeTypeArgumentAt($getRuntimeType(runtime), 0) ??
+                    runtime.lookupType(CoreTypes.dynamic),
+              ]);
           return $Iterable.wrap(
             (_reversed).map((e) {
               final value = (e is List || e is Map || e is Set
@@ -1546,10 +1544,9 @@ class $UnmodifiableListView<E> implements $Instance {
     Object? c,
   ) {
     final self = target! as $UnmodifiableListView;
-    self.$value[(r as $int).$value] = TypedInterop.exportExternal(
-      (s as $Value?),
-      runtime: runtime,
-    ) as dynamic;
+    self.$value[(r as $int).$value] =
+        TypedInterop.exportExternal((s as $Value?), runtime: runtime)
+            as dynamic;
     return null;
   }
 
@@ -1909,11 +1906,12 @@ class $UnmodifiableListView<E> implements $Instance {
       (r as $int).$value,
       (s as $int).$value,
       TypedInterop.exportExternal(
-        (c is List && (c as List).length > 0
-            ? (c as List)[0] as $Value?
-            : null),
-        runtime: runtime,
-      ) as dynamic,
+            (c is List && (c as List).length > 0
+                ? (c as List)[0] as $Value?
+                : null),
+            runtime: runtime,
+          )
+          as dynamic,
     );
     return null;
   }
@@ -1996,19 +1994,20 @@ class $UnmodifiableListView<E> implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  element,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    null,
+                    1,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                null,
-                1,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -2210,23 +2209,24 @@ class $UnmodifiableListView<E> implements $Instance {
           ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic previousValue, dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  previousValue,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      previousValue,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                TypedInterop.boxExternal(
-                  element,
-                  runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -2257,19 +2257,20 @@ class $UnmodifiableListView<E> implements $Instance {
           ";types=$_callbackType1",
           (_callable) => (dynamic previousValue, dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                runtime.wrapAlways(previousValue, recursive: true),
-                TypedInterop.boxExternal(
-                  element,
+                  _callable.call(
+                    runtime,
+                    null,
+                    runtime.wrapAlways(previousValue, recursive: true),
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -2634,9 +2635,10 @@ class $UnmodifiableListView<E> implements $Instance {
               "E Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -2689,9 +2691,10 @@ class $UnmodifiableListView<E> implements $Instance {
               "E Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -2744,9 +2747,10 @@ class $UnmodifiableListView<E> implements $Instance {
               "E Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );

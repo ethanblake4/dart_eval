@@ -1690,7 +1690,10 @@ final class CallResolver {
     if (negateSuperEquality) {
       result = Variable.ssa(
         ctx,
-        logic.LogicalNot(ctx.svar('super_not_equal'), result.unboxIfNeeded(ctx).ssa),
+        logic.LogicalNot(
+          ctx.svar('super_not_equal'),
+          result.unboxIfNeeded(ctx).ssa,
+        ),
         CoreTypes.bool.ref(ctx),
         rep: ValueRep.bool,
       );

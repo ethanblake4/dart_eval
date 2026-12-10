@@ -4,8 +4,10 @@ import 'package:test/test.dart';
 import '../support/dynamic_fixtures.dart';
 
 void main() {
-  test('folded mixin bodies retain applied lexical member types and storage', () {
-    const source = '''
+  test(
+    'folded mixin bodies retain applied lexical member types and storage',
+    () {
+      const source = '''
       typedef Exactly<T> = T Function(T);
       extension StaticType<T> on T {
         void check<R extends Exactly<T>>() {}
@@ -35,10 +37,11 @@ void main() {
         return value.inspect() == 3.5 && value.calls == 1 && value.own() == 9;
       }
     ''';
-    for (final (mode, result) in runDynamicFixture(source)) {
-      expect(result, const DynamicFixtureResult.value(true), reason: mode);
-    }
-  });
+      for (final (mode, result) in runDynamicFixture(source)) {
+        expect(result, const DynamicFixtureResult.value(true), reason: mode);
+      }
+    },
+  );
 
   test('folded mixins resolve members of every on constraint', () {
     const source = '''

@@ -247,19 +247,21 @@ class IndexedReference implements Reference {
     if (forSet) {
       return setterValueType(ctx, source) ?? CoreTypes.dynamic.ref(ctx);
     }
-    if (extensionPin == null && _variable.type.isAssignableTo(
-      ctx,
-      CoreTypes.list.ref(ctx),
-      forceAllowDynamic: false,
-    )) {
+    if (extensionPin == null &&
+        _variable.type.isAssignableTo(
+          ctx,
+          CoreTypes.list.ref(ctx),
+          forceAllowDynamic: false,
+        )) {
       final arguments = _collectionArguments(ctx, CoreTypes.list);
       return arguments.isNotEmpty ? arguments[0] : CoreTypes.dynamic.ref(ctx);
     }
-    if (extensionPin == null && _variable.type.isAssignableTo(
-      ctx,
-      CoreTypes.map.ref(ctx),
-      forceAllowDynamic: false,
-    )) {
+    if (extensionPin == null &&
+        _variable.type.isAssignableTo(
+          ctx,
+          CoreTypes.map.ref(ctx),
+          forceAllowDynamic: false,
+        )) {
       // `Map.[]` is `V?`: a missing key yields null.
       final arguments = _collectionArguments(ctx, CoreTypes.map);
       return arguments.length >= 2
@@ -272,9 +274,7 @@ class IndexedReference implements Reference {
   /// The declared value-parameter type of the receiver's `[]=` operator, or
   /// null when it cannot be resolved (dynamic receivers, missing member).
   TypeRef? setterValueType(CompilerContext ctx, [AstNode? source]) =>
-      CallResolver(
-        ctx,
-      ).operatorParameterType(
+      CallResolver(ctx).operatorParameterType(
         _variable.type,
         '[]=',
         1,
@@ -291,9 +291,10 @@ class IndexedReference implements Reference {
   ]) {
     _refreshBindings();
 
-    final nativeList = extensionPin == null &&
+    final nativeList =
+        extensionPin == null &&
         (_variable.rep == ValueRep.nativeList ||
-        _variable.exactType?.isSpec(CoreTypes.list) == true);
+            _variable.exactType?.isSpec(CoreTypes.list) == true);
     if (nativeList &&
         _variable.type.isAssignableTo(
           ctx,
@@ -326,9 +327,10 @@ class IndexedReference implements Reference {
       );
     }
 
-    final nativeMap = extensionPin == null &&
+    final nativeMap =
+        extensionPin == null &&
         (_variable.rep == ValueRep.nativeMap ||
-        _variable.exactType?.isSpec(CoreTypes.map) == true);
+            _variable.exactType?.isSpec(CoreTypes.map) == true);
     if (nativeMap &&
         _variable.type.isAssignableTo(
           ctx,
@@ -362,9 +364,7 @@ class IndexedReference implements Reference {
       );
     }
 
-    final result = CallResolver(
-      ctx,
-    ).invokeOperator(
+    final result = CallResolver(ctx).invokeOperator(
       _variable,
       '[]',
       [_index],
@@ -381,11 +381,12 @@ class IndexedReference implements Reference {
   Variable setValue(CompilerContext ctx, Variable value, [AstNode? source]) {
     _refreshBindings();
 
-    if (extensionPin == null && _variable.type.isAssignableTo(
-      ctx,
-      CoreTypes.list.ref(ctx),
-      forceAllowDynamic: false,
-    )) {
+    if (extensionPin == null &&
+        _variable.type.isAssignableTo(
+          ctx,
+          CoreTypes.list.ref(ctx),
+          forceAllowDynamic: false,
+        )) {
       if (!_index.type.isAssignableTo(ctx, CoreTypes.int.ref(ctx))) {
         throw CompileError(
           'TypeError: Cannot use variable of type ${_index.type} as list index',
@@ -430,10 +431,13 @@ class IndexedReference implements Reference {
             source: source,
           );
 
-    final result = CallResolver(ctx).invokeOperator(_variable, '[]=', [
-      _index,
-      converted,
-    ], lexicalSuper: lexicalSuper, extensionPin: extensionPin);
+    final result = CallResolver(ctx).invokeOperator(
+      _variable,
+      '[]=',
+      [_index, converted],
+      lexicalSuper: lexicalSuper,
+      extensionPin: extensionPin,
+    );
     _variable = result.target!;
     _index = result.args[0];
     return result.args[1];
@@ -542,7 +546,12 @@ BoundExtension? extensionPinOf(
   final extension = _explicitExtensionOf(ctx, target);
   return extension == null
       ? null
-      : boundExtensionFor(ctx, target as MethodInvocation, extension, receiverType);
+      : boundExtensionFor(
+          ctx,
+          target as MethodInvocation,
+          extension,
+          receiverType,
+        );
 }
 
 /// The original value guarded by an explicit extension application.

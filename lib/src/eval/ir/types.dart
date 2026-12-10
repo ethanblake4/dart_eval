@@ -130,7 +130,9 @@ final class ResolveTypeId extends Operation {
 
   @override
   bool operator ==(Object other) =>
-      other is ResolveTypeId && result == other.result && typeId == other.typeId;
+      other is ResolveTypeId &&
+      result == other.result &&
+      typeId == other.typeId;
 
   @override
   int get hashCode => result.hashCode ^ typeId.hashCode;

@@ -1376,16 +1376,14 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
       case 'reversed':
         final _reversed = super.reversed;
         return (() {
-          final iterableType = runtime.internParameterizedType(
-            CoreTypes.iterable,
-            [
-              runtime.runtimeTypeArgumentAt(
-                    Runtime.bridgeData[this]!.$runtimeType,
-                    0,
-                  ) ??
-                  runtime.lookupType(CoreTypes.dynamic),
-            ],
-          );
+          final iterableType = runtime
+              .internParameterizedType(CoreTypes.iterable, [
+                runtime.runtimeTypeArgumentAt(
+                      Runtime.bridgeData[this]!.$runtimeType,
+                      0,
+                    ) ??
+                    runtime.lookupType(CoreTypes.dynamic),
+              ]);
           return $Iterable.wrap(
             (_reversed).map((e) {
               final value = (e is List || e is Map || e is Set
@@ -1423,16 +1421,14 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
             TypedInterop.exportIterable((r as $Value?), runtime),
           );
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1462,19 +1458,20 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
                 ";types=$_callbackType0",
                 (_callable) => (dynamic element) {
                   return TypedInterop.exportExternal(
-                    _callable.call(
-                      runtime,
-                      null,
-                      TypedInterop.boxExternal(
-                        element,
+                        _callable.call(
+                          runtime,
+                          null,
+                          TypedInterop.boxExternal(
+                            element,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType0,
+                          ),
+                          null,
+                          1,
+                        ),
                         runtime: runtime,
-                        runtimeTypeId: _callbackType0,
-                      ),
-                      null,
-                      1,
-                    ),
-                    runtime: runtime,
-                  ) as dynamic;
+                      )
+                      as dynamic;
                 },
               );
             })(),
@@ -1482,14 +1479,12 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
           return (() {
             final bridgeTypeArguments = runtime.bridgeCallTypeArguments;
             return (() {
-              final iterableType = runtime.internParameterizedType(
-                CoreTypes.iterable,
-                [
-                  (bridgeTypeArguments.length > 0
-                      ? bridgeTypeArguments[0]
-                      : runtime.lookupType(CoreTypes.dynamic)),
-                ],
-              );
+              final iterableType = runtime
+                  .internParameterizedType(CoreTypes.iterable, [
+                    (bridgeTypeArguments.length > 0
+                        ? bridgeTypeArguments[0]
+                        : runtime.lookupType(CoreTypes.dynamic)),
+                  ]);
               return $Iterable.wrap(
                 (result).map((e) {
                   final value = (e is List || e is Map || e is Set
@@ -1538,16 +1533,14 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
             })(),
           );
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1601,14 +1594,12 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
           return (() {
             final bridgeTypeArguments = runtime.bridgeCallTypeArguments;
             return (() {
-              final iterableType = runtime.internParameterizedType(
-                CoreTypes.iterable,
-                [
-                  (bridgeTypeArguments.length > 0
-                      ? bridgeTypeArguments[0]
-                      : runtime.lookupType(CoreTypes.dynamic)),
-                ],
-              );
+              final iterableType = runtime
+                  .internParameterizedType(CoreTypes.iterable, [
+                    (bridgeTypeArguments.length > 0
+                        ? bridgeTypeArguments[0]
+                        : runtime.lookupType(CoreTypes.dynamic)),
+                  ]);
               return $Iterable.wrap(
                 (result).map((e) {
                   final value = (e is List || e is Map || e is Set
@@ -1685,23 +1676,24 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
                 ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic previousValue, dynamic element) {
                   return TypedInterop.exportExternal(
-                    _callable.call(
-                      runtime,
-                      null,
-                      TypedInterop.boxExternal(
-                        previousValue,
+                        _callable.call(
+                          runtime,
+                          null,
+                          TypedInterop.boxExternal(
+                            previousValue,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType0,
+                          ),
+                          TypedInterop.boxExternal(
+                            element,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType1,
+                          ),
+                          2,
+                        ),
                         runtime: runtime,
-                        runtimeTypeId: _callbackType0,
-                      ),
-                      TypedInterop.boxExternal(
-                        element,
-                        runtime: runtime,
-                        runtimeTypeId: _callbackType1,
-                      ),
-                      2,
-                    ),
-                    runtime: runtime,
-                  ) as E;
+                      )
+                      as E;
                 },
               );
             })(),
@@ -1731,23 +1723,24 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
                 ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (dynamic previousValue, dynamic element) {
                   return TypedInterop.exportExternal(
-                    _callable.call(
-                      runtime,
-                      null,
-                      TypedInterop.boxExternal(
-                        previousValue,
+                        _callable.call(
+                          runtime,
+                          null,
+                          TypedInterop.boxExternal(
+                            previousValue,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType0,
+                          ),
+                          TypedInterop.boxExternal(
+                            element,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType1,
+                          ),
+                          2,
+                        ),
                         runtime: runtime,
-                        runtimeTypeId: _callbackType0,
-                      ),
-                      TypedInterop.boxExternal(
-                        element,
-                        runtime: runtime,
-                        runtimeTypeId: _callbackType1,
-                      ),
-                      2,
-                    ),
-                    runtime: runtime,
-                  ) as dynamic;
+                      )
+                      as dynamic;
                 },
               );
             })(),
@@ -1872,16 +1865,14 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
         return $Function((runtime, target, r, s, c) {
           final result = super.take((r as $int).$value);
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1929,16 +1920,14 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
             })(),
           );
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -1956,16 +1945,14 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
         return $Function((runtime, target, r, s, c) {
           final result = super.skip((r as $int).$value);
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -2013,16 +2000,14 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
             })(),
           );
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -2077,9 +2062,10 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
                     "E Function();export=true",
                     (_callable) => () {
                       return TypedInterop.exportExternal(
-                        _callable.call(runtime, null, null, null, 0),
-                        runtime: runtime,
-                      ) as E;
+                            _callable.call(runtime, null, null, null, 0),
+                            runtime: runtime,
+                          )
+                          as E;
                     },
                   ),
           );
@@ -2128,9 +2114,10 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
                     "E Function();export=true",
                     (_callable) => () {
                       return TypedInterop.exportExternal(
-                        _callable.call(runtime, null, null, null, 0),
-                        runtime: runtime,
-                      ) as E;
+                            _callable.call(runtime, null, null, null, 0),
+                            runtime: runtime,
+                          )
+                          as E;
                     },
                   ),
           );
@@ -2179,9 +2166,10 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
                     "E Function();export=true",
                     (_callable) => () {
                       return TypedInterop.exportExternal(
-                        _callable.call(runtime, null, null, null, 0),
-                        runtime: runtime,
-                      ) as E;
+                            _callable.call(runtime, null, null, null, 0),
+                            runtime: runtime,
+                          )
+                          as E;
                     },
                   ),
           );
@@ -2476,10 +2464,9 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
         return $Function((runtime, target, r, s, c) {
           final result =
               (super +
-              (TypedInterop.exportExternal(
-                (r as $Value?),
-                runtime: runtime,
-              ) as List).cast());
+              (TypedInterop.exportExternal((r as $Value?), runtime: runtime)
+                      as List)
+                  .cast());
           return $List.view(
             result,
             (e) => (e is List || e is Map || e is Set
@@ -2520,16 +2507,14 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
         return $Function((runtime, target, r, s, c) {
           final result = super.getRange((r as $int).$value, (s as $int).$value);
           return (() {
-            final iterableType = runtime.internParameterizedType(
-              CoreTypes.iterable,
-              [
-                runtime.runtimeTypeArgumentAt(
-                      Runtime.bridgeData[this]!.$runtimeType,
-                      0,
-                    ) ??
-                    runtime.lookupType(CoreTypes.dynamic),
-              ],
-            );
+            final iterableType = runtime
+                .internParameterizedType(CoreTypes.iterable, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]);
             return $Iterable.wrap(
               (result).map((e) {
                 final value = (e is List || e is Map || e is Set
@@ -2574,11 +2559,12 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
             (r as $int).$value,
             (s as $int).$value,
             TypedInterop.exportExternal(
-              (c is List && (c as List).length > 0
-                  ? (c as List)[0] as $Value?
-                  : null),
-              runtime: runtime,
-            ) as E?,
+                  (c is List && (c as List).length > 0
+                      ? (c as List)[0] as $Value?
+                      : null),
+                  runtime: runtime,
+                )
+                as E?,
           );
           return null;
         });
@@ -3170,27 +3156,31 @@ class $ListBase$bridge<E> extends ListBase<E> with $Bridge<ListBase<E>> {
   List<E> operator +(List<E> other) {
     final runtime = $runtime;
     return ($_invoke('+', [
-      TypedInterop.boxExternal(
-        other,
-        runtime: runtime,
-        runtimeTypeId: runtime.internParameterizedType(CoreTypes.list, [
-          runtime.runtimeTypeArgumentAt(
-                Runtime.bridgeData[this]!.$runtimeType,
-                0,
-              ) ??
-              runtime.lookupType(CoreTypes.dynamic),
-        ]),
-      )!,
-    ]) as List).cast();
+              TypedInterop.boxExternal(
+                other,
+                runtime: runtime,
+                runtimeTypeId: runtime.internParameterizedType(CoreTypes.list, [
+                  runtime.runtimeTypeArgumentAt(
+                        Runtime.bridgeData[this]!.$runtimeType,
+                        0,
+                      ) ??
+                      runtime.lookupType(CoreTypes.dynamic),
+                ]),
+              )!,
+            ])
+            as List)
+        .cast();
   }
 
   @override
   List<E> sublist(int start, [int? end]) {
     final runtime = $runtime;
     return ($_invoke('sublist', [
-      $int(start),
-      end == null ? const $null() : $int(end),
-    ]) as List).cast();
+              $int(start),
+              end == null ? const $null() : $int(end),
+            ])
+            as List)
+        .cast();
   }
 
   @override
@@ -3312,13 +3302,11 @@ class $ListBase<E> implements $Instance {
       case 'reversed':
         final _reversed = $value.reversed;
         return (() {
-          final iterableType = runtime.internParameterizedType(
-            CoreTypes.iterable,
-            [
-              runtime.runtimeTypeArgumentAt($getRuntimeType(runtime), 0) ??
-                  runtime.lookupType(CoreTypes.dynamic),
-            ],
-          );
+          final iterableType = runtime
+              .internParameterizedType(CoreTypes.iterable, [
+                runtime.runtimeTypeArgumentAt($getRuntimeType(runtime), 0) ??
+                    runtime.lookupType(CoreTypes.dynamic),
+              ]);
           return $Iterable.wrap(
             (_reversed).map((e) {
               final value = (e is List || e is Map || e is Set
@@ -3562,19 +3550,20 @@ class $ListBase<E> implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  element,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    null,
+                    1,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                null,
-                1,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -3582,14 +3571,12 @@ class $ListBase<E> implements $Instance {
     return (() {
       final bridgeTypeArguments = runtime.bridgeCallTypeArguments;
       return (() {
-        final iterableType = runtime.internParameterizedType(
-          CoreTypes.iterable,
-          [
-            (bridgeTypeArguments.length > 0
-                ? bridgeTypeArguments[0]
-                : runtime.lookupType(CoreTypes.dynamic)),
-          ],
-        );
+        final iterableType = runtime
+            .internParameterizedType(CoreTypes.iterable, [
+              (bridgeTypeArguments.length > 0
+                  ? bridgeTypeArguments[0]
+                  : runtime.lookupType(CoreTypes.dynamic)),
+            ]);
         return $Iterable.wrap(
           (result).map((e) {
             final value = (e is List || e is Map || e is Set
@@ -3712,14 +3699,12 @@ class $ListBase<E> implements $Instance {
     return (() {
       final bridgeTypeArguments = runtime.bridgeCallTypeArguments;
       return (() {
-        final iterableType = runtime.internParameterizedType(
-          CoreTypes.iterable,
-          [
-            (bridgeTypeArguments.length > 0
-                ? bridgeTypeArguments[0]
-                : runtime.lookupType(CoreTypes.dynamic)),
-          ],
-        );
+        final iterableType = runtime
+            .internParameterizedType(CoreTypes.iterable, [
+              (bridgeTypeArguments.length > 0
+                  ? bridgeTypeArguments[0]
+                  : runtime.lookupType(CoreTypes.dynamic)),
+            ]);
         return $Iterable.wrap(
           (result).map((e) {
             final value = (e is List || e is Map || e is Set
@@ -3810,23 +3795,24 @@ class $ListBase<E> implements $Instance {
           ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic previousValue, dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  previousValue,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      previousValue,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                TypedInterop.boxExternal(
-                  element,
-                  runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -3860,23 +3846,24 @@ class $ListBase<E> implements $Instance {
           ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic previousValue, dynamic element) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  previousValue,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      previousValue,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    TypedInterop.boxExternal(
+                      element,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                TypedInterop.boxExternal(
-                  element,
-                  runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -4241,9 +4228,10 @@ class $ListBase<E> implements $Instance {
               "E Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -4296,9 +4284,10 @@ class $ListBase<E> implements $Instance {
               "E Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -4351,9 +4340,10 @@ class $ListBase<E> implements $Instance {
               "E Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -4401,10 +4391,9 @@ class $ListBase<E> implements $Instance {
     Object? c,
   ) {
     final self = target! as $ListBase;
-    self.$value[(r as $int).$value] = TypedInterop.exportExternal(
-      (s as $Value?),
-      runtime: runtime,
-    ) as dynamic;
+    self.$value[(r as $int).$value] =
+        TypedInterop.exportExternal((s as $Value?), runtime: runtime)
+            as dynamic;
     return null;
   }
 
@@ -4939,11 +4928,12 @@ class $ListBase<E> implements $Instance {
       (r as $int).$value,
       (s as $int).$value,
       TypedInterop.exportExternal(
-        (c is List && (c as List).length > 0
-            ? (c as List)[0] as $Value?
-            : null),
-        runtime: runtime,
-      ) as dynamic,
+            (c is List && (c as List).length > 0
+                ? (c as List)[0] as $Value?
+                : null),
+            runtime: runtime,
+          )
+          as dynamic,
     );
     return null;
   }

@@ -9,9 +9,8 @@ import 'package:test/test.dart';
 class _EqualInstance implements $Instance {
   @override
   $Value? $getProperty(Runtime runtime, String identifier) => $Function(
-    (runtime, target, r, s, c) => identifier == 'echo'
-        ? r as $Value
-        : $bool(r is _EqualInstance),
+    (runtime, target, r, s, c) =>
+        identifier == 'echo' ? r as $Value : $bool(r is _EqualInstance),
   );
   @override
   void $setProperty(Runtime runtime, String identifier, $Value value) =>
@@ -69,9 +68,14 @@ void main() {
         ),
         isTrue,
       );
-      expect(TypedInterop.invoke(runtime, child, 'echo', 1, null, null), isNull);
       expect(
-        (TypedInterop.invoke(runtime, child, 'toString', 0, null, null) as $String).$value,
+        TypedInterop.invoke(runtime, child, 'echo', 1, null, null),
+        isNull,
+      );
+      expect(
+        (TypedInterop.invoke(runtime, child, 'toString', 0, null, null)
+                as $String)
+            .$value,
         'bridge parent',
       );
       expect(TypedInterop.equals(runtime, child, argument), isTrue);
@@ -175,8 +179,13 @@ void main() {
     );
     expect(
       () => TypedProgram(
-        Uint8List.fromList([TypedOp.ext,
-        TypedOp.callHost - TypedOp.extendedBase, 1, 0, TypedOp.rReturn]),
+        Uint8List.fromList([
+          TypedOp.ext,
+          TypedOp.callHost - TypedOp.extendedBase,
+          1,
+          0,
+          TypedOp.rReturn,
+        ]),
       ),
       throwsFormatException,
     );
@@ -204,7 +213,10 @@ void main() {
     expect(TypedInterop.exportExternal($String('value')), 'value');
     final closure = $Closure((runtime, target, r, s, c) => r as $Value?);
     expect(
-      identical(TypedInterop.call(runtime, closure, 1, instance, null), instance),
+      identical(
+        TypedInterop.call(runtime, closure, 1, instance, null),
+        instance,
+      ),
       isTrue,
     );
   });

@@ -279,17 +279,14 @@ Future<String> guest(int mode) async {
       );
       final errors = <Object>[];
       final traces = <StackTrace>[];
-      final subscription = TypedInterop.stream(
-        receiver,
-        runtime,
-        exportErrors: true,
-      ).listen(
-        (_) {},
-        onError: (Object error, StackTrace trace) {
-          errors.add(error);
-          traces.add(trace);
-        },
-      );
+      final subscription =
+          TypedInterop.stream(receiver, runtime, exportErrors: true).listen(
+            (_) {},
+            onError: (Object error, StackTrace trace) {
+              errors.add(error);
+              traces.add(trace);
+            },
+          );
       controller.addError(sourceError, sourceTrace);
       await Future<void>.delayed(Duration.zero);
       expect(errors.single, same(sourceError));

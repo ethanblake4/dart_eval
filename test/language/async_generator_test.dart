@@ -389,15 +389,19 @@ Future<bool> main() async {
       Runtime.ofProgram(program),
       Runtime(program.write().buffer),
     ]) {
-      final result = await (runtime.executeLib('package:test/main.dart', 'main') as Future);
+      final result =
+          await (runtime.executeLib('package:test/main.dart', 'main')
+              as Future);
       expect(result, $bool(true));
     }
   });
 
-  test('StreamTransformer.fromHandlers can forward TypeError as data', () async {
-    final program = Compiler().compile({
-      'test': {
-        'main.dart': '''
+  test(
+    'StreamTransformer.fromHandlers can forward TypeError as data',
+    () async {
+      final program = Compiler().compile({
+        'test': {
+          'main.dart': '''
 import 'dart:async';
 Future<bool> main() async {
   Stream<dynamic> bad() async* {
@@ -412,14 +416,17 @@ Future<bool> main() async {
   return err is TypeError;
 }
 ''',
-      },
-    });
-    for (final runtime in [
-      Runtime.ofProgram(program),
-      Runtime(program.write().buffer),
-    ]) {
-      final result = await (runtime.executeLib('package:test/main.dart', 'main') as Future);
-      expect(result, $bool(true));
-    }
-  });
+        },
+      });
+      for (final runtime in [
+        Runtime.ofProgram(program),
+        Runtime(program.write().buffer),
+      ]) {
+        final result =
+            await (runtime.executeLib('package:test/main.dart', 'main')
+                as Future);
+        expect(result, $bool(true));
+      }
+    },
+  );
 }

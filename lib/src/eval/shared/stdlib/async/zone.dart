@@ -1023,9 +1023,10 @@ class $Zone implements $Instance {
         "R Function();export=false",
         (_callable) => () {
           return TypedInterop.exportExternal(
-            _callable.call(runtime, null, null, null, 0),
-            runtime: runtime,
-          ) as dynamic;
+                _callable.call(runtime, null, null, null, 0),
+                runtime: runtime,
+              )
+              as dynamic;
         },
       ),
     );
@@ -1054,19 +1055,20 @@ class $Zone implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (dynamic argument) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  argument,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      argument,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    null,
+                    1,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                null,
-                1,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1100,31 +1102,33 @@ class $Zone implements $Instance {
           ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic argument1, dynamic argument2) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  argument1,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      argument1,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    TypedInterop.boxExternal(
+                      argument2,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                TypedInterop.boxExternal(
-                  argument2,
-                  runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
       TypedInterop.exportExternal((s as $Value?), runtime: runtime) as dynamic,
       TypedInterop.exportExternal(
-        ((c as List<Object?>)[0] as $Value?),
-        runtime: runtime,
-      ) as dynamic,
+            ((c as List<Object?>)[0] as $Value?),
+            runtime: runtime,
+          )
+          as dynamic,
     );
     return (result is List || result is Map || result is Set
         ? TypedInterop.boxExternal(result, runtime: runtime)!
@@ -1232,9 +1236,10 @@ class $Zone implements $Instance {
       })(),
       TypedInterop.exportExternal((s as $Value?), runtime: runtime) as dynamic,
       TypedInterop.exportExternal(
-        ((c as List<Object?>)[0] as $Value?),
-        runtime: runtime,
-      ) as dynamic,
+            ((c as List<Object?>)[0] as $Value?),
+            runtime: runtime,
+          )
+          as dynamic,
     );
     return null;
   }
@@ -1254,9 +1259,10 @@ class $Zone implements $Instance {
         "R Function();export=false",
         (_callable) => () {
           return TypedInterop.exportExternal(
-            _callable.call(runtime, null, null, null, 0),
-            runtime: runtime,
-          ) as dynamic;
+                _callable.call(runtime, null, null, null, 0),
+                runtime: runtime,
+              )
+              as dynamic;
         },
       ),
     );
@@ -1290,19 +1296,20 @@ class $Zone implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (dynamic arg) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  arg,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      arg,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    null,
+                    1,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                null,
-                1,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1343,23 +1350,24 @@ class $Zone implements $Instance {
           ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic arg1, dynamic arg2) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  arg1,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      arg1,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    TypedInterop.boxExternal(
+                      arg2,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                TypedInterop.boxExternal(
-                  arg2,
-                  runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1392,9 +1400,10 @@ class $Zone implements $Instance {
         "R Function();export=false",
         (_callable) => () {
           return TypedInterop.exportExternal(
-            _callable.call(runtime, null, null, null, 0),
-            runtime: runtime,
-          ) as dynamic;
+                _callable.call(runtime, null, null, null, 0),
+                runtime: runtime,
+              )
+              as dynamic;
         },
       ),
     );
@@ -1426,19 +1435,20 @@ class $Zone implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (dynamic argument) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  argument,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      argument,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    null,
+                    1,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                null,
-                1,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1477,23 +1487,24 @@ class $Zone implements $Instance {
           ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic argument1, dynamic argument2) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  argument1,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      argument1,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    TypedInterop.boxExternal(
+                      argument2,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                TypedInterop.boxExternal(
-                  argument2,
-                  runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1757,9 +1768,10 @@ class $Zone implements $Instance {
     final self = target! as $Zone;
     final result =
         self.$value[TypedInterop.exportExternal(
-          (r as $Value?),
-          runtime: runtime,
-        ) as Object?];
+              (r as $Value?),
+              runtime: runtime,
+            )
+            as Object?];
     return runtime.wrapAlways(result, recursive: true);
   }
 

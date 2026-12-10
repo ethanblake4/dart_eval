@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:dart_eval/dart_eval_bridge.dart';
-import 'package:dart_eval/src/eval/runtime/runtime.dart' show TypedRuntimeInterop;
+import 'package:dart_eval/src/eval/runtime/runtime.dart'
+    show TypedRuntimeInterop;
 import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
 
 import 'stream_iterator.dart';

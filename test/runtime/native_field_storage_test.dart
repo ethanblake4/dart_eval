@@ -96,10 +96,8 @@ void main() {
     ''', true);
   });
 
-  test(
-    'String fields preserve boxed writes and callbacks',
-    () {
-      final program = _compile('''
+  test('String fields preserve boxed writes and callbacks', () {
+    final program = _compile('''
       class Label {
         Label(this.text);
         String text;
@@ -124,25 +122,24 @@ void main() {
             optionalValue == 'later' && label.optional == null;
       }
     ''');
-      expect(
-        program.typedProgram.callSites.map((site) => site.name),
-        isNot(contains('text=')),
-      );
-      expect(
-        program.typedProgram.instructions.map((entry) => entry.$2.name),
-        contains(
-          anyOf(
-            'setPropertyRS',
-            'setPropertySS',
-            'setPropertySC',
-            'setPropertyCS',
-            'setPropertyCC',
-          ),
+    expect(
+      program.typedProgram.callSites.map((site) => site.name),
+      isNot(contains('text=')),
+    );
+    expect(
+      program.typedProgram.instructions.map((entry) => entry.$2.name),
+      contains(
+        anyOf(
+          'setPropertyRS',
+          'setPropertySS',
+          'setPropertySC',
+          'setPropertyCS',
+          'setPropertyCC',
         ),
-      );
-      _expectProgramResult(program, true);
-    },
-  );
+      ),
+    );
+    _expectProgramResult(program, true);
+  });
 
   test('late, inherited, and overriding String fields retain semantics', () {
     _expectResult('''

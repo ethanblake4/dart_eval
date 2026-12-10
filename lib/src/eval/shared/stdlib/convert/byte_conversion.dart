@@ -292,10 +292,9 @@ class $ByteConversionSink$bridge extends ByteConversionSink
       case 'addSlice':
         return $Function((runtime, target, r, s, c) {
           super.addSlice(
-            (TypedInterop.exportExternal(
-              (r as $Value?),
-              runtime: runtime,
-            ) as List).cast(),
+            (TypedInterop.exportExternal((r as $Value?), runtime: runtime)
+                    as List)
+                .cast(),
             (s as $int).$value,
             ((c as List)[0] as $int).$value,
             ((c as List)[1] as $bool).$value,

@@ -73,7 +73,8 @@ final class MemberLookup {
 
   TypeRef lexicalSuperSetterType(FoldedMemberBody body) {
     final nativeMixin = bridgeMixinMethod(body.declaration);
-    if (nativeMixin != null) return nativeMixin.signature.positional.single.type;
+    if (nativeMixin != null)
+      return nativeMixin.signature.positional.single.type;
     final parameters = body.declaration.parameters?.parameters;
     final parameter = parameters == null || parameters.isEmpty
         ? null
@@ -1034,7 +1035,8 @@ final class MemberLookup {
   /// contravariantly, so it does not mark the parameter covariant.
   bool _hasClassTypeParameter(TypeRef type, [bool covariant = true]) {
     if (type is TypeParameterTypeRef && type.isClassTypeParameter) {
-      return covariant && type.parameter.variance == TypeParameterVariance.covariant;
+      return covariant &&
+          type.parameter.variance == TypeParameterVariance.covariant;
     }
     final arguments = interfaceArgumentsOf(type);
     final parameters = nominalDeclOf(type)?.typeParameters;
@@ -1043,9 +1045,9 @@ final class MemberLookup {
           ? parameters[i].variance
           : TypeParameterVariance.covariant;
       if (variance != TypeParameterVariance.contravariant &&
-          _hasClassTypeParameter(arguments[i], covariant) ||
+              _hasClassTypeParameter(arguments[i], covariant) ||
           variance != TypeParameterVariance.covariant &&
-          _hasClassTypeParameter(arguments[i], !covariant)) {
+              _hasClassTypeParameter(arguments[i], !covariant)) {
         return true;
       }
     }

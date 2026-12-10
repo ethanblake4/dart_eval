@@ -55,8 +55,9 @@ class $Record implements $Instance {
     ]);
   }
 
-  Object? _fieldHash(Object? field) =>
-      field is $Instance ? field.$getProperty(runtime, 'hashCode')?.$value : null;
+  Object? _fieldHash(Object? field) => field is $Instance
+      ? field.$getProperty(runtime, 'hashCode')?.$value
+      : null;
 
   static int _compareKeys(String a, String b) {
     final aPos = a.startsWith('\$');
@@ -78,12 +79,7 @@ class $Record implements $Instance {
 
   String $stringify() {
     final keys = mapping.keys.toList()..sort(_compareKeys);
-    return '(${[
-      for (final key in keys)
-        key.startsWith('\$')
-            ? runtime.valueToString(fields[mapping[key]!] as $Value?)
-            : '$key: ${runtime.valueToString(fields[mapping[key]!] as $Value?)}',
-    ].join(', ')})';
+    return '(${[for (final key in keys) key.startsWith('\$') ? runtime.valueToString(fields[mapping[key]!] as $Value?) : '$key: ${runtime.valueToString(fields[mapping[key]!] as $Value?)}'].join(', ')})';
   }
 
   @override
@@ -111,9 +107,7 @@ class $Record implements $Instance {
       case 'hashCode':
         return $int($hashCode);
       case 'toString':
-        return $Function(
-          (runtime, target, r, s, c) => $String($stringify()),
-        );
+        return $Function((runtime, target, r, s, c) => $String($stringify()));
       case 'runtimeType':
         return $TypeImpl(typeId, runtime);
     }

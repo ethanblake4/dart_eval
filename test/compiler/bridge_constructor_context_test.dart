@@ -3,10 +3,12 @@ import 'package:dart_eval/stdlib/core.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('reentrant native callbacks retain each constructor payload type', () async {
-    final program = Compiler().compile({
-      'constructor_context': {
-        'main.dart': '''
+  test(
+    'reentrant native callbacks retain each constructor payload type',
+    () async {
+      final program = Compiler().compile({
+        'constructor_context': {
+          'main.dart': '''
           Future<bool> main() => Future<bool>.sync(() async {
             var condition = Future.value(true);
             var values = Future.value([1, 2]);
@@ -22,17 +24,21 @@ void main() {
                 collected[3] == 5 && mapping[1] == 3 && set.single == 3;
           });
         ''',
-      },
-    });
-    for (final (mode, runtime) in [
-      ('fresh', Runtime.ofProgram(program)),
-      ('serialized', Runtime(program.write().buffer)),
-    ]) {
-      expect(
-        await runtime.executeLib('package:constructor_context/main.dart', 'main'),
-        $bool(true),
-        reason: mode,
-      );
-    }
-  });
+        },
+      });
+      for (final (mode, runtime) in [
+        ('fresh', Runtime.ofProgram(program)),
+        ('serialized', Runtime(program.write().buffer)),
+      ]) {
+        expect(
+          await runtime.executeLib(
+            'package:constructor_context/main.dart',
+            'main',
+          ),
+          $bool(true),
+          reason: mode,
+        );
+      }
+    },
+  );
 }

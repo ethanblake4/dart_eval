@@ -244,10 +244,10 @@ void main(List<String> args) {
   final runtime = Runtime(program.write().buffer);
   int run(int n) =>
       runtime.executeLib(
-        'package:json_codec/main.dart',
-        'main',
-        arguments: {'n': n},
-      )
+            'package:json_codec/main.dart',
+            'main',
+            arguments: {'n': n},
+          )
           as int;
   var checksum = 0;
   for (var warm = 0; warm < 2; warm++) {

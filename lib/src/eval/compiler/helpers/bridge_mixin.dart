@@ -51,13 +51,14 @@ bool isBridgeMixinField(FieldDeclaration field) => _fields[field] != null;
   _sequences[ctx] = sequence + 1;
   final field =
       (parseString(
-                content: 'class _ { var _bridgeMixin\$$sequence; }',
-                throwIfDiagnostics: false,
-              ).unit.declarations.single
-              as ClassDeclaration)
-          .body
-          .members
-          .single as FieldDeclaration;
+                    content: 'class _ { var _bridgeMixin\$$sequence; }',
+                    throwIfDiagnostics: false,
+                  ).unit.declarations.single
+                  as ClassDeclaration)
+              .body
+              .members
+              .single
+          as FieldDeclaration;
   _fields[field] = type;
   final methods = <MethodDeclaration>[];
   void add(String name, MemberKind kind, BridgeMethodDef definition) {

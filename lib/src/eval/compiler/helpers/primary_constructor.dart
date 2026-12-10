@@ -113,8 +113,7 @@ Declaration lowerPrimaryConstructor(Declaration declaration) {
   }
   paramList.write(')');
 
-  final ctorMeta =
-      body?.metadata.map((m) => '${m.toSource()} ').join() ?? '';
+  final ctorMeta = body?.metadata.map((m) => '${m.toSource()} ').join() ?? '';
   final isConst = declaration is EnumDeclaration || header.constKeyword != null;
   final ctorName = header.constructorName?.toSource() ?? '';
   final ctorInits = body != null && body.initializers.isNotEmpty

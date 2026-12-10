@@ -1142,19 +1142,20 @@ class $SplayTreeMap<K, V> implements $Instance {
                   ";types=$_callbackType0",
                   (_callable) => (dynamic element) {
                     return TypedInterop.exportExternal(
-                      _callable.call(
-                        runtime,
-                        null,
-                        TypedInterop.boxExternal(
-                          element,
+                          _callable.call(
+                            runtime,
+                            null,
+                            TypedInterop.boxExternal(
+                              element,
+                              runtime: runtime,
+                              runtimeTypeId: _callbackType0,
+                            ),
+                            null,
+                            1,
+                          ),
                           runtime: runtime,
-                          runtimeTypeId: _callbackType0,
-                        ),
-                        null,
-                        1,
-                      ),
-                      runtime: runtime,
-                    ) as dynamic;
+                        )
+                        as dynamic;
                   },
                 );
               })(),
@@ -1168,19 +1169,20 @@ class $SplayTreeMap<K, V> implements $Instance {
                   ";types=$_callbackType0",
                   (_callable) => (dynamic element) {
                     return TypedInterop.exportExternal(
-                      _callable.call(
-                        runtime,
-                        null,
-                        TypedInterop.boxExternal(
-                          element,
+                          _callable.call(
+                            runtime,
+                            null,
+                            TypedInterop.boxExternal(
+                              element,
+                              runtime: runtime,
+                              runtimeTypeId: _callbackType0,
+                            ),
+                            null,
+                            1,
+                          ),
                           runtime: runtime,
-                          runtimeTypeId: _callbackType0,
-                        ),
-                        null,
-                        1,
-                      ),
-                      runtime: runtime,
-                    ) as dynamic;
+                        )
+                        as dynamic;
                   },
                 );
               })(),
@@ -1393,13 +1395,11 @@ class $SplayTreeMap<K, V> implements $Instance {
       case 'keys':
         final _keys = $value.keys;
         return (() {
-          final iterableType = runtime.internParameterizedType(
-            CoreTypes.iterable,
-            [
-              runtime.runtimeTypeArgumentAt($getRuntimeType(runtime), 0) ??
-                  runtime.lookupType(CoreTypes.dynamic),
-            ],
-          );
+          final iterableType = runtime
+              .internParameterizedType(CoreTypes.iterable, [
+                runtime.runtimeTypeArgumentAt($getRuntimeType(runtime), 0) ??
+                    runtime.lookupType(CoreTypes.dynamic),
+              ]);
           return $Iterable.wrap(
             (_keys).map((e) {
               final value = (e is List || e is Map || e is Set
@@ -1415,13 +1415,11 @@ class $SplayTreeMap<K, V> implements $Instance {
       case 'values':
         final _values = $value.values;
         return (() {
-          final iterableType = runtime.internParameterizedType(
-            CoreTypes.iterable,
-            [
-              runtime.runtimeTypeArgumentAt($getRuntimeType(runtime), 1) ??
-                  runtime.lookupType(CoreTypes.dynamic),
-            ],
-          );
+          final iterableType = runtime
+              .internParameterizedType(CoreTypes.iterable, [
+                runtime.runtimeTypeArgumentAt($getRuntimeType(runtime), 1) ??
+                    runtime.lookupType(CoreTypes.dynamic),
+              ]);
           return $Iterable.wrap(
             (_values).map((e) {
               final value = (e is List || e is Map || e is Set
@@ -1567,9 +1565,10 @@ class $SplayTreeMap<K, V> implements $Instance {
     final self = target! as $SplayTreeMap;
     final result =
         self.$value[TypedInterop.exportExternal(
-          (r as $Value?),
-          runtime: runtime,
-        ) as Object?];
+              (r as $Value?),
+              runtime: runtime,
+            )
+            as Object?];
     return result == null
         ? const $null()
         : (result is List || result is Map || result is Set
@@ -1587,10 +1586,9 @@ class $SplayTreeMap<K, V> implements $Instance {
   ) {
     final self = target! as $SplayTreeMap;
     self.$value[TypedInterop.exportExternal((r as $Value?), runtime: runtime)
-        as dynamic] = TypedInterop.exportExternal(
-      (s as $Value?),
-      runtime: runtime,
-    ) as dynamic;
+            as dynamic] =
+        TypedInterop.exportExternal((s as $Value?), runtime: runtime)
+            as dynamic;
     return null;
   }
 
@@ -1687,19 +1685,20 @@ class $SplayTreeMap<K, V> implements $Instance {
           ";types=$_callbackType0",
           (_callable) => (dynamic value) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  value,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      value,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    null,
+                    1,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                null,
-                1,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1721,9 +1720,10 @@ class $SplayTreeMap<K, V> implements $Instance {
               "V Function();export=false",
               (_callable) => () {
                 return TypedInterop.exportExternal(
-                  _callable.call(runtime, null, null, null, 0),
-                  runtime: runtime,
-                ) as dynamic;
+                      _callable.call(runtime, null, null, null, 0),
+                      runtime: runtime,
+                    )
+                    as dynamic;
               },
             ),
     );
@@ -1755,23 +1755,24 @@ class $SplayTreeMap<K, V> implements $Instance {
           ";types=$_callbackType0,$_callbackType1",
           (_callable) => (dynamic key, dynamic value) {
             return TypedInterop.exportExternal(
-              _callable.call(
-                runtime,
-                null,
-                TypedInterop.boxExternal(
-                  key,
+                  _callable.call(
+                    runtime,
+                    null,
+                    TypedInterop.boxExternal(
+                      key,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType0,
+                    ),
+                    TypedInterop.boxExternal(
+                      value,
+                      runtime: runtime,
+                      runtimeTypeId: _callbackType1,
+                    ),
+                    2,
+                  ),
                   runtime: runtime,
-                  runtimeTypeId: _callbackType0,
-                ),
-                TypedInterop.boxExternal(
-                  value,
-                  runtime: runtime,
-                  runtimeTypeId: _callbackType1,
-                ),
-                2,
-              ),
-              runtime: runtime,
-            ) as dynamic;
+                )
+                as dynamic;
           },
         );
       })(),
@@ -1842,9 +1843,10 @@ class $SplayTreeMap<K, V> implements $Instance {
         "V Function();export=false",
         (_callable) => () {
           return TypedInterop.exportExternal(
-            _callable.call(runtime, null, null, null, 0),
-            runtime: runtime,
-          ) as dynamic;
+                _callable.call(runtime, null, null, null, 0),
+                runtime: runtime,
+              )
+              as dynamic;
         },
       ),
     );

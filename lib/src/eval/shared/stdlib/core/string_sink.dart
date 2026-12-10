@@ -230,9 +230,10 @@ class $StringSink implements $Instance {
       (r is $Value ? r : null) == null
           ? ""
           : TypedInterop.exportExternal(
-              (r is $Value ? r : null),
-              runtime: runtime,
-            ) as Object?,
+                  (r is $Value ? r : null),
+                  runtime: runtime,
+                )
+                as Object?,
     );
     return null;
   }

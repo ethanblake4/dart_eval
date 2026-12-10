@@ -1666,8 +1666,9 @@ final class _TypeMemberDenotation extends Denotation {
     if (owner is! SourceTypeDecl || owner.node is! ExtensionTypeDeclaration) {
       return false;
     }
-    final primary = (owner.node as ExtensionTypeDeclaration).namePart
-        as PrimaryConstructorDeclaration;
+    final primary =
+        (owner.node as ExtensionTypeDeclaration).namePart
+            as PrimaryConstructorDeclaration;
     return primary.constructorName?.name.lexeme == name;
   }
 

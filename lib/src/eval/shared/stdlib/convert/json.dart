@@ -315,19 +315,20 @@ class $JsonEncoder implements $Instance {
                   ";types=$_callbackType0",
                   (_callable) => (dynamic object) {
                     return TypedInterop.exportExternal(
-                      _callable.call(
-                        runtime,
-                        null,
-                        TypedInterop.boxExternal(
-                          object,
+                          _callable.call(
+                            runtime,
+                            null,
+                            TypedInterop.boxExternal(
+                              object,
+                              runtime: runtime,
+                              runtimeTypeId: _callbackType0,
+                            ),
+                            null,
+                            1,
+                          ),
                           runtime: runtime,
-                          runtimeTypeId: _callbackType0,
-                        ),
-                        null,
-                        1,
-                      ),
-                      runtime: runtime,
-                    ) as Object?;
+                        )
+                        as Object?;
                   },
                 );
               })(),
@@ -351,19 +352,20 @@ class $JsonEncoder implements $Instance {
                   ";types=$_callbackType0",
                   (_callable) => (dynamic object) {
                     return TypedInterop.exportExternal(
-                      _callable.call(
-                        runtime,
-                        null,
-                        TypedInterop.boxExternal(
-                          object,
+                          _callable.call(
+                            runtime,
+                            null,
+                            TypedInterop.boxExternal(
+                              object,
+                              runtime: runtime,
+                              runtimeTypeId: _callbackType0,
+                            ),
+                            null,
+                            1,
+                          ),
                           runtime: runtime,
-                          runtimeTypeId: _callbackType0,
-                        ),
-                        null,
-                        1,
-                      ),
-                      runtime: runtime,
-                    ) as Object?;
+                        )
+                        as Object?;
                   },
                 );
               })(),
@@ -753,19 +755,20 @@ class $JsonUtf8Encoder implements $Instance {
                   ";types=$_callbackType0",
                   (_callable) => (dynamic object) {
                     return TypedInterop.exportExternal(
-                      _callable.call(
-                        runtime,
-                        null,
-                        TypedInterop.boxExternal(
-                          object,
+                          _callable.call(
+                            runtime,
+                            null,
+                            TypedInterop.boxExternal(
+                              object,
+                              runtime: runtime,
+                              runtimeTypeId: _callbackType0,
+                            ),
+                            null,
+                            1,
+                          ),
                           runtime: runtime,
-                          runtimeTypeId: _callbackType0,
-                        ),
-                        null,
-                        1,
-                      ),
-                      runtime: runtime,
-                    ) as dynamic;
+                        )
+                        as dynamic;
                   },
                 );
               })(),
@@ -1143,23 +1146,24 @@ class $JsonDecoder implements $Instance {
                   ";types=$_callbackType0,$_callbackType1",
                   (_callable) => (Object? key, Object? value) {
                     return TypedInterop.exportExternal(
-                      _callable.call(
-                        runtime,
-                        null,
-                        TypedInterop.annotateBridgeType(
-                          (key == null ? const $null() : $Object(key)),
-                          runtime,
-                          _callbackType0,
-                        ),
-                        TypedInterop.annotateBridgeType(
-                          (value == null ? const $null() : $Object(value)),
-                          runtime,
-                          _callbackType1,
-                        ),
-                        2,
-                      ),
-                      runtime: runtime,
-                    ) as Object?;
+                          _callable.call(
+                            runtime,
+                            null,
+                            TypedInterop.annotateBridgeType(
+                              (key == null ? const $null() : $Object(key)),
+                              runtime,
+                              _callbackType0,
+                            ),
+                            TypedInterop.annotateBridgeType(
+                              (value == null ? const $null() : $Object(value)),
+                              runtime,
+                              _callbackType1,
+                            ),
+                            2,
+                          ),
+                          runtime: runtime,
+                        )
+                        as Object?;
                   },
                 );
               })(),
@@ -1619,23 +1623,24 @@ class $JsonCodec implements $Instance {
                   ";types=$_callbackType0,$_callbackType1",
                   (_callable) => (Object? key, Object? value) {
                     return TypedInterop.exportExternal(
-                      _callable.call(
-                        runtime,
-                        null,
-                        TypedInterop.annotateBridgeType(
-                          (key == null ? const $null() : $Object(key)),
-                          runtime,
-                          _callbackType0,
-                        ),
-                        TypedInterop.annotateBridgeType(
-                          (value == null ? const $null() : $Object(value)),
-                          runtime,
-                          _callbackType1,
-                        ),
-                        2,
-                      ),
-                      runtime: runtime,
-                    ) as Object?;
+                          _callable.call(
+                            runtime,
+                            null,
+                            TypedInterop.annotateBridgeType(
+                              (key == null ? const $null() : $Object(key)),
+                              runtime,
+                              _callbackType0,
+                            ),
+                            TypedInterop.annotateBridgeType(
+                              (value == null ? const $null() : $Object(value)),
+                              runtime,
+                              _callbackType1,
+                            ),
+                            2,
+                          ),
+                          runtime: runtime,
+                        )
+                        as Object?;
                   },
                 );
               })(),
@@ -1651,19 +1656,20 @@ class $JsonCodec implements $Instance {
                   ";types=$_callbackType0",
                   (_callable) => (dynamic arg0) {
                     return TypedInterop.exportExternal(
-                      _callable.call(
-                        runtime,
-                        null,
-                        TypedInterop.boxExternal(
-                          arg0,
+                          _callable.call(
+                            runtime,
+                            null,
+                            TypedInterop.boxExternal(
+                              arg0,
+                              runtime: runtime,
+                              runtimeTypeId: _callbackType0,
+                            ),
+                            null,
+                            1,
+                          ),
                           runtime: runtime,
-                          runtimeTypeId: _callbackType0,
-                        ),
-                        null,
-                        1,
-                      ),
-                      runtime: runtime,
-                    ) as Object?;
+                        )
+                        as Object?;
                   },
                 );
               })(),
@@ -1698,23 +1704,24 @@ class $JsonCodec implements $Instance {
             ";types=$_callbackType0,$_callbackType1",
             (_callable) => (Object? key, Object? value) {
               return TypedInterop.exportExternal(
-                _callable.call(
-                  runtime,
-                  null,
-                  TypedInterop.annotateBridgeType(
-                    (key == null ? const $null() : $Object(key)),
-                    runtime,
-                    _callbackType0,
-                  ),
-                  TypedInterop.annotateBridgeType(
-                    (value == null ? const $null() : $Object(value)),
-                    runtime,
-                    _callbackType1,
-                  ),
-                  2,
-                ),
-                runtime: runtime,
-              ) as dynamic;
+                    _callable.call(
+                      runtime,
+                      null,
+                      TypedInterop.annotateBridgeType(
+                        (key == null ? const $null() : $Object(key)),
+                        runtime,
+                        _callbackType0,
+                      ),
+                      TypedInterop.annotateBridgeType(
+                        (value == null ? const $null() : $Object(value)),
+                        runtime,
+                        _callbackType1,
+                      ),
+                      2,
+                    ),
+                    runtime: runtime,
+                  )
+                  as dynamic;
             },
           );
         })(),
@@ -1782,19 +1789,20 @@ class $JsonCodec implements $Instance {
                 ";types=$_callbackType0",
                 (_callable) => (dynamic object) {
                   return TypedInterop.exportExternal(
-                    _callable.call(
-                      runtime,
-                      null,
-                      TypedInterop.boxExternal(
-                        object,
+                        _callable.call(
+                          runtime,
+                          null,
+                          TypedInterop.boxExternal(
+                            object,
+                            runtime: runtime,
+                            runtimeTypeId: _callbackType0,
+                          ),
+                          null,
+                          1,
+                        ),
                         runtime: runtime,
-                        runtimeTypeId: _callbackType0,
-                      ),
-                      null,
-                      1,
-                    ),
-                    runtime: runtime,
-                  ) as Object?;
+                      )
+                      as Object?;
                 },
               );
             })(),
@@ -1833,23 +1841,24 @@ class $JsonCodec implements $Instance {
                 ";types=$_callbackType0,$_callbackType1",
                 (_callable) => (Object? key, Object? value) {
                   return TypedInterop.exportExternal(
-                    _callable.call(
-                      runtime,
-                      null,
-                      TypedInterop.annotateBridgeType(
-                        (key == null ? const $null() : $Object(key)),
-                        runtime,
-                        _callbackType0,
-                      ),
-                      TypedInterop.annotateBridgeType(
-                        (value == null ? const $null() : $Object(value)),
-                        runtime,
-                        _callbackType1,
-                      ),
-                      2,
-                    ),
-                    runtime: runtime,
-                  ) as Object?;
+                        _callable.call(
+                          runtime,
+                          null,
+                          TypedInterop.annotateBridgeType(
+                            (key == null ? const $null() : $Object(key)),
+                            runtime,
+                            _callbackType0,
+                          ),
+                          TypedInterop.annotateBridgeType(
+                            (value == null ? const $null() : $Object(value)),
+                            runtime,
+                            _callbackType1,
+                          ),
+                          2,
+                        ),
+                        runtime: runtime,
+                      )
+                      as Object?;
                 },
               );
             })(),

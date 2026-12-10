@@ -204,9 +204,10 @@ class $StringBuffer$bridge extends StringBuffer with $Bridge<StringBuffer> {
       (r is $Value ? r : null) == null
           ? ""
           : TypedInterop.exportExternal(
-              (r is $Value ? r : null),
-              runtime: runtime,
-            ) as Object,
+                  (r is $Value ? r : null),
+                  runtime: runtime,
+                )
+                as Object,
     );
   }
 
@@ -247,9 +248,10 @@ class $StringBuffer$bridge extends StringBuffer with $Bridge<StringBuffer> {
             (r is $Value ? r : null) == null
                 ? ""
                 : TypedInterop.exportExternal(
-                    (r is $Value ? r : null),
-                    runtime: runtime,
-                  ) as Object?,
+                        (r is $Value ? r : null),
+                        runtime: runtime,
+                      )
+                      as Object?,
           );
           return null;
         });
@@ -481,9 +483,10 @@ class $StringBuffer implements $Instance {
       (r is $Value ? r : null) == null
           ? ""
           : TypedInterop.exportExternal(
-              (r is $Value ? r : null),
-              runtime: runtime,
-            ) as Object?,
+                  (r is $Value ? r : null),
+                  runtime: runtime,
+                )
+                as Object?,
     );
     return null;
   }

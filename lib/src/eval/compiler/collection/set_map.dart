@@ -291,8 +291,9 @@ bool _usesOuterSpreadBinding(ForElement loop, SpreadElement spread) {
   if (expression is! SimpleIdentifier) return false;
   final name = expression.name;
   return switch (loop.forLoopParts) {
-    ForPartsWithDeclarations(:final variables) =>
-      !variables.variables.any((variable) => variable.name.lexeme == name),
+    ForPartsWithDeclarations(:final variables) => !variables.variables.any(
+      (variable) => variable.name.lexeme == name,
+    ),
     ForEachPartsWithDeclaration(:final loopVariable) =>
       loopVariable.name.lexeme != name,
     ForPartsWithPattern() || ForEachPartsWithPattern() => false,

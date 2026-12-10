@@ -13,7 +13,9 @@ void main(List<String> args) {
     final sources = [
       for (final file in args)
         DartSource(
-          file == args.first ? 'package:x/main.dart' : 'package:x/${file.split('/').last}',
+          file == args.first
+              ? 'package:x/main.dart'
+              : 'package:x/${file.split('/').last}',
           File(file).readAsStringSync(),
         ),
     ];
