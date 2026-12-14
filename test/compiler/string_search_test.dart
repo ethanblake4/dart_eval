@@ -32,7 +32,7 @@ void main() {
     ''');
       expect(
         program.typedProgram.instructions.map((entry) => entry.$2.name),
-        containsAll(['aStringIndexOfRS', 'rStringSubRA']),
+        containsAll(['strIndexOf', 'strSubFrom']),
       );
       _expectTrue(program);
     },

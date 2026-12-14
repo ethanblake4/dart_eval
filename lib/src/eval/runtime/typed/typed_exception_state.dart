@@ -207,10 +207,16 @@ final class TypedExceptionState {
 }
 
 final class TypedExceptionTransfer {
-  const TypedExceptionTransfer(this.frame, this.pc, [this.result]);
+  const TypedExceptionTransfer(
+    this.frame,
+    this.pc, [
+    this.result,
+    this.returnReg = 255,
+  ]);
   final TypedFrame? frame;
   final int pc;
   final Object? result;
+  final int returnReg;
 }
 
 abstract final class TypedExceptions {
@@ -290,7 +296,8 @@ abstract final class TypedExceptions {
           return TypedExceptionTransfer(null, -1, future);
         }
         final pc = frame.returnPc;
-        return TypedExceptionTransfer(frame.leave(), pc, future);
+        final retReg = frame.returnReg;
+        return TypedExceptionTransfer(frame.leave(), pc, future, retReg);
       }
       if (frame.parent == null) {
         // Escape a nested machine entry with its guest frames intact, so the

@@ -13,7 +13,7 @@ Iterable<(String, Runtime)> _runtimes(Program program) sync* {
 }
 
 Set<String> _opNames(Program program) => {
-  for (final e in program.typedProgram.instructions) e.$2.family,
+  for (final e in program.typedProgram.instructions) e.$2.name,
 };
 
 void main() {
@@ -33,7 +33,7 @@ void main() {
     ''');
     expect(
       _opNames(program),
-      containsAll(['NewStringMap', 'mapSet', 'MapIndex', 'BoxMap']),
+      containsAll(['newMap', 'mapSet', 'mapGet', 'boxMap']),
     );
     for (final (kind, runtime) in _runtimes(program)) {
       expect(runtime.executeLib(_library, 'main'), 17, reason: kind);
@@ -48,7 +48,7 @@ void main() {
         return values[String.fromCharCodes([97, 98])] ?? -1;
       }
     ''');
-    expect(_opNames(program), contains('NewStringMap'));
+    expect(_opNames(program), contains('newMap'));
     for (final (kind, runtime) in _runtimes(program)) {
       expect(runtime.executeLib(_library, 'main'), 7, reason: kind);
     }
@@ -69,7 +69,7 @@ void main() {
             (removed ? 10000 : 0);
       }
     ''');
-    expect(_opNames(program), containsAll(['NewSet', 'BoxSet']));
+    expect(_opNames(program), containsAll(['newSet', 'boxSet']));
     for (final (kind, runtime) in _runtimes(program)) {
       expect(runtime.executeLib(_library, 'main'), 11012, reason: kind);
     }
@@ -114,7 +114,7 @@ void main() {
         return map[equivalent]! + set.length;
       }
     ''');
-    expect(_opNames(program), contains('NewMap'));
+    expect(_opNames(program), contains('newMap'));
     for (final (kind, runtime) in _runtimes(program)) {
       expect(runtime.executeLib(_library, 'main'), 12, reason: kind);
     }

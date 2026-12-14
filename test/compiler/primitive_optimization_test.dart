@@ -2,7 +2,7 @@ import 'package:dart_eval/dart_eval.dart';
 import 'package:test/test.dart';
 
 List<String> opNames(TypedProgram program) => [
-  for (final e in program.instructions) e.$2.family,
+  for (final e in program.instructions) e.$2.name,
 ];
 
 Program compile(String source) => Compiler().compile({
@@ -46,18 +46,9 @@ int main() => read(Row());
     final names = program.typedProgram.instructions.map(
       (entry) => entry.$2.name,
     );
-    expect(
-      names.where((name) => RegExp(r'^[ab]LoadProperty[RSC]$').hasMatch(name)),
-      hasLength(1),
-    );
-    expect(
-      names.where((name) => RegExp(r'^[fg]LoadProperty[RSC]$').hasMatch(name)),
-      hasLength(1),
-    );
-    expect(
-      names.where((name) => RegExp(r'^eLoadProperty[RSC]$').hasMatch(name)),
-      hasLength(1),
-    );
+    expect(names.where((name) => name == 'loadFieldInt'), hasLength(1));
+    expect(names.where((name) => name == 'loadFieldDouble'), hasLength(1));
+    expect(names.where((name) => name == 'loadFieldBool'), hasLength(1));
   });
 
   test('field read reuse stops at alias writes and guest calls', () {
@@ -132,9 +123,9 @@ int main() {
     final names = program.typedProgram.instructions.map(
       (entry) => entry.$2.name,
     );
-    expect(names, contains(matches(r'^setProperty[RSC][AB]$')));
-    expect(names, contains(matches(r'^setProperty[RSC]F$')));
-    expect(names, contains(matches(r'^setProperty[RSC]E$')));
+    expect(names, contains('storeFieldInt'));
+    expect(names, contains('storeFieldDouble'));
+    expect(names, contains('storeFieldBool'));
   });
 
   test('native List writes keep shared index and value representations', () {
@@ -210,7 +201,7 @@ int main() {
     expect(
       opNames(
         program.typedProgram,
-      ).where((name) => name.contains('StringCodeUnit')).length,
+      ).where((name) => name == 'strCodeUnit').length,
       1,
     );
   });
@@ -282,7 +273,7 @@ int main() {
         checkBoth(program, expected);
         final names = opNames(program.typedProgram);
         expect(names, isNot(contains('callVirtual')), reason: operator);
-        expect(names.where((name) => name == 'Box'), isEmpty);
+        expect(names.where((name) => name == 'boxInt'), isEmpty);
       }
     },
   );
@@ -309,10 +300,7 @@ int main() {
         'int main() {var x=7; final before=x++; return before*10+x;}',
       );
       checkBoth(program, 78);
-      expect(
-        opNames(program.typedProgram).any((name) => name.endsWith('Increment')),
-        isTrue,
-      );
+      expect(opNames(program.typedProgram).contains('intAddImm'), isTrue);
     },
   );
 
@@ -324,10 +312,10 @@ int main() {
       );
       checkBoth(program, 1);
       final names = opNames(program.typedProgram);
-      expect(names.where((name) => name == 'ListLength').length, 2);
+      expect(names.where((name) => name == 'listLen').length, 2);
       // The element 9 escapes to add and must still be boxed. Lengths do not.
-      expect(names.where((name) => name == 'Box').length, 1);
-      expect(names, isNot(contains('From')));
+      expect(names.where((name) => name == 'boxInt').length, 1);
+      expect(names, isNot(contains('unboxInt')));
     },
   );
 

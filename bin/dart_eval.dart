@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:args/args.dart';
 import 'package:dart_eval/dart_eval.dart';
@@ -124,19 +123,23 @@ Future<void> main(List<String> args) async {
     }
     final evc = File(command.rest[0]).readAsBytesSync();
     final program = Program.read(evc.buffer).typedProgram;
-    final bytes = ByteData.sublistView(program.code);
     for (final (pc, instruction) in program.instructions) {
-      final escape = program.code[pc] == TypedOp.ext ? 1 : 0;
-      final immediateOffset = pc + 1 + escape;
+      final ins = program.code[pc];
+      final a = (ins >> 8) & 0xFF;
+      final b = (ins >> 16) & 0xFF;
+      final c = (ins >> 24) & 0xFF;
+      final bx = (ins >> 16) & 0xFFFF;
+      final end = pc + instruction.length;
       final operand = switch (instruction.immediate) {
-        TypedImmediate.none => '',
-        TypedImmediate.branch =>
-          ' ${bytes.getUint32(immediateOffset, Endian.little)}',
-        TypedImmediate.shortBranch =>
-          ' ${pc + instruction.length + escape + bytes.getInt16(immediateOffset, Endian.little)}',
-        TypedImmediate.integer =>
-          ' ${bytes.getInt16(immediateOffset, Endian.little)}',
-        _ => ' ${bytes.getUint16(immediateOffset, Endian.little)}',
+        TypedImmediate.branch => ' -> ${end + (ins >> 8)}',
+        TypedImmediate.shortBranch => ' r$a -> ${end + (ins >> 16)}',
+        TypedImmediate.tinyBranch => ' r$a r$b -> ${end + (ins >> 24)}',
+        TypedImmediate.integer when instruction.format == TypedFormat.abx =>
+          ' r$a #${ins >> 16}',
+        TypedImmediate.integer => ' r$a r$b #${ins >> 24}',
+        TypedImmediate.none => ' r$a r$b r$c',
+        _ when instruction.format == TypedFormat.abc => ' r$a r$b #$c',
+        _ => ' r$a #$bx',
       };
       print('$pc: ${instruction.name}$operand');
     }

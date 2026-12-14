@@ -14,7 +14,7 @@ import 'typed_exception.dart';
 /// Versioned little-endian bytecode payload embedded in a Program.
 abstract final class TypedCodec {
   static const magic = 0x54564544; // DEVT
-  static const version = 141;
+  static const version = 142;
 
   static ByteData write(TypedProgram program) {
     final objects = _writeObjects(program.objects);
@@ -23,13 +23,14 @@ abstract final class TypedCodec {
       for (final function in program.functions)
         utf8.encode(function.debugName ?? ''),
     ];
+    final codeByteLength = program.code.length * 4;
     final result = ByteData(
       76 +
           program.functions.fold<int>(
             0,
             (size, f) =>
                 size +
-                37 +
+                53 +
                 f.typeParameterOwners.length * 4 +
                 f.argumentKinds.length,
           ) +
@@ -38,7 +39,7 @@ abstract final class TypedCodec {
           program.doubles.length * 8 +
           objects.length +
           metadata.length +
-          program.code.length,
+          codeByteLength,
     );
     var offset = 0;
     void u32(int value) {
@@ -101,7 +102,9 @@ abstract final class TypedCodec {
     }
     result.buffer.asUint8List(offset, objects.length).setAll(0, objects);
     offset += objects.length;
-    result.buffer.asUint8List(offset).setAll(0, program.code);
+    for (final word in program.code) {
+      i32(word);
+    }
     return result;
   }
 
@@ -119,26 +122,26 @@ abstract final class TypedCodec {
 
     final formatMagic = u32();
     final formatVersion = u32();
-    if (formatMagic != magic ||
-        (formatVersion != version && formatVersion != 140)) {
+    if (formatMagic != magic || formatVersion != version) {
       throw const FormatException('Unsupported typed bytecode format');
     }
     final entry = u32();
     final functionCount = u32(), integerCount = u32(), doubleCount = u32();
-    final codeLength = u32();
+    final codeWordLength = u32();
     final objectCount = u32(), objectLength = u32();
     final classCount = u32(), callSiteCount = u32(), metadataLength = u32();
     final exportCount = u32(), externalCallCount = u32();
     final closureCount = u32(), closureCallCount = u32();
     final globalCount = u32();
     final exceptionRegionCount = u32(), completionJumpCount = u32();
+    final codeByteLength = codeWordLength * 4;
     final sectionsLength =
         integerCount * 8 +
         doubleCount * 8 +
         objectLength +
-        codeLength +
+        codeByteLength +
         metadataLength;
-    final minimumLength = 76 + functionCount * 37 + sectionsLength;
+    final minimumLength = 76 + functionCount * 53 + sectionsLength;
     if (functionCount == 0 ||
         functionCount > 65536 ||
         classCount > 65536 ||
@@ -155,10 +158,10 @@ abstract final class TypedCodec {
     }
     final functions = <TypedFunction>[];
     for (var i = 0; i < functionCount; i++) {
-      if (offset + 37 > input.lengthInBytes - sectionsLength) {
+      if (offset + 53 > input.lengthInBytes - sectionsLength) {
         throw const FormatException('Truncated typed function layout');
       }
-      final layout = List.generate(6, (_) => u32());
+      final layout = List.generate(10, (_) => u32());
       final ownerCount = u32();
       if (ownerCount > 65536 ||
           ownerCount * 4 > input.lengthInBytes - sectionsLength - offset - 9) {
@@ -196,11 +199,15 @@ abstract final class TypedCodec {
         TypedFunction(
           layout[0],
           debugName: name.isEmpty ? null : name,
-          intSpillCount: layout[1],
-          doubleSpillCount: layout[2],
-          boolSpillCount: layout[3],
-          objectSpillCount: layout[4],
-          objectOutgoingCount: layout[5],
+          intLocals: layout[1],
+          doubleLocals: layout[2],
+          objectLocals: layout[3],
+          intFrameSize: layout[4],
+          doubleFrameSize: layout[5],
+          objectFrameSize: layout[6],
+          extraIntSpills: layout[7],
+          extraDoubleSpills: layout[8],
+          extraObjectSpills: layout[9],
           argumentKinds: List.unmodifiable(kinds),
           typeParameterOwners: owners,
           resultKind: resultTag == 255
@@ -234,7 +241,7 @@ abstract final class TypedCodec {
       globalCount,
       exceptionRegionCount,
       completionJumpCount,
-      hasFieldSlotCount: formatVersion >= 141,
+      hasFieldSlotCount: true,
     );
     offset += metadataLength;
     final integers = List.generate(integerCount, (_) {
@@ -252,8 +259,13 @@ abstract final class TypedCodec {
       objectCount,
     );
     offset += objectLength;
+    final code = Int32List(codeWordLength);
+    for (var i = 0; i < codeWordLength; i++) {
+      code[i] = input.getInt32(offset, Endian.little);
+      offset += 4;
+    }
     return TypedProgram(
-      buffer.asUint8List(offset, codeLength),
+      code,
       integers: integers,
       doubles: doubles,
       objects: objects,

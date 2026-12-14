@@ -203,17 +203,7 @@ final class TypedSyncIterable extends IterableBase<Object?> {
 
   @override
   Iterator<Object?> get iterator {
-    final frame = TypedFrame(template.function)
-      ..environment = template.environment
-      ..typeEnvironmentReceiver = template.typeEnvironmentReceiver
-      ..typeArguments = template.typeArguments
-      ..lexicalTypeEnvironmentReceiver = template.lexicalTypeEnvironmentReceiver
-      ..lexicalTypeArguments = template.lexicalTypeArguments
-      ..lexicalTypeEnvironment = template.lexicalTypeEnvironment;
-    frame.intSpills.setAll(0, template.intSpills);
-    frame.doubleSpills.setAll(0, template.doubleSpills);
-    frame.boolSpills.setAll(0, template.boolSpills);
-    frame.objectSpills.setAll(0, template.objectSpills);
+    final frame = template.cloneSuspended();
     final iterator = TypedSyncIterator(this, frame, pc);
     frame.syncIterator = iterator;
     return iterator;

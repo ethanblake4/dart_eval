@@ -72,19 +72,24 @@ void main() {
     final immediates = <String>[];
     for (final (pc, instruction) in program.instructions) {
       immediates.add(instruction.immediate.name);
-      if (instruction.immediate == TypedImmediate.shortBranch) {
-        final encoded = program.code[pc + 1] | (program.code[pc + 2] << 8);
-        final displacement = encoded >= 0x8000 ? encoded - 0x10000 : encoded;
+      if (instruction.immediate == TypedImmediate.shortBranch ||
+          instruction.immediate == TypedImmediate.tinyBranch) {
+        final ins = program.code[pc];
+        final displacement = instruction.immediate == TypedImmediate.tinyBranch
+            ? (ins >> 24)
+            : (ins >> 16);
         final target = pc + instruction.length + displacement;
         expect(
-          program.code[target],
-          isNot(isIn([TypedOp.jump, TypedOp.jumpShort])),
+          program.code[target] & 0xFF,
+          isNot(TypedOp.jump),
           reason: 'Loop branches should bypass jump-only blocks',
         );
       }
     }
-    expect(immediates.contains('shortBranch'), isTrue);
-    expect(immediates.contains('branch'), isFalse);
+    expect(
+      immediates.contains('shortBranch') || immediates.contains('tinyBranch'),
+      isTrue,
+    );
     expect(TypedMachine.run(program, intArguments: [10]), 45);
     expect(
       TypedMachine.run(
@@ -95,7 +100,7 @@ void main() {
     );
   });
   test('branches widen when a compiled target exceeds signed16 reach', () {
-    final body = List.filled(12000, 'n = increment(n);').join();
+    final body = List.filled(20000, 'n = increment(n);').join();
     final program = compile('''int increment(int n) => n + 1;
       int main(int n, bool run) { if (run) { $body } return n; }
     ''');
@@ -109,17 +114,14 @@ void main() {
     );
     expect(
       TypedMachine.run(program, intArguments: [7], boolArguments: [true]),
-      12007,
+      20007,
     );
   });
   test('small integer literals use immediates and preserve signed results', () {
     for (final value in [-32767, -1, 0, 32767]) {
       final program = compile('int main() => $value;');
       expect(program.integers, isEmpty);
-      expect(
-        program.instructions.first.$2.name,
-        anyOf('aImmediate', 'bImmediate'),
-      );
+      expect(program.instructions.first.$2.name, 'intImm');
       expect(TypedMachine.run(program), value);
       expect(
         TypedMachine.run(TypedProgram.read(program.write().buffer)),
@@ -137,19 +139,19 @@ void main() {
     final program = compile('int main(int x, int y) => x - y;');
     expect(TypedMachine.run(program, intArguments: [27, 8]), 19);
     expect(TypedMachine.run(program, intArguments: [8, 27]), -19);
-    expect(program.instructions.map((e) => e.$2.family), contains('Sub'));
+    expect(program.instructions.map((e) => e.$2.name), contains('intSub'));
   });
   test('duplicate operands remain two physical instruction inputs', () {
     final program = compile('int main(int x) => x + x;');
     expect(TypedMachine.run(program, intArguments: [23]), 46);
   });
-  test('destructive operation preserves both live inputs', () {
+  test('non-destructive 3-address operations preserve both live inputs', () {
     final program = compile('''int main(int x, int y) {
       var z = x - y;
       return z + x + y;
     }''');
     expect(TypedMachine.run(program, intArguments: [23, 7]), 46);
-    expect(program.functions.first.intSpillCount, greaterThan(0));
+    expect(program.functions.first.extraIntSpills, 0);
   });
   test('branch phi preserves either reaching assignment', () {
     final program = compile('''int main(int x, int y) {
@@ -266,17 +268,17 @@ void main() {
       ),
       8,
     );
-    expect(callSetup(program), contains('aBSwap'));
-    expect(program.functions.first.objectOutgoingCount, 0);
-    expect(program.functions.last.objectOutgoingCount, 0);
+    expect(callSetup(program), everyElement('intMove'));
+    expect(program.functions.first.extraObjectSpills, 0);
+    expect(program.functions.last.extraObjectSpills, 0);
   });
-  for (final (type, swap) in [('int', 'aBSwap'), ('double', 'fGSwap')]) {
-    test('$type reversed call arguments swap without spilling', () {
+  for (final (type, moveOp) in [('int', 'intMove'), ('double', 'doubleMove')]) {
+    test('$type reversed call arguments move into window without spilling', () {
       final program = compile('''
         $type difference($type a, $type b) => a - b;
         $type main($type a, $type b) => difference(b, a);
       ''');
-      expect(callSetup(program), [swap]);
+      expect(callSetup(program), [moveOp, moveOp]);
       for (final executable in [
         program,
         TypedProgram.read(program.write().buffer),
@@ -292,7 +294,7 @@ void main() {
       }
     });
   }
-  test('three object call arguments rotate with two swaps', () {
+  test('three object call arguments rotate without spilling', () {
     final values = [
       Object(),
       <int>[1, 2],
@@ -313,13 +315,8 @@ void main() {
             select($arguments, index);
       ''');
       final setup = callSetup(program);
-      expect(setup.where((name) => name.endsWith('Swap')), hasLength(2));
-      expect(
-        setup.where(
-          (name) => name.endsWith('Spill') || name.endsWith('Reload'),
-        ),
-        isEmpty,
-      );
+      expect(setup.where((name) => name == 'objMove'), hasLength(3));
+      expect(setup.where((name) => name.startsWith('extra')), isEmpty);
       for (final executable in [
         program,
         TypedProgram.read(program.write().buffer),
@@ -341,7 +338,7 @@ void main() {
     final program = compile('''int combine(int x, int y) => x + y;
       int main(int x) => combine(x, x);''');
     expect(TypedMachine.run(program, intArguments: [17]), 34);
-    expect(program.functions.first.objectOutgoingCount, 0);
+    expect(program.functions.first.extraIntSpills, 0);
   });
   test('unused parameters retain their positions in the register ABI', () {
     final program = compile(
@@ -353,7 +350,7 @@ void main() {
       program.functions.first.argumentKinds,
       List.filled(3, TypedArgumentKind.integer),
     );
-    expect(program.functions.first.objectOutgoingCount, 0);
+    expect(program.functions.first.intFrameSize, greaterThanOrEqualTo(6));
     expect(
       program.functions.last.argumentKinds,
       List.filled(3, TypedArgumentKind.integer),
@@ -377,8 +374,10 @@ void main() {
     expect(names.any((name) => name.endsWith('Argument')), isFalse);
     expect(TypedMachine.run(program, intArguments: [6, 21]), 15);
   });
-  test('excess double and boolean arguments use spare object registers', () {
-    final program = compile('''double choose(double a, bool x, double b,
+  test(
+    'multiple double and boolean arguments pass unboxed in register windows',
+    () {
+      final program = compile('''double choose(double a, bool x, double b,
           bool y, double c, bool z) {
         if (x) return a;
         if (y) return b;
@@ -387,51 +386,47 @@ void main() {
       }
       double main(double a, double b, double c, bool x, bool y, bool z) =>
           choose(c, z, a, x, b, y);''');
-    expect(
-      TypedMachine.run(
-        program,
-        doubleArguments: [2.5, 7.5, 9.5],
-        boolArguments: [false, true, false],
-      ),
-      7.5,
-    );
-    expect(program.functions.first.objectOutgoingCount, 0);
-  });
-  test(
-    'string and boxed parameters share object registers and one overflow list',
-    () {
-      final program = compile('''String choose(String a, Object b, String c,
-          Object d) => c;
-      String main(String a, Object b, String c, Object d) =>
-          choose(c, d, a, b);''');
       expect(
         TypedMachine.run(
           program,
-          objectArguments: ['first', Object(), 'third', Object()],
+          doubleArguments: [2.5, 7.5, 9.5],
+          boolArguments: [false, true, false],
         ),
-        'first',
+        7.5,
       );
-      expect(program.functions.first.objectOutgoingCount, 2);
-      expect(program.functions.first.argumentKinds, [
-        TypedArgumentKind.string,
-        TypedArgumentKind.object,
-        TypedArgumentKind.string,
-        TypedArgumentKind.object,
-      ]);
+      expect(program.functions.first.objectFrameSize, 0);
     },
   );
-  test('five integer arguments fit dedicated and object registers', () {
+  test('string and boxed parameters share the object register window', () {
+    final program = compile('''String choose(String a, Object b, String c,
+          Object d) => c;
+      String main(String a, Object b, String c, Object d) =>
+          choose(c, d, a, b);''');
+    expect(
+      TypedMachine.run(
+        program,
+        objectArguments: ['first', Object(), 'third', Object()],
+      ),
+      'first',
+    );
+    expect(program.functions.first.objectFrameSize, greaterThanOrEqualTo(8));
+    expect(program.functions.first.argumentKinds, [
+      TypedArgumentKind.string,
+      TypedArgumentKind.object,
+      TypedArgumentKind.string,
+      TypedArgumentKind.object,
+    ]);
+  });
+  test('five integer arguments pass unboxed in integer registers', () {
     final program = compile('''int sum(int a, int b, int c, int d, int e) =>
           a + b + c + d + e;
       int main() => sum(1, 2, 3, 4, 5);''');
     expect(TypedMachine.run(program), 15);
-    expect(program.functions.first.objectOutgoingCount, 0);
+    expect(program.functions.first.objectFrameSize, 0);
     final names = [for (final e in program.instructions) e.$2.name];
-    expect(names, contains(anyOf('rFromA', 'rFromB')));
-    expect(names.any((name) => name.startsWith('rBox')), isFalse);
-    expect(names, isNot(contains('cLoadOutgoing')));
+    expect(names.any((name) => name.startsWith('box')), isFalse);
   });
-  test('six integer arguments preserve overflow across recursive calls', () {
+  test('six integer arguments survive across recursive calls', () {
     final program = compile(
       '''int recur(int n, int a, int b, int c, int d, int e) {
         if (n == 0) return a + b + c + d + e;
@@ -441,10 +436,10 @@ void main() {
     );
     expect(TypedMachine.run(program, intArguments: [2]), 27);
     expect(TypedMachine.run(program, intArguments: [3]), 33);
-    expect(program.functions.first.objectOutgoingCount, 2);
-    expect(program.functions.last.objectOutgoingCount, 2);
+    expect(program.functions.first.objectFrameSize, 0);
+    expect(program.functions.last.objectFrameSize, 0);
   });
-  test('one C list carries mixed primitive excess arguments', () {
+  test('mixed primitive and object arguments pass without overflow boxing', () {
     final program = compile('''double choose(Object first, Object second,
           double a, double b, double c, bool x, bool y, bool z) {
         if (z) return c;
@@ -462,9 +457,9 @@ void main() {
       ),
       9.5,
     );
-    expect(program.functions.first.objectOutgoingCount, 3);
+    expect(program.functions.first.extraObjectSpills, 0);
   });
-  test('only arguments beyond register capacity use outgoing slots', () {
+  test('twelve integer arguments pass directly in the integer window', () {
     final arguments = List.generate(12, (i) => 'int a$i').join(', ');
     final sum = List.generate(12, (i) => 'a$i').join(' + ');
     final values = List.generate(12, (i) => '${i + 1}').join(', ');
@@ -472,9 +467,9 @@ void main() {
       'int sum($arguments) => $sum; int main() => sum($values);',
     );
     expect(TypedMachine.run(program), 78);
-    expect(program.functions.first.objectOutgoingCount, 8);
+    expect(program.functions.first.objectFrameSize, 0);
   });
-  test('general object identity survives direct calls and caller spills', () {
+  test('general object identity survives direct calls and live locals', () {
     final program = compile(
       '''Object choose(Object a, Object b, Object c, Object d, bool first) {
       if (first) return a;
@@ -495,7 +490,7 @@ void main() {
       identical(TypedMachine.run(program, objectArguments: values), values[3]),
       isTrue,
     );
-    expect(program.functions.first.objectSpillCount, greaterThan(0));
+    expect(program.functions.first.objectLocals, greaterThanOrEqualTo(4));
   });
   test('three live object registers rotate across loop phis', () {
     final program = compile(

@@ -33,11 +33,7 @@ void main() {
     ];
     expect(
       names,
-      containsAll([
-        'eStringIsEmptyR',
-        'eStringIsNotEmptyR',
-        'eStringStartsWithRS',
-      ]),
+      containsAll(['strIsEmpty', 'strIsNotEmpty', 'strStartsWith']),
     );
     for (final runtime in [
       Runtime.ofProgram(program),

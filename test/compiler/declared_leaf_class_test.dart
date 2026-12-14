@@ -89,7 +89,7 @@ void main() {
       );
       expect(
         program.typedProgram.instructions.map((entry) => entry.$2.name),
-        contains(anyOf('setPropertyRF', 'setPropertySF', 'setPropertyCF')),
+        contains('storeFieldDouble'),
       );
       _expectProgramResult(program, 5.25);
     },
@@ -154,7 +154,7 @@ void main() {
     ''');
     expect(
       program.typedProgram.instructions.map((entry) => entry.$2.name),
-      contains('writeNamedLateFinalFieldRS'),
+      contains('writeNamedLateFinalField'),
     );
     _expectProgramResult(program, true);
   });

@@ -41,7 +41,7 @@ int main(int value) {
 ''');
         expect(
           program.typedProgram.instructions.where(
-            (entry) => entry.$2.name == 'rListIndexCA',
+            (entry) => entry.$2.name == 'listGet',
           ),
           hasLength(1),
         );
@@ -147,7 +147,7 @@ int main(int value) {
 ''');
     expect(
       program.typedProgram.instructions.where(
-        (entry) => entry.$2.name == 'rListIndexCA',
+        (entry) => entry.$2.name == 'listGet',
       ),
       hasLength(1),
     );

@@ -15,15 +15,22 @@ TypedProgram makeProgram(int defaultValue, {bool descriptors = true}) {
     positionalDefaults: [value],
   );
   return TypedProgram(
-    Uint8List.fromList([TypedOp.sReturn, TypedOp.rReturn]),
+    Int32List.fromList([
+      TypedOp.abc(TypedOp.objReturn, 1),
+      TypedOp.abc(TypedOp.objReturn, 0),
+    ]),
     functions: const [
       TypedFunction(
         0,
+        objectLocals: 2,
+        objectFrameSize: 2,
         argumentKinds: [TypedArgumentKind.object, TypedArgumentKind.object],
         resultKind: TypedArgumentKind.object,
       ),
       TypedFunction(
         1,
+        objectLocals: 1,
+        objectFrameSize: 1,
         argumentKinds: [TypedArgumentKind.object],
         resultKind: TypedArgumentKind.object,
       ),

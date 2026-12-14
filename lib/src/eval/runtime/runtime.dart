@@ -83,6 +83,13 @@ class Runtime {
   /// Evaluated frames live on the heap, so the host stack cannot enforce this.
   int maxCallDepth = 10000;
 
+  TypedMachineState? _typedMachineState;
+
+  /// Reusable flat typed stack and frame pool shared across top-level and
+  /// re-entrant host->guest invocations on this runtime.
+  TypedMachineState get typedMachineState =>
+      _typedMachineState ??= TypedMachineState();
+
   /// The reified result type during a bridge constructor invocation.
   /// Nested bridge calls restore their caller's context on return.
   int? bridgeConstructorTypeId;

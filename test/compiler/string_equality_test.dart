@@ -94,10 +94,7 @@ void main() {
   });
 
   test('non-nullable String parameters use native comparison bytecodes', () {
-    for (final (operator, opcode) in [
-      ('==', 'eStringEqRS'),
-      ('!=', 'eStringNeRS'),
-    ]) {
+    for (final (operator, opcode) in [('==', 'strEq'), ('!=', 'strNe')]) {
       final program = Compiler().compileTyped({
         'string_equality': {
           'main.dart':
@@ -108,8 +105,8 @@ void main() {
         for (final (_, instruction) in program.instructions) instruction.name,
       ];
       expect(names, contains(opcode));
-      expect(names, isNot(contains('rBoxString')));
-      expect(names, isNot(contains('eEqRS')));
+      expect(names, isNot(contains('boxString')));
+      expect(names, isNot(contains('dynamicEq')));
     }
   });
 }

@@ -42,10 +42,12 @@ void main() {
       ],
     );
     final typed = TypedProgram(
-      Uint8List.fromList([TypedOp.returnNull]),
+      Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
       functions: const [
         TypedFunction(
           0,
+          objectLocals: 1,
+          objectFrameSize: 1,
           argumentKinds: [TypedArgumentKind.object],
           resultKind: null,
         ),
@@ -84,7 +86,7 @@ void main() {
               candidate.typedProgram.exports.single,
               {'callback': callable},
               runtime: runtime,
-            ).r,
+            ).objectArgs[0],
             callable,
           ),
           isTrue,
@@ -111,7 +113,7 @@ void main() {
         );
         return TypedExportAdapter.bind(candidate.typedProgram, declaration, {
               'callback': callback,
-            }, runtime: runtime).r
+            }, runtime: runtime).objectArgs[0]
             as EvalFunction;
       }
 
@@ -252,10 +254,12 @@ void main() {
       ],
     );
     TypedProgram program(TypedExport declaration) => TypedProgram(
-      Uint8List.fromList([TypedOp.returnNull]),
+      Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
       functions: const [
         TypedFunction(
           0,
+          objectLocals: 1,
+          objectFrameSize: 1,
           argumentKinds: [TypedArgumentKind.object],
           resultKind: null,
         ),
@@ -265,19 +269,24 @@ void main() {
     final numeric = declaration(3);
     final compiled = program(numeric);
     final defaulted = TypedExportAdapter.bind(compiled, numeric, {});
-    expect((defaulted.r as $double).$value, 3.0);
+    expect((defaulted.objectArgs[0] as $double).$value, 3.0);
     expect(
-      TypedExportAdapter.bind(compiled, numeric, {'value': null}).r,
+      TypedExportAdapter.bind(compiled, numeric, {'value': null}).objectArgs[0],
       isNull,
     );
     expect(
-      (TypedExportAdapter.bind(compiled, numeric, {'value': $int(4)}).r
+      (TypedExportAdapter.bind(compiled, numeric, {
+                'value': $int(4),
+              }).objectArgs[0]
               as $double)
           .$value,
       4.0,
     );
     final nullable = declaration(null);
-    expect(TypedExportAdapter.bind(program(nullable), nullable, {}).r, isNull);
+    expect(
+      TypedExportAdapter.bind(program(nullable), nullable, {}).objectArgs[0],
+      isNull,
+    );
     final invalid = declaration('bad');
     expect(
       () => TypedExportAdapter.bind(program(invalid), invalid, {}),
@@ -311,10 +320,14 @@ void main() {
         ],
       );
       final program = TypedProgram(
-        Uint8List.fromList([TypedOp.returnNull]),
+        Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
         functions: const [
           TypedFunction(
             0,
+            intLocals: 1,
+            objectLocals: 1,
+            intFrameSize: 1,
+            objectFrameSize: 1,
             argumentKinds: [
               TypedArgumentKind.integer,
               TypedArgumentKind.object,
@@ -327,14 +340,14 @@ void main() {
       final defaulted = TypedExportAdapter.bind(program, declaration, {
         'count': 4,
       });
-      expect(defaulted.a, 4);
-      expect((defaulted.r as $String).$value, 'default');
+      expect(defaulted.intArgs[0], 4);
+      expect((defaulted.objectArgs[0] as $String).$value, 'default');
       final explicitNull = TypedExportAdapter.bind(program, declaration, {
         'label': null,
         'count': $int(5),
       });
-      expect(explicitNull.a, 5);
-      expect(explicitNull.r, isNull);
+      expect(explicitNull.intArgs[0], 5);
+      expect(explicitNull.objectArgs[0], isNull);
       expect(
         () => TypedExportAdapter.bind(program, declaration, {}),
         throwsArgumentError,
@@ -357,64 +370,61 @@ void main() {
     },
   );
 
-  test(
-    'source-order binding fills all register banks and one overflow list',
-    () {
-      final declaration = TypedExport(
-        'package:test/main.dart',
-        'main',
-        0,
-        parameters: [
-          parameter('a', 'int'),
-          parameter('b', 'int'),
-          parameter('third', 'int'),
-          parameter('text', 'String'),
-          parameter('flag', 'bool'),
-          parameter('other', 'bool'),
-          parameter('value', 'Object'),
-          parameter('tail', 'String', nullable: true),
-        ],
-      );
-      final program = TypedProgram(
-        Uint8List.fromList([TypedOp.returnNull]),
-        functions: const [
-          TypedFunction(
-            0,
-            argumentKinds: [
-              TypedArgumentKind.integer,
-              TypedArgumentKind.integer,
-              TypedArgumentKind.integer,
-              TypedArgumentKind.string,
-              TypedArgumentKind.boolean,
-              TypedArgumentKind.boolean,
-              TypedArgumentKind.object,
-              TypedArgumentKind.object,
-            ],
-            resultKind: null,
-          ),
-        ],
-        exports: [declaration],
-      );
-      final entry = TypedExportAdapter.bind(program, declaration, {
-        'tail': null,
-        'value': 42,
-        'other': false,
-        'flag': true,
-        'text': 'text',
-        'third': 3,
-        'b': 2,
-        'a': 1,
-      });
-      expect(
-        [entry.a, entry.b, entry.r, entry.s, entry.e],
-        [1, 2, 3, 'text', true],
-      );
-      final overflow = entry.c as List<Object?>;
-      expect(overflow.first, false);
-      expect((overflow[1] as $int).$value, 42);
-      expect(overflow.last, isNull);
-    },
-  );
+  test('source-order binding fills all three typed register banks', () {
+    final declaration = TypedExport(
+      'package:test/main.dart',
+      'main',
+      0,
+      parameters: [
+        parameter('a', 'int'),
+        parameter('b', 'int'),
+        parameter('third', 'int'),
+        parameter('text', 'String'),
+        parameter('flag', 'bool'),
+        parameter('other', 'bool'),
+        parameter('value', 'Object'),
+        parameter('tail', 'String', nullable: true),
+      ],
+    );
+    final program = TypedProgram(
+      Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
+      functions: const [
+        TypedFunction(
+          0,
+          intLocals: 5,
+          objectLocals: 3,
+          intFrameSize: 5,
+          objectFrameSize: 3,
+          argumentKinds: [
+            TypedArgumentKind.integer,
+            TypedArgumentKind.integer,
+            TypedArgumentKind.integer,
+            TypedArgumentKind.string,
+            TypedArgumentKind.boolean,
+            TypedArgumentKind.boolean,
+            TypedArgumentKind.object,
+            TypedArgumentKind.object,
+          ],
+          resultKind: null,
+        ),
+      ],
+      exports: [declaration],
+    );
+    final entry = TypedExportAdapter.bind(program, declaration, {
+      'tail': null,
+      'value': 42,
+      'other': false,
+      'flag': true,
+      'text': 'text',
+      'third': 3,
+      'b': 2,
+      'a': 1,
+    });
+    expect(entry.intArgs, [1, 2, 3, 1, 0]);
+    expect(entry.objectArgs[0], 'text');
+    expect((entry.objectArgs[1] as $int).$value, 42);
+    expect(entry.objectArgs[2], isNull);
+  });
 
   test(
     'raw host collection inputs retain aliases and bidirectional mutation',

@@ -29,78 +29,51 @@ void main() {
       expect(runtime.executeLib(_library, 'main'), 290, reason: kind);
     }
   });
-  test('alternating child frames clear storage and reuse by callee', () {
+  test('depth-pooled frames clear metadata and detach cleanly for async', () {
     const small = TypedFunction(
       0,
-      intSpillCount: 1,
-      objectSpillCount: 1,
-      objectOutgoingCount: 1,
+      intLocals: 1,
+      objectLocals: 1,
+      intFrameSize: 2,
+      objectFrameSize: 2,
     );
     const large = TypedFunction(
       1,
-      intSpillCount: 4,
-      doubleSpillCount: 3,
-      boolSpillCount: 2,
-      objectSpillCount: 5,
-      objectOutgoingCount: 6,
+      intLocals: 6,
+      doubleLocals: 3,
+      objectLocals: 5,
+      intFrameSize: 10,
+      doubleFrameSize: 5,
+      objectFrameSize: 11,
+      extraIntSpills: 2,
+      extraObjectSpills: 1,
     );
-    final root = TypedFrame(small);
-    final child = root.enter(small, 10);
-    final smallInts = child.intSpills;
+    final state = TypedMachineState();
+    final frame = state.frames[0];
+    frame.attach(state, 0);
+    frame.function = small;
+    frame.returnPc = 10;
+    frame.flags = TypedFrame.flagHasTypeEnv;
+    frame.clearMeta();
+    expect(frame.asyncState, isNull);
+    expect(frame.exceptions, isNull);
+    expect(frame.flags, 0);
+
+    frame.function = large;
+    frame.ensureExtraSpills(large);
+    expect(frame.extraIntSpills!.length, greaterThanOrEqualTo(2));
+    expect(frame.extraObjectSpills!.length, greaterThanOrEqualTo(1));
     final retained = Object();
-    child.objectSpills[0] = retained;
-    child.objectOutgoing[0] = retained;
+    frame.extraObjectSpills![0] = retained;
+    frame.clearMeta();
+    expect(frame.extraObjectSpills, everyElement(isNull));
 
-    expect(child.leave(), same(root));
-    expect(child.returnPc, -1);
-    expect(child.asyncState, isNull);
-    expect(child.exceptions, isNull);
-    expect(child.objectSpills, everyElement(isNull));
-    expect(child.objectOutgoing, everyElement(isNull));
-
-    final grown = root.enter(large, 20);
-    expect(grown, isNot(same(child)));
-    expect(grown.function, same(large));
-    expect(grown.intSpills.length, greaterThanOrEqualTo(4));
-    expect(grown.doubleSpills.length, greaterThanOrEqualTo(3));
-    expect(grown.boolSpills.length, greaterThanOrEqualTo(2));
-    expect(grown.objectSpills.length, greaterThanOrEqualTo(5));
-    expect(grown.objectOutgoing.length, greaterThanOrEqualTo(6));
-    expect(grown.objectSpills, everyElement(isNull));
-    expect(grown.objectOutgoing, everyElement(isNull));
-
-    final ints = grown.intSpills;
-    final doubles = grown.doubleSpills;
-    final booleans = grown.boolSpills;
-    final objects = grown.objectSpills;
-    final outgoing = grown.objectOutgoing;
-    grown.objectSpills.last = retained;
-    grown.objectOutgoing.last = retained;
-    grown.leave();
-
-    final shrunk = root.enter(small, 30);
-    expect(shrunk, same(child));
-    expect(shrunk.function, same(small));
-    expect(shrunk.intSpills, same(smallInts));
-    expect(shrunk.objectSpills, everyElement(isNull));
-    expect(shrunk.objectOutgoing, everyElement(isNull));
-    shrunk.leave();
-
-    final suspended = root.enter(large, 40);
-    expect(suspended, same(grown));
-    expect(suspended.intSpills, same(ints));
-    expect(suspended.doubleSpills, same(doubles));
-    expect(suspended.boolSpills, same(booleans));
-    expect(suspended.objectSpills, same(objects));
-    expect(suspended.objectOutgoing, same(outgoing));
-    expect(suspended.objectSpills, everyElement(isNull));
-    expect(suspended.objectOutgoing, everyElement(isNull));
-    suspended.detachAsync();
-    expect(suspended.parent, isNull);
-    expect(suspended.returnPc, -1);
-    final replacement = root.enter(small, 50);
-    expect(replacement, isNot(same(suspended)));
-    expect(replacement.parent, same(root));
+    frame.detachAsync();
+    expect(state.frames[0], isNot(same(frame)));
+    expect(frame.returnPc, -1);
+    expect(frame.savedI, isNotNull);
+    expect(frame.savedD, isNotNull);
+    expect(frame.savedO, isNotNull);
   });
 
   test('alternating callees preserve large spills and outgoing overflow', () {

@@ -17,7 +17,7 @@ void main() {
       for (final (_, instruction) in program.typedProgram.instructions)
         instruction.name,
     ];
-    expect(names, contains('eIsGroundTypeR'));
+    expect(names, contains('isGroundType'));
     for (final runtime in [
       Runtime.ofProgram(program),
       Runtime(program.write().buffer),
@@ -67,7 +67,7 @@ void main() {
       for (final (_, instruction) in program.typedProgram.instructions)
         instruction.name,
     ];
-    expect(names, contains('eIsTypeR'));
+    expect(names, contains('isType'));
     for (final runtime in [
       Runtime.ofProgram(program),
       Runtime(program.write().buffer),

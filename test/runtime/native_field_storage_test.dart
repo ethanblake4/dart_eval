@@ -48,15 +48,7 @@ void main() {
     ''');
       expect(
         program.typedProgram.instructions.map((entry) => entry.$2.name),
-        contains(
-          anyOf(
-            'setPropertyRA',
-            'setPropertySA',
-            'setPropertySB',
-            'setPropertyCA',
-            'setPropertyCB',
-          ),
-        ),
+        contains('storeFieldInt'),
       );
       _expectProgramResult(program, true);
     },
@@ -128,15 +120,7 @@ void main() {
     );
     expect(
       program.typedProgram.instructions.map((entry) => entry.$2.name),
-      contains(
-        anyOf(
-          'setPropertyRS',
-          'setPropertySS',
-          'setPropertySC',
-          'setPropertyCS',
-          'setPropertyCC',
-        ),
-      ),
+      contains(anyOf('storeFieldObj', 'storeFieldStr')),
     );
     _expectProgramResult(program, true);
   });

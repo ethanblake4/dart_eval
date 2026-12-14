@@ -12,6 +12,98 @@ import 'typed_program.dart';
 
 /// Resolve members outside the arithmetic loop without moving their arguments.
 abstract final class TypedDispatch {
+  /// Resolve directly against an argument slice on [oStack] where
+  /// `oStack[argBase]` is the receiver and `oStack[argBase + 1 ..]` are args.
+  @pragma('vm:never-inline')
+  static TypedMember? resolveSlice(
+    TypedProgram program,
+    List<Object?> oStack,
+    int argBase,
+    int siteIndex, [
+    Runtime? runtime,
+  ]) {
+    Object? receiver = oStack[argBase];
+    if (receiver is! TypedInstance) {
+      if (receiver is! $Bridge) return null;
+      receiver = Runtime.bridgeData[receiver]?.subclass;
+    }
+    if (receiver is! TypedInstance ||
+        !identical(receiver.program, program) ||
+        (receiver.runtime != null && !identical(receiver.runtime, runtime))) {
+      return null;
+    }
+    final site = program.callSites[siteIndex];
+    final member = receiver.resolve(
+      site.kind,
+      site.name,
+      callerLibrary: site.callerLibrary,
+    );
+    if (member == null || !identical(member.receiver.program, program)) {
+      return null;
+    }
+    final function = member.function;
+    if (site.typeArguments.isNotEmpty ||
+        site.namedNames.isNotEmpty ||
+        site.positionalCount != site.argumentCount ||
+        function.argumentKinds.length != site.argumentCount + 1) {
+      return null;
+    }
+    if (site.argumentCount != 0 &&
+        !member.acceptsArgumentTypes(site.argumentTypes)) {
+      member.checkExactArgumentsSlice(
+        oStack,
+        argBase + 1,
+        site.argumentCount,
+        runtime,
+      );
+    }
+    if (function.resultKind != TypedArgumentKind.object &&
+        function.resultKind != null) {
+      return null;
+    }
+    return member;
+  }
+
+  /// Invoke the fallback dynamic-dispatch path using a contiguous slice on
+  /// [oStack] (`oStack[argBase]` = receiver, `oStack[argBase + 1 ..]` = args)
+  /// and clearing the slice before returning.
+  @pragma('vm:never-inline')
+  static Object? invokeSlice(
+    TypedProgram program,
+    Runtime? runtime,
+    List<Object?> oStack,
+    int argBase,
+    int siteIndex, [
+    List<int>? resolvedTypeArguments,
+  ]) {
+    final site = program.callSites[siteIndex];
+    final count = site.argumentCount;
+    final receiver = oStack[argBase];
+    final Object? first = count > 0 ? oStack[argBase + 1] : null;
+    final Object? rest = count < 2
+        ? null
+        : count == 2
+        ? oStack[argBase + 2]
+        : List<Object?>.generate(
+            count - 1,
+            (i) => oStack[argBase + 2 + i],
+            growable: false,
+          );
+    final end = argBase + count + 1;
+    for (var i = argBase; i < end; i++) {
+      oStack[i] = null;
+    }
+    return invoke(
+      program,
+      runtime,
+      receiver,
+      first,
+      rest,
+      siteIndex,
+      resolvedTypeArguments,
+    );
+  }
+
   @pragma('vm:never-inline')
   static TypedMember? resolve(
     TypedProgram program,

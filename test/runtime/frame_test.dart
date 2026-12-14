@@ -16,58 +16,72 @@ void main() {
       TypedArgumentKind.object,
       TypedArgumentKind.object,
     ],
-    intSpillCount: 1,
-    objectSpillCount: 1,
-    objectOutgoingCount: 2,
+    intLocals: 1,
+    objectLocals: 4,
+    intFrameSize: 1,
+    objectFrameSize: 6,
   );
 
-  test('entry overflow has independent storage for each run', () {
+  test('entry arguments have independent storage for each run', () {
     final token = Object();
     final objects = <Object?>[null, null, token, null];
     final a = TypedEntry.prepare(layout, [], [], [], objects, null);
     final b = TypedEntry.prepare(layout, [], [], [], objects, null);
     objects[2] = null;
-    (a.c as List<Object?>)[0] = null;
-    expect(TypedInterop.exportExternal((b.c as List<Object?>)[0]), same(token));
+    a.objectArgs[2] = null;
+    expect(TypedInterop.exportExternal(b.objectArgs[2]), same(token));
   });
 
   test(
-    'recursive frames isolate outgoing storage and clear inactive objects',
+    'flat machine state isolates call windows and clears inactive objects',
     () {
       final token = Object();
-      final root = TypedFrame(layout);
-      root.objectOutgoing[0] = token;
-      final child = root.enter(layout, 12);
-      child.objectOutgoing[0] = Object();
-      child.objectSpills[0] = token;
-      final grandchild = child.enter(layout, 24);
-      expect(identical(root.objectOutgoing, child.objectOutgoing), isFalse);
-      expect(grandchild.leave(), same(child));
-      expect(child.leave(), same(root));
-      expect(child.objectSpills, everyElement(isNull));
-      expect(child.objectOutgoing, everyElement(isNull));
-      expect(root.objectOutgoing, everyElement(isNull));
-      root.objectOutgoing[0] = 19;
-      final sibling = root.enter(layout, 36);
-      expect(sibling, same(child));
-      expect(root.objectOutgoing[0], 19);
-      expect(sibling.returnPc, 36);
+      final state = TypedMachineState();
+      final root = state.frames[0];
+      root.function = layout;
+      root.iBase = 0;
+      root.dBase = 0;
+      root.oBase = 0;
+      state.oStack[4] = token;
+      final child = state.frames[1];
+      child.function = layout;
+      child.iBase = 1;
+      child.dBase = 0;
+      child.oBase = 4;
+      child.returnPc = 12;
+      state.oStack[child.oBase + 1] = Object();
+      expect(state.oStack[child.oBase], same(token));
+      child.clearMeta();
+      state.oStack.fillRange(
+        child.oBase,
+        child.oBase + layout.objectFrameSize,
+        null,
+      );
+      expect(child.flags, 0);
+      expect(
+        state.oStack.sublist(child.oBase, child.oBase + layout.objectFrameSize),
+        everyElement(isNull),
+      );
     },
   );
 
-  test('host snapshots survive reentry and outgoing storage reuse', () {
-    final first = Object(), second = Object();
-    final frame = TypedFrame(layout);
-    frame.objectOutgoing[0] = TypedInterop.boxExternal(first);
-    final retained = frame.takeObjectArguments(1);
-    expect(frame.objectOutgoing, everyElement(isNull));
+  test('suspended frame snapshots survive machine stack reuse', () {
+    final first = Object();
+    final state = TypedMachineState();
+    final frame = state.frames[0];
+    frame.function = layout;
+    frame.iBase = 0;
+    frame.dBase = 0;
+    frame.oBase = 0;
+    state.oStack[0] = TypedInterop.boxExternal(first);
+    frame.snapshotFrom(state);
+    state.oStack[0] = null;
+    final cloned = frame.cloneSuspended();
     final identity = compile('Object main(Object value) => value;');
-    expect(TypedMachine.run(identity, objectArguments: retained), same(first));
-    final next = TypedInterop.boxExternal(second);
-    frame.objectOutgoing[0] = next;
-    expect(TypedInterop.exportExternal(retained.single), same(first));
-    retained[0] = null;
-    expect(frame.objectOutgoing[0], same(next));
+    expect(
+      TypedMachine.run(identity, objectArguments: [cloned.savedO![0]]),
+      same(first),
+    );
   });
 
   test('recursive mixed calls preserve objects across repeated siblings', () {

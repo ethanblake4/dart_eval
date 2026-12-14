@@ -143,7 +143,11 @@ void main() {
 
   test('append opcode validates exact member shape', () {
     TypedProgram candidate(TypedCallSite site) => TypedProgram(
-      Uint8List.fromList([TypedOp.callAppend, 0, 0, TypedOp.rReturn]),
+      Int32List.fromList([
+        TypedOp.abx(TypedOp.callAppend, 0, 0),
+        TypedOp.abc(TypedOp.objReturn, 0),
+      ]),
+      functions: const [TypedFunction(0, objectLocals: 1, objectFrameSize: 4)],
       callSites: [site],
     );
     final valid = candidate(const TypedCallSite('add', argumentCount: 1));
