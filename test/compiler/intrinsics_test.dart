@@ -59,7 +59,8 @@ void main() {
         return values.length;
       }
     """);
-    expect(opNames(mixed), contains('callVirtual'));
+    expect(opNames(mixed), contains('callLengthInt'));
+    expect(opNames(mixed), isNot(contains('listLen')));
     final runtime = Runtime.ofProgram(
       Compiler().compile({
         'typed': {'main.dart': 'void main() {}'},

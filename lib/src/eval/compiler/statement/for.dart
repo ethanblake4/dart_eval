@@ -20,6 +20,8 @@ import 'package:dart_eval/src/eval/ir/async.dart';
 import 'package:dart_eval/src/eval/ir/bridge.dart';
 import 'package:dart_eval/src/eval/ir/collection.dart';
 import 'package:dart_eval/src/eval/ir/memory.dart';
+import 'package:dart_eval/src/eval/ir/primitives.dart' show Unbox;
+import 'package:dart_eval/src/eval/ir/representation.dart';
 import '../values/value_rep.dart';
 import '../variable/binding.dart';
 import '../macros/branch.dart';
@@ -492,9 +494,21 @@ StatementInfo _compileIndexForEach(
   List<AstNode> assignedNamesScan = const [],
 }) {
   final intType = CoreTypes.int.ref(ctx);
-  final unboxed = iterable.unboxIfNeeded(ctx, false);
+  final iterableRep = unboxedRepOf(iterable.type);
+  final unboxed = iterable.boxed
+      ? Variable.ssa(
+          ctx,
+          Unbox(
+            ctx.svar('for_each_raw'),
+            iterable.ssa,
+            MachineRepresentation.object,
+          ),
+          iterable.type,
+          rep: iterableRep,
+        )
+      : iterable.unboxIfNeeded(ctx, false);
   // A set's elements aren't indexable — pump a materialized list instead.
-  final elements = unboxedRepOf(iterable.type) == ValueRep.nativeSet
+  final elements = iterableRep == ValueRep.nativeSet
       ? Variable.ssa(
           ctx,
           SetToList(ctx.svar('for_each_set'), unboxed.ssa),

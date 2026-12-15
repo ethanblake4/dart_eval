@@ -245,12 +245,14 @@ final class LoadPropertyDynamic extends Operation {
   final SSA object;
   final String name;
   final int callerLibrary;
+  final MachineRepresentation resultRep;
 
   LoadPropertyDynamic(
     this.target,
     this.object,
     this.name, {
     this.callerLibrary = -1,
+    this.resultRep = MachineRepresentation.object,
   });
 
   @override
@@ -268,10 +270,12 @@ final class LoadPropertyDynamic extends Operation {
       target == other.target &&
       object == other.object &&
       name == other.name &&
-      callerLibrary == other.callerLibrary;
+      callerLibrary == other.callerLibrary &&
+      resultRep == other.resultRep;
 
   @override
-  int get hashCode => target.hashCode ^ object.hashCode ^ name.hashCode;
+  int get hashCode =>
+      target.hashCode ^ object.hashCode ^ name.hashCode ^ resultRep.hashCode;
 
   @override
   Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) {
@@ -280,6 +284,7 @@ final class LoadPropertyDynamic extends Operation {
       readsFrom?.first ?? object,
       name,
       callerLibrary: callerLibrary,
+      resultRep: resultRep,
     );
   }
 }
@@ -416,6 +421,7 @@ enum UnboxedCallKind {
   indexSetStr,
   bufWriteStr,
   bufWriteCharCode,
+  toStringStr,
 }
 
 final class InvokeDynamic extends Operation {
@@ -550,6 +556,29 @@ final class InternConst extends Operation {
 
 /// `StringBuffer.write`: appends the reified `toString` of the object-bank
 /// value to the buffer's native backing store.
+/// Allocates a fresh empty `StringBuffer` wrapped in `$StringBuffer`.
+final class BufferNew extends Operation {
+  final SSA target;
+
+  BufferNew(this.target);
+
+  @override
+  SSA get writesTo => target;
+
+  @override
+  String toString() => '$target = bufnew';
+
+  @override
+  bool operator ==(Object other) => other is BufferNew && target == other.target;
+
+  @override
+  int get hashCode => target.hashCode;
+
+  @override
+  Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) =>
+      BufferNew(writesTo ?? target);
+}
+
 final class BufferWrite extends Operation {
   final SSA buffer;
   final SSA value;

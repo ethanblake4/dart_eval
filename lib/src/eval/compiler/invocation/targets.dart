@@ -362,36 +362,43 @@ final class ConstructorCall extends CallTarget {
     }
     var result = ctx.svar('instance');
     if (externalIndex != null) {
-      var arguments = call.vector();
       if (staticType.isSpec(CoreTypes.stringBuffer) &&
           name.isEmpty &&
-          call.positional.isNotEmpty) {
-        final value = call.positional.first;
-        final prepared = prepareStringBufferValue(ctx, value);
-        if (!identical(prepared, value)) {
-          arguments = [...arguments];
-          arguments[0] = prepared.boxIfNeeded(ctx).ssa;
-        }
-      }
-      if (classBridge is BridgeClassDef) {
-        final subclass = BuiltinValue().push(ctx);
-        ctx.pushOp(
-          BridgeInstantiate(
-            result,
-            externalIndex!,
-            subclass.ssa,
-            arguments,
-            // The attached type carries the invocation's generic arguments for
-            // wrappers and native superclass bridges alike.
-            runtimeTypeId: ctx.runtimeTypes.idOf(
-              instantiatedType is InterfaceTypeRef
-                  ? instantiatedType
-                  : staticType,
-            ),
-          ),
-        );
+          call.positional.isEmpty &&
+          call.named.isEmpty) {
+        ctx.pushOp(BufferNew(result));
       } else {
-        ctx.pushOp(InvokeExternal(result, externalIndex!, arguments));
+        var arguments = call.vector();
+        if (staticType.isSpec(CoreTypes.stringBuffer) &&
+            name.isEmpty &&
+            call.positional.isNotEmpty) {
+          final value = call.positional.first;
+          final prepared = prepareStringBufferValue(ctx, value);
+          if (!identical(prepared, value)) {
+            arguments = [...arguments];
+            arguments[0] = prepared.boxIfNeeded(ctx).ssa;
+          }
+        }
+        if (classBridge is BridgeClassDef) {
+          final subclass = BuiltinValue().push(ctx);
+          ctx.pushOp(
+            BridgeInstantiate(
+              result,
+              externalIndex!,
+              subclass.ssa,
+              arguments,
+              // The attached type carries the invocation's generic arguments for
+              // wrappers and native superclass bridges alike.
+              runtimeTypeId: ctx.runtimeTypes.idOf(
+                instantiatedType is InterfaceTypeRef
+                    ? instantiatedType
+                    : staticType,
+              ),
+            ),
+          );
+        } else {
+          ctx.pushOp(InvokeExternal(result, externalIndex!, arguments));
+        }
       }
     } else {
       final callArguments = <SSA>[

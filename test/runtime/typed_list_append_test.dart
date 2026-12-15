@@ -145,6 +145,7 @@ void main() {
     TypedProgram candidate(TypedCallSite site) => TypedProgram(
       Int32List.fromList([
         TypedOp.abx(TypedOp.callAppend, 0, 0),
+        0,
         TypedOp.abc(TypedOp.objReturn, 0),
       ]),
       functions: const [TypedFunction(0, objectLocals: 1, objectFrameSize: 4)],

@@ -346,24 +346,56 @@ class _LoweringSession {
       objects_ir.UnboxedCallKind.bufWriteStr => TypedOp.callBufWriteStr,
       objects_ir.UnboxedCallKind.bufWriteCharCode =>
         TypedOp.callBufWriteCharCode,
+      objects_ir.UnboxedCallKind.toStringStr => TypedOp.callToStringStr,
       objects_ir.UnboxedCallKind.none =>
-        b._callSites[siteIndex].isIndexRead
+        op is objects_ir.LoadPropertyDynamic &&
+                op.resultRep != MachineRepresentation.object
+            ? (op.name == 'isEmpty'
+                  ? TypedOp.callIsEmpty
+                  : op.name == 'isNotEmpty'
+                  ? TypedOp.callIsNotEmpty
+                  : TypedOp.callLengthInt)
+            : b._callSites[siteIndex].isIndexRead
             ? TypedOp.callIndex
             : b._callSites[siteIndex].isListAppend
             ? TypedOp.callAppend
             : TypedOp.callVirtual,
     };
-    if (unboxedKind == objects_ir.UnboxedCallKind.indexInt ||
-        unboxedKind == objects_ir.UnboxedCallKind.bufWriteCharCode) {
+    if (opcode == TypedOp.callToStringStr ||
+        opcode == TypedOp.callIsEmpty ||
+        opcode == TypedOp.callIsNotEmpty ||
+        opcode == TypedOp.callLengthInt) {
       out.add(
         _RegOp(
           opcode,
           dst: op.writesTo == null ? null : value(op.writesTo!),
           imm: siteIndex,
-          callArgsObj: [value(receiver)],
-          callArgsInt: [value(arguments.single)],
+          src: [value(receiver)],
+        ),
+      );
+    } else if (opcode == TypedOp.callIndex ||
+        opcode == TypedOp.callIndexInt ||
+        opcode == TypedOp.callIndexStr ||
+        opcode == TypedOp.callBufWriteStr ||
+        opcode == TypedOp.callBufWriteCharCode ||
+        opcode == TypedOp.callAppend) {
+      out.add(
+        _RegOp(
+          opcode,
+          dst: op.writesTo == null ? null : value(op.writesTo!),
+          imm: siteIndex,
+          src: [value(receiver), value(arguments.single)],
           outObjCount: 2,
-          outIntCount: 1,
+        ),
+      );
+    } else if (opcode == TypedOp.callIndexSetStr) {
+      out.add(
+        _RegOp(
+          opcode,
+          dst: op.writesTo == null ? null : value(op.writesTo!),
+          imm: siteIndex,
+          src: [value(receiver), value(arguments[0]), value(arguments[1])],
+          outObjCount: 3,
         ),
       );
     } else {
@@ -371,15 +403,29 @@ class _LoweringSession {
         value(receiver),
         for (final arg in arguments) value(arg),
       ];
-      out.add(
-        _RegOp(
-          opcode,
-          dst: op.writesTo == null ? null : value(op.writesTo!),
-          imm: siteIndex,
-          callArgsObj: objArgs,
-          outObjCount: objArgs.length,
-        ),
-      );
+      if (opcode == TypedOp.callVirtual &&
+          objArgs.isNotEmpty &&
+          objArgs.length <= 3) {
+        out.add(
+          _RegOp(
+            TypedOp.callVirtualObj,
+            dst: op.writesTo == null ? null : value(op.writesTo!),
+            imm: siteIndex,
+            src: objArgs,
+            outObjCount: objArgs.length,
+          ),
+        );
+      } else {
+        out.add(
+          _RegOp(
+            opcode,
+            dst: op.writesTo == null ? null : value(op.writesTo!),
+            imm: siteIndex,
+            callArgsObj: objArgs,
+            outObjCount: objArgs.length,
+          ),
+        );
+      }
     }
   }
 
@@ -828,15 +874,27 @@ class _LoweringSession {
               op.trusted && op.positional.length == 1 && names.isEmpty
               ? 3
               : objArgs.length;
-          lowered.add(
-            _RegOp(
-              TypedOp.callClosure,
-              dst: value(op.result),
-              imm: site,
-              callArgsObj: objArgs,
-              outObjCount: outCount,
-            ),
-          );
+          if (objArgs.isNotEmpty && objArgs.length <= 3) {
+            lowered.add(
+              _RegOp(
+                TypedOp.callClosureObj,
+                dst: value(op.result),
+                imm: site,
+                src: objArgs,
+                outObjCount: outCount,
+              ),
+            );
+          } else {
+            lowered.add(
+              _RegOp(
+                TypedOp.callClosure,
+                dst: value(op.result),
+                imm: site,
+                callArgsObj: objArgs,
+                outObjCount: outCount,
+              ),
+            );
+          }
           continue;
         }
         if (op is flow.Call) {
@@ -876,19 +934,35 @@ class _LoweringSession {
               op.typeEnvironmentReceiver == null && op.typeArguments.isEmpty
               ? TypedOp.callPlain
               : TypedOp.call;
-          lowered.add(
-            _RegOp(
-              callOp,
-              dst: op.writesTo == null ? null : value(op.writesTo!),
-              imm: functionIndices[callee]!,
-              callArgsInt: iArgs,
-              callArgsDouble: dArgs,
-              callArgsObj: oArgs,
-              outIntCount: iArgs.length,
-              outDoubleCount: dArgs.length,
-              outObjCount: oArgs.length,
-            ),
-          );
+          if (callOp == TypedOp.callPlain &&
+              iArgs.isEmpty &&
+              dArgs.isEmpty &&
+              oArgs.isNotEmpty &&
+              oArgs.length <= 3) {
+            lowered.add(
+              _RegOp(
+                TypedOp.callPlainObj,
+                dst: op.writesTo == null ? null : value(op.writesTo!),
+                imm: functionIndices[callee]!,
+                src: oArgs,
+                outObjCount: oArgs.length,
+              ),
+            );
+          } else {
+            lowered.add(
+              _RegOp(
+                callOp,
+                dst: op.writesTo == null ? null : value(op.writesTo!),
+                imm: functionIndices[callee]!,
+                callArgsInt: iArgs,
+                callArgsDouble: dArgs,
+                callArgsObj: oArgs,
+                outIntCount: iArgs.length,
+                outDoubleCount: dArgs.length,
+                outObjCount: oArgs.length,
+              ),
+            );
+          }
           continue;
         }
         if (op is objects_ir.CreateClass) {
@@ -1431,10 +1505,16 @@ class _LoweringSession {
             TypedOp.uninitField,
             dst: dst(),
           ),
-          objects_ir.BufferWrite(:final buffer, :final value) => _RegOp(
-            TypedOp.bufWrite,
-            src: [this.value(buffer), this.value(value)],
-          ),
+          objects_ir.BufferNew() => _RegOp(TypedOp.bufNew, dst: dst()),
+          objects_ir.BufferWrite(
+            :final buffer,
+            :final value,
+            :final isString,
+          ) =>
+            _RegOp(
+              isString ? TypedOp.bufWriteStr : TypedOp.bufWrite,
+              src: [this.value(buffer), this.value(value)],
+            ),
           objects_ir.LoadSuper(:final object) => _RegOp(
             TypedOp.loadSuper,
             dst: dst(),
@@ -2387,6 +2467,12 @@ class _LoweringSession {
           );
           finishDst(dReg, dSpill, dBank);
         case TypedOp.attachBridge:
+        case TypedOp.callIndex:
+        case TypedOp.callIndexInt:
+        case TypedOp.callIndexStr:
+        case TypedOp.callBufWriteStr:
+        case TypedOp.callBufWriteCharCode:
+        case TypedOp.callAppend:
           final s0 = loadInput(regOp.src[0], 0);
           final s1 = loadInput(regOp.src[1], 1);
           final (dReg, dSpill, dBank) = prepareDst(regOp.dst);
@@ -2394,7 +2480,23 @@ class _LoweringSession {
             _WordOp.plain2(TypedOp.abx(code, dReg, regOp.imm), s0 | (s1 << 8)),
           );
           finishDst(dReg, dSpill, dBank);
+        case TypedOp.callPlainObj:
+        case TypedOp.callVirtualObj:
+        case TypedOp.callClosureObj:
+          final n = regOp.src.length;
+          final s0 = loadInput(regOp.src[0], 0);
+          final s1 = n >= 2 ? loadInput(regOp.src[1], 1) : 0;
+          final s2 = n >= 3 ? loadInput(regOp.src[2], 2) : 0;
+          final (dReg, dSpill, dBank) = prepareDst(regOp.dst);
+          out.add(
+            _WordOp.plain2(
+              TypedOp.abx(code, dReg, regOp.imm),
+              s0 | (s1 << 8) | (s2 << 16) | (n << 24),
+            ),
+          );
+          finishDst(dReg, dSpill, dBank);
         case TypedOp.createInvocation:
+        case TypedOp.callIndexSetStr:
           final s0 = loadInput(regOp.src[0], 0);
           final s1 = loadInput(regOp.src[1], 1);
           final s2 = loadInput(regOp.src[2], 2);

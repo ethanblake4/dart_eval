@@ -64,20 +64,21 @@ abstract final class TypedHostFastKind {
 final class TypedCallSiteCache {
   TypedCallSiteCache(int classCount, this.runtime)
     : functions = List<TypedFunction?>.filled(classCount, null),
-      hops = Int8List(classCount)..fillRange(0, classCount, -1),
-      trusted = Uint8List(classCount),
+      tag = Int16List(classCount)..fillRange(0, classCount, -1),
       descriptors = List<TypedClosureDescriptor?>.filled(classCount, null);
 
   final Runtime? runtime;
   final List<TypedFunction?> functions;
 
-  /// -1 = uncached, -2 = slow path (uncacheable), >= 0 = hops from dispatchRoot.
-  final Int8List hops;
+  /// Encoded dispatch tag per `dispatchRoot.classId`:
+  /// - `0`: 0 hops from dispatchRoot, statically trusted arguments (hottest case)
+  /// - `> 0`: `tag` hops from dispatchRoot, statically trusted arguments
+  /// - `-1`: uncached
+  /// - `-2`: uncacheable (fall back to slow path)
+  /// - `<= -3`: untrusted arguments, `hops = -(tag + 3)`
+  final Int16List tag;
 
-  /// 1 = argument types statically proven (or 0 args), 0 = check via [descriptors].
-  final Uint8List trusted;
-
-  /// Only populated for entries where [trusted] == 0.
+  /// Only populated for entries where [tag] <= -3.
   final List<TypedClosureDescriptor?> descriptors;
 }
 

@@ -693,14 +693,11 @@ class TypedProgram {
           if (opcode == TypedOp.callAppend && !site.isListAppend) {
             throw const FormatException('Invalid list-append call site');
           }
-          if (opcode == TypedOp.callIndexInt ||
-              opcode == TypedOp.callBufWriteCharCode) {
-            if (objectOut < 2 || intOut < 1) {
-              throw const FormatException(
-                'Insufficient outgoing storage for int-arg member call',
-              );
-            }
-          } else if (site.argumentCount + 1 > objectOut) {
+          if (opcode != TypedOp.callToStringStr &&
+              opcode != TypedOp.callIsEmpty &&
+              opcode != TypedOp.callIsNotEmpty &&
+              opcode != TypedOp.callLengthInt &&
+              site.argumentCount + 1 > objectOut) {
             throw const FormatException(
               'Insufficient outgoing storage for member call',
             );
@@ -793,18 +790,24 @@ class TypedProgram {
       case TypedOp.attachBridge:
         return true;
       case TypedOp.callVirtual:
+      case TypedOp.callVirtualObj:
       case TypedOp.callIndex:
       case TypedOp.callIndexInt:
       case TypedOp.callIndexStr:
       case TypedOp.callIndexSetStr:
       case TypedOp.callBufWriteStr:
       case TypedOp.callBufWriteCharCode:
+      case TypedOp.callToStringStr:
+      case TypedOp.callIsEmpty:
+      case TypedOp.callIsNotEmpty:
+      case TypedOp.callLengthInt:
       case TypedOp.callAppend:
         final idx = (ins >> 16) & 0xFFFF;
         if (idx >= callSites.length) return true;
         final site = callSites[idx];
         return site.typeArguments.isNotEmpty || site.returnTypeId != -1;
       case TypedOp.callClosure:
+      case TypedOp.callClosureObj:
         final idx = (ins >> 16) & 0xFFFF;
         if (idx >= closureCalls.length) return true;
         return closureCalls[idx].typeArguments.isNotEmpty;

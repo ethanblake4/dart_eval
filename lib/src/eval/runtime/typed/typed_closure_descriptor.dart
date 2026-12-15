@@ -106,11 +106,13 @@ final class TypedClosureCall {
     List<int> typeArguments = const [],
     this.trusted = false,
   }) : namedNames = List.unmodifiable(namedNames),
-       typeArguments = List.unmodifiable(typeArguments);
+       typeArguments = List.unmodifiable(typeArguments),
+       fastSite = trusted && namedNames.isEmpty && typeArguments.isEmpty;
   final int positionalCount;
   final List<String> namedNames;
   final List<int> typeArguments;
   final bool trusted;
+  final bool fastSite;
   int get argumentCount => positionalCount + namedNames.length;
   int get overflowCount => argumentCount > 2 ? argumentCount - 1 : 0;
 }

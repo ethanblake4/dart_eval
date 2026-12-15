@@ -317,7 +317,7 @@ abstract final class TypedDispatch {
       callerLibrary: site.callerLibrary,
     );
     if (member == null || !identical(member.receiver.program, program)) {
-      ic.hops[cid] = -2;
+      ic.tag[cid] = -2;
       return null;
     }
     final function = member.function;
@@ -327,14 +327,14 @@ abstract final class TypedDispatch {
         function.argumentKinds.length != site.argumentCount + 1 ||
         (function.resultKind != TypedArgumentKind.object &&
             function.resultKind != null)) {
-      ic.hops[cid] = -2;
+      ic.tag[cid] = -2;
       return null;
     }
     var hops = 0;
     Object? cur = root;
     while (!identical(cur, member.receiver)) {
-      if (cur is! TypedInstance || hops >= 127) {
-        ic.hops[cid] = -2;
+      if (cur is! TypedInstance || hops >= 1000) {
+        ic.tag[cid] = -2;
         return null;
       }
       cur = cur.superclass;
@@ -349,7 +349,7 @@ abstract final class TypedDispatch {
       if (descriptor.typeParameterBounds.isNotEmpty ||
           descriptor.defaultTypeArguments.isNotEmpty ||
           descriptor.instantiationTypeArguments.isNotEmpty) {
-        ic.hops[cid] = -2;
+        ic.tag[cid] = -2;
         return null;
       }
       ic.descriptors[cid] = descriptor;
@@ -362,12 +362,50 @@ abstract final class TypedDispatch {
       );
     }
     ic.functions[cid] = function;
-    ic.trusted[cid] = isTrusted ? 1 : 0;
-    ic.hops[cid] = hops;
+    ic.tag[cid] = isTrusted ? hops : -(hops + 3);
     if (!identical(member.receiver, receiver)) {
       oStack[argBase] = member.receiver;
     }
     return function;
+  }
+
+  /// Slow-path fallback for `callToStringStr` when receiver is a custom class
+  /// or bridge overriding `toString()`.
+  @pragma('vm:never-inline')
+  static String invokeToStringFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int siteIndex,
+  ) {
+    final res = invoke(program, runtime, receiver, null, null, siteIndex);
+    return res is String ? res : (res as $String).$value;
+  }
+
+  /// Slow-path fallback for `callIsEmpty`/`callIsNotEmpty` when receiver is a
+  /// custom class or bridge.
+  @pragma('vm:never-inline')
+  static int invokeBoolGetterFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int siteIndex,
+  ) {
+    final res = invoke(program, runtime, receiver, null, null, siteIndex);
+    return (res is bool ? res : (res as $bool).$value) ? 1 : 0;
+  }
+
+  /// Slow-path fallback for `callLengthInt` when receiver is a custom class or
+  /// bridge.
+  @pragma('vm:never-inline')
+  static int invokeIntGetterFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int siteIndex,
+  ) {
+    final res = invoke(program, runtime, receiver, null, null, siteIndex);
+    return res is int ? res : (res as $int).$value;
   }
 
   /// Resolve directly against an argument slice on [oStack] where

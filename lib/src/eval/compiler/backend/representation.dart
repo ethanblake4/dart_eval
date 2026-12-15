@@ -94,6 +94,11 @@ MachineRepresentation? outputBankOf(cfg.Operation operation) =>
       memory.LoadString() => MachineRepresentation.string,
       primitives.Unbox(:final representation) => representation,
       closures.ReadCaptureCell(:final representation) => representation,
+      objects.InvokeDynamic(:final unboxedKind) =>
+        unboxedKind == objects.UnboxedCallKind.toStringStr
+            ? MachineRepresentation.string
+            : MachineRepresentation.object,
+      objects.LoadPropertyDynamic(:final resultRep) => resultRep,
       primitives.BoxInt() ||
       primitives.BoxDouble() ||
       primitives.BoxBool() ||
@@ -106,8 +111,7 @@ MachineRepresentation? outputBankOf(cfg.Operation operation) =>
       primitives.BoxNull() ||
       memory.LoadNull() ||
       objects.LoadUninitializedField() ||
-      objects.InvokeDynamic() ||
-      objects.LoadPropertyDynamic() ||
+      objects.BufferNew() ||
       objects.LoadSuper() ||
       objects.LoadThis() ||
       objects.InternConst() ||
@@ -342,16 +346,23 @@ Map<cfg.SSA, MachineRepresentation> analyzeRepresentations(
           case objects.UnboxedCallKind.indexInt ||
               objects.UnboxedCallKind.bufWriteCharCode:
             constrain(args.single, MachineRepresentation.integer);
+            output(operation, MachineRepresentation.object);
           case objects.UnboxedCallKind.indexStr ||
               objects.UnboxedCallKind.bufWriteStr:
             constrain(args.single, MachineRepresentation.string);
+            output(operation, MachineRepresentation.object);
           case objects.UnboxedCallKind.indexSetStr:
             constrain(args[0], MachineRepresentation.string);
             constrain(args[1], MachineRepresentation.object);
+            output(operation, MachineRepresentation.object);
+          case objects.UnboxedCallKind.toStringStr:
+            output(operation, MachineRepresentation.string);
           case objects.UnboxedCallKind.none:
             break;
         }
-        output(operation, MachineRepresentation.object);
+      case objects.LoadPropertyDynamic(:final object, :final resultRep):
+        constrain(object, MachineRepresentation.object);
+        output(operation, resultRep);
       case objects.InvokeDynamic() ||
           bridge.InvokeExternal() ||
           closures.InvokeClosure():
@@ -364,6 +375,7 @@ Map<cfg.SSA, MachineRepresentation> analyzeRepresentations(
         output(operation, object);
       case memory.LoadNull() ||
           objects.LoadUninitializedField() ||
+          objects.BufferNew() ||
           primitives.BoxNull() ||
           collection.NewList() ||
           collection.NewMap() ||

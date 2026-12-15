@@ -1049,6 +1049,7 @@ void main() {
     TypedProgram program(TypedCallSite site, int opcode) => TypedProgram(
       Int32List.fromList([
         TypedOp.abx(opcode, 0, 0),
+        0,
         TypedOp.abc(TypedOp.objReturn, 0),
       ]),
       functions: const [

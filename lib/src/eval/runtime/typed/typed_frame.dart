@@ -191,6 +191,11 @@ final class TypedMachineState {
   Int64List iStack = Int64List(2048);
   Float64List dStack = Float64List(1024);
   List<Object?> oStack = List<Object?>.filled(2048, null);
+  int activeMaxDepth = 512;
+  int safeFrames = 64;
+  int safeI = 2048 - 256;
+  int safeD = 1024 - 256;
+  int safeO = 2048 - 256;
   late List<TypedFrame> frames = List<TypedFrame>.generate(
     64,
     (i) => TypedFrame._pooled(this, i),
@@ -199,6 +204,14 @@ final class TypedMachineState {
 
   /// Index of the currently active frame in [frames], or -1 when idle.
   int sp = -1;
+
+  @pragma('vm:prefer-inline')
+  int enterMaxDepth(int maxDepth) {
+    final prev = activeMaxDepth;
+    activeMaxDepth = maxDepth;
+    safeFrames = maxDepth < frames.length ? maxDepth : frames.length;
+    return prev;
+  }
 
   @pragma('vm:never-inline')
   List<TypedFrame> growFrames() {
@@ -209,6 +222,7 @@ final class TypedMachineState {
       growable: false,
     );
     frames = next;
+    safeFrames = activeMaxDepth < nextLen ? activeMaxDepth : nextLen;
     return next;
   }
 
@@ -221,6 +235,7 @@ final class TypedMachineState {
     final next = Int64List(nextLen);
     next.setRange(0, iStack.length, iStack);
     iStack = next;
+    safeI = nextLen - 256;
     return next;
   }
 
@@ -233,6 +248,7 @@ final class TypedMachineState {
     final next = Float64List(nextLen);
     next.setRange(0, dStack.length, dStack);
     dStack = next;
+    safeD = nextLen - 256;
     return next;
   }
 
@@ -245,7 +261,27 @@ final class TypedMachineState {
     final next = List<Object?>.filled(nextLen, null);
     next.setRange(0, oStack.length, oStack);
     oStack = next;
+    safeO = nextLen - 256;
     return next;
+  }
+
+  /// Slow-path space check for call entry when any watermark is crossed.
+  @pragma('vm:never-inline')
+  void ensureCallSpace(
+    int nextSp,
+    int nextIBase,
+    int nextDBase,
+    int nextOBase,
+    TypedFunction callee,
+  ) {
+    if (nextSp >= activeMaxDepth) throw StackOverflowError();
+    if (nextSp >= frames.length) growFrames();
+    final iNeed = nextIBase + callee.intFrameSize;
+    if (iNeed > iStack.length) growIntStack(iNeed);
+    final dNeed = nextDBase + callee.doubleFrameSize;
+    if (dNeed > dStack.length) growDoubleStack(dNeed);
+    final oNeed = nextOBase + callee.objectFrameSize;
+    if (oNeed > oStack.length) growObjectStack(oNeed);
   }
 
   /// Ensure stacks can hold a frame at `[iBase, dBase, oBase]` for [fn].
@@ -275,6 +311,7 @@ class TypedFrame {
   static const int flagHasEnv = 1;
   static const int flagHasTypeEnv = 2;
   static const int flagHasExtraSpills = 4;
+  static const int flagHasTypeRecvOnly = 8;
 
   TypedFunction function;
   TypedFrame? parent;
@@ -358,17 +395,19 @@ class TypedFrame {
     if ((f & flagHasEnv) != 0) {
       environment = const [];
     }
-    if ((f & flagHasTypeEnv) != 0) {
+    if ((f & (flagHasTypeEnv | flagHasTypeRecvOnly)) != 0) {
       typeEnvironmentReceiver = null;
-      typeArguments = const [];
-      _ownerTypeReceiver = null;
-      _ownerTypeId = null;
-      lexicalTypeEnvironmentReceiver = null;
-      lexicalTypeArguments = const [];
-      lexicalTypeEnvironment = null;
-      _typeEnvironment = null;
-      pendingTypeEnvironmentReceiver = null;
-      pendingTypeArguments = const [];
+      if ((f & flagHasTypeEnv) != 0) {
+        typeArguments = const [];
+        _ownerTypeReceiver = null;
+        _ownerTypeId = null;
+        lexicalTypeEnvironmentReceiver = null;
+        lexicalTypeArguments = const [];
+        lexicalTypeEnvironment = null;
+        _typeEnvironment = null;
+        pendingTypeEnvironmentReceiver = null;
+        pendingTypeArguments = const [];
+      }
     }
     if ((f & flagHasExtraSpills) != 0) {
       final extra = extraObjectSpills;

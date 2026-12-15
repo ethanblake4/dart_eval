@@ -392,7 +392,7 @@ class $StringBuffer implements $Instance {
 
   /// Compile-time type declaration of [$StringBuffer]
   static const $type = BridgeTypeRef($spec);
-  final $Instance _superclass;
+  late final $Instance _superclass = $Object($value);
 
   @override
   final StringBuffer $value;
@@ -401,7 +401,7 @@ class $StringBuffer implements $Instance {
   StringBuffer get $reified => $value;
 
   /// Wrap a [StringBuffer] in a [$StringBuffer]
-  $StringBuffer.wrap(this.$value) : _superclass = $Object($value);
+  $StringBuffer.wrap(this.$value);
 
   @override
   int $getRuntimeType(Runtime runtime) => runtime.lookupType($spec);

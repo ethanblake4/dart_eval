@@ -1,5 +1,6 @@
 import 'package:control_flow_graph/control_flow_graph.dart' as cfg;
 import '../../ir/alu.dart' as alu;
+import '../../ir/closures.dart' as closures;
 import '../../ir/collection.dart' as collection;
 import '../../ir/exception.dart' as exceptions;
 import '../../ir/memory.dart' as memory;
@@ -81,6 +82,23 @@ void optimizePrimitives(
   final definitions = cfg.SSADefinitions(graph);
   cfg.Operation? definition(cfg.SSA value) => definitions.throughCopies(value);
 
+  // Count uses (operations + phi inputs) so single-use dynamic calls/getters
+  // immediately consumed by Unbox can produce their unboxed result directly.
+  final useCounts = <cfg.SSA, int>{};
+  final defLoc = <cfg.SSA, (int blockId, int index)>{};
+  for (final id in graph.graph.vertices) {
+    final code = graph[id]!.code;
+    for (var i = 0; i < code.length; i++) {
+      final op = code[i];
+      if (op.writesTo case final dst?) {
+        defLoc[dst] = (id, i);
+      }
+      for (final src in op.readsFrom) {
+        useCounts[src] = (useCounts[src] ?? 0) + 1;
+      }
+    }
+  }
+
   for (final id in graph.graph.vertices) {
     final code = graph[id]!.code;
     for (var i = 0; i < code.length; i++) {
@@ -90,6 +108,40 @@ void optimizePrimitives(
         if (primitive != null &&
             primitive.representation == op.representation) {
           code[i] = cfg.Assign(op.target, primitive.source);
+        } else if (useCounts[op.source] == 1) {
+          final loc = defLoc[op.source];
+          if (loc != null) {
+            final defCode = graph[loc.$1]!.code;
+            final defOp = defCode[loc.$2];
+            if (op.representation == MachineRepresentation.string &&
+                defOp is objects.InvokeDynamic &&
+                defOp.unboxedKind == objects.UnboxedCallKind.none &&
+                defOp.name == 'toString' &&
+                defOp.args.isEmpty &&
+                defOp.namedNames.isEmpty &&
+                defOp.typeArguments.isEmpty) {
+              defCode[loc.$2] = defOp.withUnboxedArgs(
+                const [],
+                objects.UnboxedCallKind.toStringStr,
+              );
+              code[i] = cfg.Assign(op.target, op.source);
+            } else if (defOp is objects.LoadPropertyDynamic &&
+                defOp.resultRep == MachineRepresentation.object &&
+                ((op.representation == MachineRepresentation.boolean &&
+                        (defOp.name == 'isEmpty' ||
+                            defOp.name == 'isNotEmpty')) ||
+                    (op.representation == MachineRepresentation.integer &&
+                        defOp.name == 'length'))) {
+              defCode[loc.$2] = objects.LoadPropertyDynamic(
+                defOp.target,
+                defOp.object,
+                defOp.name,
+                callerLibrary: defOp.callerLibrary,
+                resultRep: op.representation,
+              );
+              code[i] = cfg.Assign(op.target, op.source);
+            }
+          }
         }
       } else if (op is objects.SetPropertyStatic &&
           !op.isLateFinal &&
@@ -196,6 +248,18 @@ void optimizePrimitives(
         op is memory.LoadInt,
   );
   hoistLoopInvariants(graph);
+  if (!operations().any((op) => op is exceptions.EnterTry)) {
+    cfg.sinkToCommonDominator(
+      graph,
+      (op) =>
+          op is closures.LoadCapture ||
+          op is memory.LoadInt ||
+          op is memory.LoadDouble ||
+          op is memory.LoadString ||
+          op is memory.LoadBool ||
+          op is memory.LoadNull,
+    );
+  }
 }
 
 /// Combines a single-consumer concatenation pair without moving its operands'

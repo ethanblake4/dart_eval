@@ -198,12 +198,19 @@ int main() {
       int main() => scan('abc', 1);
     ''');
     checkBoth(program, 99);
-    expect(
-      opNames(
-        program.typedProgram,
-      ).where((name) => name == 'strCodeUnit').length,
-      1,
-    );
+    final tp = program.typedProgram!;
+    final sorted = tp.functions.toList()
+      ..sort((a, b) => a.entry.compareTo(b.entry));
+    for (var i = 0; i < sorted.length; i++) {
+      final end = i + 1 < sorted.length ? sorted[i + 1].entry : tp.code.length;
+      var count = 0;
+      for (var pc = sorted[i].entry; pc < end;) {
+        final op = TypedOp.instructions[tp.code[pc] & 0xFF];
+        if (op.name == 'strCodeUnit') count++;
+        pc += op.length;
+      }
+      expect(count, 1);
+    }
   });
 
   test('string reads after catches retain their bounds errors', () {
