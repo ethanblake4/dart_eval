@@ -198,7 +198,7 @@ int main() {
       int main() => scan('abc', 1);
     ''');
     checkBoth(program, 99);
-    final tp = program.typedProgram!;
+    final tp = program.typedProgram;
     final sorted = tp.functions.toList()
       ..sort((a, b) => a.entry.compareTo(b.entry));
     for (var i = 0; i < sorted.length; i++) {
