@@ -408,6 +408,16 @@ final class DynamicEquals extends Operation {
   }
 }
 
+/// Specialized unboxed-argument shape recognized for [InvokeDynamic].
+enum UnboxedCallKind {
+  none,
+  indexInt,
+  indexStr,
+  indexSetStr,
+  bufWriteStr,
+  bufWriteCharCode,
+}
+
 final class InvokeDynamic extends Operation {
   final SSA target;
   final SSA object;
@@ -419,7 +429,7 @@ final class InvokeDynamic extends Operation {
   final List<int> typeArguments;
   final List<int> argumentTypes;
   final int returnTypeId;
-  final bool unboxedIndex;
+  final UnboxedCallKind unboxedKind;
 
   InvokeDynamic(
     this.target,
@@ -432,22 +442,23 @@ final class InvokeDynamic extends Operation {
     this.typeArguments = const [],
     this.argumentTypes = const [],
     this.returnTypeId = -1,
-    this.unboxedIndex = false,
+    this.unboxedKind = UnboxedCallKind.none,
   }) : positionalCount = positionalCount ?? args.length;
 
-  InvokeDynamic withUnboxedIndex(SSA index) => InvokeDynamic(
-    target,
-    object,
-    name,
-    [index],
-    positionalCount: positionalCount,
-    namedNames: namedNames,
-    callerLibrary: callerLibrary,
-    typeArguments: typeArguments,
-    argumentTypes: argumentTypes,
-    returnTypeId: returnTypeId,
-    unboxedIndex: true,
-  );
+  InvokeDynamic withUnboxedArgs(List<SSA> newArgs, UnboxedCallKind kind) =>
+      InvokeDynamic(
+        target,
+        object,
+        name,
+        newArgs,
+        positionalCount: positionalCount,
+        namedNames: namedNames,
+        callerLibrary: callerLibrary,
+        typeArguments: typeArguments,
+        argumentTypes: argumentTypes,
+        returnTypeId: returnTypeId,
+        unboxedKind: kind,
+      );
 
   @override
   Set<SSA> get readsFrom => {...args, object};
@@ -471,7 +482,7 @@ final class InvokeDynamic extends Operation {
       typeArguments == other.typeArguments &&
       argumentTypes == other.argumentTypes &&
       returnTypeId == other.returnTypeId &&
-      unboxedIndex == other.unboxedIndex;
+      unboxedKind == other.unboxedKind;
 
   @override
   int get hashCode =>
@@ -495,7 +506,7 @@ final class InvokeDynamic extends Operation {
       typeArguments: typeArguments,
       argumentTypes: argumentTypes,
       returnTypeId: returnTypeId,
-      unboxedIndex: unboxedIndex,
+      unboxedKind: unboxedKind,
     );
   }
 }

@@ -142,9 +142,281 @@ extension TypedRuntimeInterop on Runtime {
   @pragma('vm:never-inline')
   void prepareTypedRuntime() => _setup();
 
+  static const int _fastUncomputed = 0;
+  static const int _fastSlow = 1;
+  static const int _fastTop = 2;
+  static const int _fastObject = 3;
+  static const int _fastNull = 4;
+  static const int _fastInt = 5;
+  static const int _fastIntNull = 6;
+  static const int _fastDouble = 7;
+  static const int _fastDoubleNull = 8;
+  static const int _fastNum = 9;
+  static const int _fastNumNull = 10;
+  static const int _fastBool = 11;
+  static const int _fastBoolNull = 12;
+  static const int _fastString = 13;
+  static const int _fastStringNull = 14;
+  static const int _fastListAny = 15;
+  static const int _fastListAnyNull = 16;
+  static const int _fastMapAny = 17;
+  static const int _fastMapAnyNull = 18;
+  static const int _fastSetAny = 19;
+  static const int _fastSetAnyNull = 20;
+  static const int _fastGround = 21;
+  static const int _fastGroundNull = 22;
+
+  bool _isSimpleTopType(int type) {
+    if (type < 0 || type >= _typeDescriptors.length) return false;
+    final d = _typeDescriptors[type];
+    if (d.length != 2) return false;
+    final nom = d[0];
+    return nom == _dynamicTypeId ||
+        nom == _voidTypeId ||
+        (nom == _objectTypeId && d[1] == 1);
+  }
+
+  @pragma('vm:never-inline')
+  int _computeFastTypeKind(int type) {
+    if (_fastTypeKindVersion != _typeTableVersion ||
+        type >= _fastTypeKind.length) {
+      _fastTypeKind = Uint8List(_typeDescriptors.length);
+      _fastTypeKindVersion = _typeTableVersion;
+    }
+    if (_requiresTypeEnvironment(type)) {
+      return _fastTypeKind[type] = _fastSlow;
+    }
+    final d = _typeDescriptors[type];
+    final nom = d[0];
+    final nullable = d[1] == 1;
+    int kind;
+    if (d.length == 2) {
+      if (nom == _dynamicTypeId || nom == _voidTypeId) {
+        kind = _fastTop;
+      } else if (nom == _objectTypeId) {
+        kind = nullable ? _fastTop : _fastObject;
+      } else if (nom == _nullTypeId) {
+        kind = _fastNull;
+      } else if (nom == _intTypeId) {
+        kind = nullable ? _fastIntNull : _fastInt;
+      } else if (nom == _doubleTypeId) {
+        kind = nullable ? _fastDoubleNull : _fastDouble;
+      } else if (nom == _numTypeId) {
+        kind = nullable ? _fastNumNull : _fastNum;
+      } else if (nom == _boolTypeId) {
+        kind = nullable ? _fastBoolNull : _fastBool;
+      } else if (nom == _stringTypeId) {
+        kind = nullable ? _fastStringNull : _fastString;
+      } else if (nom == _listTypeId) {
+        kind = nullable ? _fastListAnyNull : _fastListAny;
+      } else if (nom == _mapTypeId) {
+        kind = nullable ? _fastMapAnyNull : _fastMapAny;
+      } else if (nom == _setTypeId) {
+        kind = nullable ? _fastSetAnyNull : _fastSetAny;
+      } else {
+        kind = nullable ? _fastGroundNull : _fastGround;
+      }
+    } else if (d.length == 3 && nom == _listTypeId && _isSimpleTopType(d[2])) {
+      kind = nullable ? _fastListAnyNull : _fastListAny;
+    } else if (d.length == 3 && nom == _setTypeId && _isSimpleTopType(d[2])) {
+      kind = nullable ? _fastSetAnyNull : _fastSetAny;
+    } else if (d.length == 4 &&
+        nom == _mapTypeId &&
+        _isSimpleTopType(d[2]) &&
+        _isSimpleTopType(d[3])) {
+      kind = nullable ? _fastMapAnyNull : _fastMapAny;
+    } else {
+      kind = _acceptsNullType(type) ? _fastGroundNull : _fastGround;
+    }
+    return _fastTypeKind[type] = kind;
+  }
+
+  @pragma('vm:prefer-inline')
+  int _fastKindOf(int type) {
+    if (_fastTypeKindVersion == _typeTableVersion &&
+        type < _fastTypeKind.length) {
+      final k = _fastTypeKind[type];
+      if (k != _fastUncomputed) return k;
+    }
+    return _computeFastTypeKind(type);
+  }
+
+  /// True when [type] contains no type parameters and needs no environment
+  /// substitution (i.e. `resolveTypedEnvironmentType` is identity).
+  @pragma('vm:prefer-inline')
+  bool isGroundDescriptor(int type) =>
+      type >= 0 && type < _typeDescriptors.length && _fastKindOf(type) >= 2;
+
+  /// True when [type] is a top type (`dynamic`, `void`, or `Object?`).
+  bool isTopType(int type) =>
+      type >= 0 &&
+      type < _typeDescriptors.length &&
+      _fastKindOf(type) == _fastTop;
+
+  /// True when [type] accepts any non-null `String` value.
+  bool acceptsRawStringType(int type) {
+    if (type < 0 || type >= _typeDescriptors.length) return false;
+    final k = _fastKindOf(type);
+    return k == _fastString ||
+        k == _fastStringNull ||
+        k == _fastTop ||
+        k == _fastObject;
+  }
+
   @pragma('vm:never-inline')
   bool isTypedValueType(Object? value, int expected) {
     if (expected < 0 || expected >= _typeDescriptors.length) return true;
+    final kind = _fastKindOf(expected);
+    switch (kind) {
+      case _fastTop:
+        return true;
+      case _fastObject:
+        return value != null && value is! $null;
+      case _fastNull:
+        return value == null || value is $null;
+      case _fastInt:
+        return value is $int;
+      case _fastIntNull:
+        return value == null || value is $null || value is $int;
+      case _fastDouble:
+        return value is $double;
+      case _fastDoubleNull:
+        return value == null || value is $null || value is $double;
+      case _fastNum:
+        return value is $int || value is $double;
+      case _fastNumNull:
+        return value == null ||
+            value is $null ||
+            value is $int ||
+            value is $double;
+      case _fastBool:
+        return value is $bool;
+      case _fastBoolNull:
+        return value == null || value is $null || value is $bool;
+      case _fastString:
+        return value is $String;
+      case _fastStringNull:
+        return value == null || value is $null || value is $String;
+      case _fastListAny:
+        if (value is $List) return true;
+        if (value == null ||
+            value is $null ||
+            value is $int ||
+            value is $double ||
+            value is $bool ||
+            value is $String ||
+            value is $Map ||
+            value is $Set) {
+          return false;
+        }
+      case _fastListAnyNull:
+        if (value == null || value is $null || value is $List) return true;
+        if (value is $int ||
+            value is $double ||
+            value is $bool ||
+            value is $String ||
+            value is $Map ||
+            value is $Set) {
+          return false;
+        }
+      case _fastMapAny:
+        if (value is $Map) return true;
+        if (value == null ||
+            value is $null ||
+            value is $int ||
+            value is $double ||
+            value is $bool ||
+            value is $String ||
+            value is $List ||
+            value is $Set) {
+          return false;
+        }
+      case _fastMapAnyNull:
+        if (value == null || value is $null || value is $Map) return true;
+        if (value is $int ||
+            value is $double ||
+            value is $bool ||
+            value is $String ||
+            value is $List ||
+            value is $Set) {
+          return false;
+        }
+      case _fastSetAny:
+        if (value is $Set) return true;
+        if (value == null ||
+            value is $null ||
+            value is $int ||
+            value is $double ||
+            value is $bool ||
+            value is $String ||
+            value is $List ||
+            value is $Map) {
+          return false;
+        }
+      case _fastSetAnyNull:
+        if (value == null || value is $null || value is $Set) return true;
+        if (value is $int ||
+            value is $double ||
+            value is $bool ||
+            value is $String ||
+            value is $List ||
+            value is $Map) {
+          return false;
+        }
+      case _fastGround:
+        if (value == null || value is $null) return false;
+        if (value is TypedNativeMap &&
+            value.typedRuntimeTypeId == expected &&
+            identical(value.typedRuntime, this)) {
+          return true;
+        }
+        if (value is TypedNativeList &&
+            value.typedRuntimeTypeId == expected &&
+            identical(value.typedRuntime, this)) {
+          return true;
+        }
+        if (value is TypedInstance) {
+          final root = value.dispatchRoot;
+          if (root.runtimeTypeId == expected &&
+              (root.runtime == null || identical(root.runtime, this))) {
+            return true;
+          }
+        }
+        if (value is TypedClosure &&
+            value.resolvedRuntimeTypeId == expected &&
+            identical(value.runtime, this)) {
+          return true;
+        }
+      case _fastGroundNull:
+        if (value == null || value is $null) return true;
+        if (value is TypedNativeMap &&
+            value.typedRuntimeTypeId == expected &&
+            identical(value.typedRuntime, this)) {
+          return true;
+        }
+        if (value is TypedNativeList &&
+            value.typedRuntimeTypeId == expected &&
+            identical(value.typedRuntime, this)) {
+          return true;
+        }
+        if (value is TypedInstance) {
+          final root = value.dispatchRoot;
+          if (root.runtimeTypeId == expected &&
+              (root.runtime == null || identical(root.runtime, this))) {
+            return true;
+          }
+        }
+        if (value is TypedClosure &&
+            value.resolvedRuntimeTypeId == expected &&
+            identical(value.runtime, this)) {
+          return true;
+        }
+    }
+    return _isTypedValueTypeSlow(value, expected);
+  }
+
+  @pragma('vm:never-inline')
+  bool _isTypedValueTypeSlow(Object? value, int expected) {
     final expectedDescriptor = _typeDescriptors[expected];
     final expectedNominal = expectedDescriptor[0];
     if (expectedNominal == _dynamicTypeId || expectedNominal == _voidTypeId) {
@@ -160,7 +432,7 @@ extension TypedRuntimeInterop on Runtime {
     }
     // Generated MapEntry wrappers expose a nominal runtime type. Check their
     // payload when the destination expects instantiated key/value arguments.
-    if (expectedNominal == lookupType(CoreTypes.mapEntry) &&
+    if (expectedNominal == _mapEntryTypeId &&
         expectedDescriptor.length >= 4 &&
         value is $Value &&
         value.$reified is MapEntry) {
@@ -540,6 +812,9 @@ extension TypedRuntimeInterop on Runtime {
     int actualOwnerType,
   ) {
     if (expected < 0 || expected >= _typeDescriptors.length) return false;
+    if (_fastKindOf(expected) >= 2 && value is! TypedHostFunction) {
+      return isTypedValueType(value, expected);
+    }
     final expectedDescriptor = _typeDescriptors[expected];
     if (expectedDescriptor.length == 2 &&
         (expectedDescriptor[0] == _dynamicTypeId ||
@@ -569,6 +844,9 @@ extension TypedRuntimeInterop on Runtime {
     TypedTypeEnvironment? typeEnvironment,
   }) {
     if (expected < 0 || expected >= _typeDescriptors.length) return false;
+    if (_fastKindOf(expected) >= 2 && value is! TypedHostFunction) {
+      return isTypedValueType(value, expected);
+    }
     if (typeEnvironment != null) {
       expected = resolveTypedEnvironmentType(
         expected,

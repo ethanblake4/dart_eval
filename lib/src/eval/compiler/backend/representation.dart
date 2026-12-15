@@ -334,10 +334,23 @@ Map<cfg.SSA, MachineRepresentation> analyzeRepresentations(
       case objects.InvokeDynamic(
         :final object,
         :final args,
-        unboxedIndex: true,
-      ):
+        :final unboxedKind,
+      )
+          when unboxedKind != objects.UnboxedCallKind.none:
         constrain(object, MachineRepresentation.object);
-        constrain(args.single, MachineRepresentation.integer);
+        switch (unboxedKind) {
+          case objects.UnboxedCallKind.indexInt ||
+              objects.UnboxedCallKind.bufWriteCharCode:
+            constrain(args.single, MachineRepresentation.integer);
+          case objects.UnboxedCallKind.indexStr ||
+              objects.UnboxedCallKind.bufWriteStr:
+            constrain(args.single, MachineRepresentation.string);
+          case objects.UnboxedCallKind.indexSetStr:
+            constrain(args[0], MachineRepresentation.string);
+            constrain(args[1], MachineRepresentation.object);
+          case objects.UnboxedCallKind.none:
+            break;
+        }
         output(operation, MachineRepresentation.object);
       case objects.InvokeDynamic() ||
           bridge.InvokeExternal() ||

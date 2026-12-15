@@ -16,14 +16,14 @@ import 'typed_instance.dart';
 /// Snapshot names before unwinding or reusing the interpreter's cached frames.
 /// Host callbacks can enter another machine root; each root contributes once.
 final class _GuestStackTrace implements StackTrace {
-  _GuestStackTrace(this.names, this.roots, this.hostTrace);
+  _GuestStackTrace(this.names, this.roots, [this.hostTrace]);
 
   static final _rootIds = Expando<Object>();
   final List<String> names;
   final List<Object> roots;
-  final StackTrace hostTrace;
+  final StackTrace? hostTrace;
 
-  static StackTrace capture(TypedFrame frame, StackTrace trace) {
+  static StackTrace capture(TypedFrame frame, StackTrace? trace) {
     var root = frame;
     final names = <String>[];
     while (true) {
@@ -33,7 +33,7 @@ final class _GuestStackTrace implements StackTrace {
       if (parent == null) break;
       root = parent;
     }
-    if (names.isEmpty) return trace;
+    if (names.isEmpty) return trace ?? StackTrace.empty;
     final id = _rootIds[root] ??= Object();
     if (trace is _GuestStackTrace) {
       if (trace.roots.contains(id)) return trace;
@@ -52,7 +52,7 @@ final class _GuestStackTrace implements StackTrace {
 
   late final String _text = [
     for (var i = 0; i < names.length; i++) '#$i      ${names[i]} (guest)',
-    hostTrace.toString(),
+    if (hostTrace != null) hostTrace.toString(),
   ].join('\n');
 
   @override
@@ -129,6 +129,19 @@ final class TypedExceptionState {
     _pop();
     if (throwing) Error.throwWithStackTrace(error!, trace!);
     return completion == null ? nextPc : jump(completion);
+  }
+
+  /// Whether any currently active handler in this frame can intercept a
+  /// guest `throw` (either via a `catch` block or a `finally` block).
+  bool get canHandle {
+    for (var i = depth - 1; i >= 0; i--) {
+      final h = _handlers[i];
+      if ((h.phase == 0 && h.region.catchTarget >= 0) ||
+          (h.phase != 2 && h.region.finallyTarget >= 0)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   int handle(Object error, StackTrace trace, Runtime? runtime) {
@@ -252,6 +265,49 @@ abstract final class TypedExceptions {
     TypedFrame frame,
     int index,
   ) => frame.exceptions!.rethrowCaught(program.exceptionRegions[index]);
+  /// Fast in-VM unwinding for `throwObj` when an enclosing handler exists on
+  /// the current VM call stack (no async boundary, no host `Error` requiring
+  /// native stack-trace attachment). Returns the handler's target PC with
+  /// [TypedMachineState.sp] positioned at the catching frame, or `-1` to fall
+  /// back to native Dart throwing.
+  @pragma('vm:never-inline')
+  static int throwInVm(TypedFrame frame, Object? rawValue, Runtime? runtime) {
+    if (rawValue == null || rawValue is $null) return -1;
+    final hostError = switch (rawValue) {
+      TypedInstance() => rawValue.bridge,
+      $Error() ||
+      $StackOverflowError() ||
+      $OutOfMemoryError() => (rawValue as $Value).$value,
+      Error() => rawValue is $Value ? (rawValue as $Value).$value : rawValue,
+      _ => null,
+    };
+    if (hostError is Error && hostError.stackTrace == null) return -1;
+    var probe = frame;
+    var hasHandler = false;
+    while (true) {
+      final ex = probe.exceptions;
+      if (ex != null && ex.canHandle) {
+        hasHandler = true;
+        break;
+      }
+      if (probe.asyncState != null || probe.asyncGenerator != null) {
+        return -1;
+      }
+      final parent = probe.parent;
+      if (parent == null) break;
+      probe = parent;
+    }
+    if (!hasHandler) return -1;
+    final trace = _GuestStackTrace.capture(frame, null);
+    final error = WrappedException(rawValue);
+    var active = frame;
+    while (true) {
+      final target = active.exceptions?.handle(error, trace, runtime) ?? -1;
+      if (target >= 0) return target;
+      active = active.leave();
+    }
+  }
+
   @pragma('vm:never-inline')
   static TypedExceptionTransfer? handle(
     TypedFrame frame,

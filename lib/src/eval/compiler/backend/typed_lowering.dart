@@ -304,7 +304,9 @@ class _LoweringSession {
         ),
       _ => throw StateError('Unreachable member operation'),
     };
-    final unboxedIndex = op is objects_ir.InvokeDynamic && op.unboxedIndex;
+    final unboxedKind = op is objects_ir.InvokeDynamic
+        ? op.unboxedKind
+        : objects_ir.UnboxedCallKind.none;
     final argumentTypes = op is objects_ir.InvokeDynamic
         ? op.argumentTypes
         : const <int>[];
@@ -337,14 +339,22 @@ class _LoweringSession {
         ),
       );
     }
-    final opcode = unboxedIndex
-        ? TypedOp.callIndexInt
-        : b._callSites[siteIndex].isIndexRead
-        ? TypedOp.callIndex
-        : b._callSites[siteIndex].isListAppend
-        ? TypedOp.callAppend
-        : TypedOp.callVirtual;
-    if (unboxedIndex) {
+    final opcode = switch (unboxedKind) {
+      objects_ir.UnboxedCallKind.indexInt => TypedOp.callIndexInt,
+      objects_ir.UnboxedCallKind.indexStr => TypedOp.callIndexStr,
+      objects_ir.UnboxedCallKind.indexSetStr => TypedOp.callIndexSetStr,
+      objects_ir.UnboxedCallKind.bufWriteStr => TypedOp.callBufWriteStr,
+      objects_ir.UnboxedCallKind.bufWriteCharCode =>
+        TypedOp.callBufWriteCharCode,
+      objects_ir.UnboxedCallKind.none =>
+        b._callSites[siteIndex].isIndexRead
+            ? TypedOp.callIndex
+            : b._callSites[siteIndex].isListAppend
+            ? TypedOp.callAppend
+            : TypedOp.callVirtual,
+    };
+    if (unboxedKind == objects_ir.UnboxedCallKind.indexInt ||
+        unboxedKind == objects_ir.UnboxedCallKind.bufWriteCharCode) {
       out.add(
         _RegOp(
           opcode,

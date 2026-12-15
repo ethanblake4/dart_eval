@@ -84,6 +84,7 @@ final class TypedClosure extends EvalFunction {
   late bool fastBound;
   final int? _runtimeTypeIdOverride;
   int? _resolvedRuntimeTypeId;
+  int? get resolvedRuntimeTypeId => _resolvedRuntimeTypeId;
   List<int>? _resolvedDefaultTypeArguments;
   Runtime? _defaultTypeRuntime;
   TypedTypeEnvironment? _lastCallTypeEnvironment;

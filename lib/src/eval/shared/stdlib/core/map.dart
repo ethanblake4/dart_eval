@@ -17,6 +17,8 @@ class $Map<K, V> implements Map<K, V>, $Instance {
 
   final int? _runtimeTypeId;
   final Runtime? _runtime;
+  int? get typedRuntimeTypeId => _runtimeTypeId;
+  Runtime? get typedRuntime => _runtime;
   final bool _identityKeys;
   final bool _unmodifiable;
   final Map<Object?, $Value>? _identityScalarKeys;

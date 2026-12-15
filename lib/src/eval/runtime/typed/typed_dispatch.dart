@@ -121,7 +121,10 @@ abstract final class TypedDispatch {
           return recv.$value.isEmpty ? _boxedTrue : _boxedFalse;
         } else if (recv is TypedNativeMap) {
           oStack[argBase] = null;
-          return recv.$value.isEmpty ? _boxedTrue : _boxedFalse;
+          final raw = recv.rawStringMap;
+          return (raw != null ? raw.isEmpty : recv.$value.isEmpty)
+              ? _boxedTrue
+              : _boxedFalse;
         } else if (recv is $String) {
           oStack[argBase] = null;
           return recv.$value.isEmpty ? _boxedTrue : _boxedFalse;
@@ -135,7 +138,10 @@ abstract final class TypedDispatch {
           return recv.$value.isNotEmpty ? _boxedTrue : _boxedFalse;
         } else if (recv is TypedNativeMap) {
           oStack[argBase] = null;
-          return recv.$value.isNotEmpty ? _boxedTrue : _boxedFalse;
+          final raw = recv.rawStringMap;
+          return (raw != null ? raw.isNotEmpty : recv.$value.isNotEmpty)
+              ? _boxedTrue
+              : _boxedFalse;
         } else if (recv is $String) {
           oStack[argBase] = null;
           return recv.$value.isNotEmpty ? _boxedTrue : _boxedFalse;
@@ -149,7 +155,8 @@ abstract final class TypedDispatch {
           return $int(recv.$value.length);
         } else if (recv is TypedNativeMap) {
           oStack[argBase] = null;
-          return $int(recv.$value.length);
+          final raw = recv.rawStringMap;
+          return $int(raw != null ? raw.length : recv.$value.length);
         } else if (recv is $String) {
           oStack[argBase] = null;
           return $int(recv.$value.length);
@@ -171,9 +178,11 @@ abstract final class TypedDispatch {
           final key = oStack[argBase + 1];
           oStack[argBase] = null;
           oStack[argBase + 1] = null;
-          return recv.$value.containsKey(key ?? const $null())
-              ? _boxedTrue
-              : _boxedFalse;
+          final raw = recv.rawStringMap;
+          final hit = raw != null
+              ? (key is $String && raw.containsKey(key.$value))
+              : recv.$value.containsKey(key ?? const $null());
+          return hit ? _boxedTrue : _boxedFalse;
         }
       case TypedHostFastKind.removeMethod:
         if (recv is TypedNativeList) {
@@ -198,7 +207,11 @@ abstract final class TypedDispatch {
           oStack[argBase] = null;
           oStack[argBase + 1] = null;
           oStack[argBase + 2] = null;
-          $Map.$checkedIndexSet(runtime, recv, key, val);
+          if (recv.rawStringMap != null && key is $String) {
+            recv.checkedSetString(runtime, key.$value, val);
+          } else {
+            $Map.$checkedIndexSet(runtime, recv, key, val);
+          }
           return null;
         } else if (recv is TypedNativeList && runtime != null) {
           final idxVal = oStack[argBase + 1];

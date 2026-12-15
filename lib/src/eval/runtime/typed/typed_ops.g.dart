@@ -191,97 +191,101 @@ abstract final class TypedOp {
   static const callVirtual = 123;
   static const callIndex = 124;
   static const callIndexInt = 125;
-  static const callAppend = 126;
-  static const callClosure = 127;
-  static const callExternal = 128;
-  static const callHost = 129;
-  static const callMethod = 130;
-  static const intReturn = 131;
-  static const boolReturn = 132;
-  static const doubleReturn = 133;
-  static const objReturn = 134;
-  static const returnNull = 135;
-  static const newCaptureCell = 136;
-  static const readCaptureCell = 137;
-  static const writeCaptureCell = 138;
-  static const createClosure = 139;
-  static const loadCapture = 140;
-  static const loadGlobalInt = 141;
-  static const storeGlobalInt = 142;
-  static const loadGlobalDouble = 143;
-  static const storeGlobalDouble = 144;
-  static const loadGlobalBool = 145;
-  static const storeGlobalBool = 146;
-  static const loadGlobalObj = 147;
-  static const storeGlobalObj = 148;
-  static const createClass = 149;
-  static const loadSuper = 150;
-  static const loadThis = 151;
-  static const linkSuper = 152;
-  static const isType = 153;
-  static const isGroundType = 154;
-  static const assertType = 155;
-  static const loadType = 156;
-  static const loadTypeParam = 157;
-  static const resolveType = 158;
-  static const setTypeEnv = 159;
-  static const setCallTypeRecv = 160;
-  static const setCallTypeArgs = 161;
-  static const runtimeTypeOf = 162;
-  static const boxListTyped = 163;
-  static const boxMap = 164;
-  static const boxSet = 165;
-  static const internConst = 166;
-  static const createRecord = 167;
-  static const uninitField = 168;
-  static const loadLateField = 169;
-  static const storeLateFinalField = 170;
-  static const isUninitField = 171;
-  static const readNamedLateField = 172;
-  static const writeNamedLateFinalField = 173;
-  static const createLateLocal = 174;
-  static const setLateLocalInit = 175;
-  static const readLateLocal = 176;
-  static const writeLateLocal = 177;
-  static const enterTry = 178;
-  static const leaveTry = 179;
-  static const completeJump = 180;
-  static const resumeCompletion = 181;
-  static const caughtException = 182;
-  static const caughtStackTrace = 183;
-  static const throwObj = 184;
-  static const rethrowCaught = 185;
-  static const assertBool = 186;
-  static const beginAsync = 187;
-  static const awaitObj = 188;
-  static const returnAsync = 189;
-  static const returnAsyncNull = 190;
-  static const beginSyncGen = 191;
-  static const yieldSync = 192;
-  static const yieldSyncStar = 193;
-  static const beginAsyncGen = 194;
-  static const yieldAsync = 195;
-  static const yieldAsyncStar = 196;
-  static const newBridgeSuperShim = 197;
-  static const parentBridgeSuperShim = 198;
-  static const attachBridge = 199;
-  static const createInvocation = 200;
-  static const loadFieldObjWide = 201;
-  static const loadFieldIntWide = 202;
-  static const loadFieldDoubleWide = 203;
-  static const loadFieldBoolWide = 204;
-  static const loadFieldStrWide = 205;
-  static const storeFieldObjWide = 206;
-  static const storeFieldIntWide = 207;
-  static const storeFieldDoubleWide = 208;
-  static const storeFieldBoolWide = 209;
-  static const storeFieldStrWide = 210;
-  static const extraLoadInt = 211;
-  static const extraStoreInt = 212;
-  static const extraLoadDouble = 213;
-  static const extraStoreDouble = 214;
-  static const extraLoadObj = 215;
-  static const extraStoreObj = 216;
+  static const callIndexStr = 126;
+  static const callIndexSetStr = 127;
+  static const callBufWriteStr = 128;
+  static const callBufWriteCharCode = 129;
+  static const callAppend = 130;
+  static const callClosure = 131;
+  static const callExternal = 132;
+  static const callHost = 133;
+  static const callMethod = 134;
+  static const intReturn = 135;
+  static const boolReturn = 136;
+  static const doubleReturn = 137;
+  static const objReturn = 138;
+  static const returnNull = 139;
+  static const newCaptureCell = 140;
+  static const readCaptureCell = 141;
+  static const writeCaptureCell = 142;
+  static const createClosure = 143;
+  static const loadCapture = 144;
+  static const loadGlobalInt = 145;
+  static const storeGlobalInt = 146;
+  static const loadGlobalDouble = 147;
+  static const storeGlobalDouble = 148;
+  static const loadGlobalBool = 149;
+  static const storeGlobalBool = 150;
+  static const loadGlobalObj = 151;
+  static const storeGlobalObj = 152;
+  static const createClass = 153;
+  static const loadSuper = 154;
+  static const loadThis = 155;
+  static const linkSuper = 156;
+  static const isType = 157;
+  static const isGroundType = 158;
+  static const assertType = 159;
+  static const loadType = 160;
+  static const loadTypeParam = 161;
+  static const resolveType = 162;
+  static const setTypeEnv = 163;
+  static const setCallTypeRecv = 164;
+  static const setCallTypeArgs = 165;
+  static const runtimeTypeOf = 166;
+  static const boxListTyped = 167;
+  static const boxMap = 168;
+  static const boxSet = 169;
+  static const internConst = 170;
+  static const createRecord = 171;
+  static const uninitField = 172;
+  static const loadLateField = 173;
+  static const storeLateFinalField = 174;
+  static const isUninitField = 175;
+  static const readNamedLateField = 176;
+  static const writeNamedLateFinalField = 177;
+  static const createLateLocal = 178;
+  static const setLateLocalInit = 179;
+  static const readLateLocal = 180;
+  static const writeLateLocal = 181;
+  static const enterTry = 182;
+  static const leaveTry = 183;
+  static const completeJump = 184;
+  static const resumeCompletion = 185;
+  static const caughtException = 186;
+  static const caughtStackTrace = 187;
+  static const throwObj = 188;
+  static const rethrowCaught = 189;
+  static const assertBool = 190;
+  static const beginAsync = 191;
+  static const awaitObj = 192;
+  static const returnAsync = 193;
+  static const returnAsyncNull = 194;
+  static const beginSyncGen = 195;
+  static const yieldSync = 196;
+  static const yieldSyncStar = 197;
+  static const beginAsyncGen = 198;
+  static const yieldAsync = 199;
+  static const yieldAsyncStar = 200;
+  static const newBridgeSuperShim = 201;
+  static const parentBridgeSuperShim = 202;
+  static const attachBridge = 203;
+  static const createInvocation = 204;
+  static const loadFieldObjWide = 205;
+  static const loadFieldIntWide = 206;
+  static const loadFieldDoubleWide = 207;
+  static const loadFieldBoolWide = 208;
+  static const loadFieldStrWide = 209;
+  static const storeFieldObjWide = 210;
+  static const storeFieldIntWide = 211;
+  static const storeFieldDoubleWide = 212;
+  static const storeFieldBoolWide = 213;
+  static const storeFieldStrWide = 214;
+  static const extraLoadInt = 215;
+  static const extraStoreInt = 216;
+  static const extraLoadDouble = 217;
+  static const extraStoreDouble = 218;
+  static const extraLoadObj = 219;
+  static const extraStoreObj = 220;
   static const instructions = <TypedInstruction>[
     TypedInstruction(
       'intImm',
@@ -1160,6 +1164,34 @@ abstract final class TypedOp {
     ),
     TypedInstruction(
       'callIndexInt',
+      TypedFormat.abx,
+      TypedImmediate.callSite,
+      true,
+      false,
+    ),
+    TypedInstruction(
+      'callIndexStr',
+      TypedFormat.abx,
+      TypedImmediate.callSite,
+      true,
+      false,
+    ),
+    TypedInstruction(
+      'callIndexSetStr',
+      TypedFormat.abx,
+      TypedImmediate.callSite,
+      true,
+      false,
+    ),
+    TypedInstruction(
+      'callBufWriteStr',
+      TypedFormat.abx,
+      TypedImmediate.callSite,
+      true,
+      false,
+    ),
+    TypedInstruction(
+      'callBufWriteCharCode',
       TypedFormat.abx,
       TypedImmediate.callSite,
       true,

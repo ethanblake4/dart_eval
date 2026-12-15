@@ -870,7 +870,7 @@ abstract final class TypedMachine {
           oStack[oBase + ((ins >> 8) & 0xFF)] = kind == 0
               ? TypedCollections.newMap(runtime)
               : kind == 1
-              ? <Object?, Object?>{}
+              ? TypedStringBackingMap()
               : TypedCollections.newConstMap(runtime);
           continue dispatch;
         case TypedOp.newSet:
@@ -1076,6 +1076,7 @@ abstract final class TypedMachine {
           oBase = nextOBase;
           pc = callee.entry;
           continue dispatch;
+        virtualCall:
         case TypedOp.callVirtual:
           final siteIdx = (ins >> 16) & 0xFFFF;
           final argBase = oBase + frame.function.objectLocals;
@@ -1275,89 +1276,21 @@ abstract final class TypedMachine {
               oStack[oBase + retReg] = value is $null ? null : value;
             }
           } else if (recv is TypedNativeMap) {
-            final key = (oStack[idxBase + 1] as $Value?) ?? const $null();
+            final key = oStack[idxBase + 1];
             oStack[idxBase] = null;
             oStack[idxBase + 1] = null;
-            final value = recv.$value[key] as $Value?;
+            final raw = recv.rawStringMap;
+            final value =
+                (raw != null
+                        ? (key is $String ? raw[key.$value] : null)
+                        : recv.$value[(key as $Value?) ?? const $null()])
+                    as $Value?;
             final retReg = (ins >> 8) & 0xFF;
             if (retReg != 255) {
               oStack[oBase + retReg] = value is $null ? null : value;
             }
           } else {
-            final siteIdx = (ins >> 16) & 0xFFFF;
-            final argBase = oBase + frame.function.objectLocals;
-            final member = TypedDispatch.resolveSlice(
-              program,
-              oStack,
-              argBase,
-              siteIdx,
-              runtime,
-            );
-            if (member != null) {
-              oStack[argBase] = member.receiver;
-              final callee = member.function;
-              final caller = frame;
-              final callerFn = caller.function;
-              final nextSp = state.sp + 1;
-              if (nextSp >= maxDepth) throw StackOverflowError();
-              var frames = state.frames;
-              if (nextSp >= frames.length) frames = state.growFrames();
-              final nextIBase = iBase + callerFn.intLocals;
-              final nextDBase = dBase + callerFn.doubleLocals;
-              final nextOBase = oBase + callerFn.objectLocals;
-              final iNeed = nextIBase + callee.intFrameSize;
-              if (iNeed > iStack.length) iStack = state.growIntStack(iNeed);
-              final dNeed = nextDBase + callee.doubleFrameSize;
-              if (dNeed > dStack.length) dStack = state.growDoubleStack(dNeed);
-              final oNeed = nextOBase + callee.objectFrameSize;
-              if (oNeed > oStack.length) oStack = state.growObjectStack(oNeed);
-              final child = frames[nextSp];
-              child.function = callee;
-              child.parent = caller;
-              child.returnPc = pc;
-              child.returnReg = (ins >> 8) & 0xFF;
-              child.iBase = nextIBase;
-              child.dBase = nextDBase;
-              child.oBase = nextOBase;
-              if (callee.hasExtraSpills) child.ensureExtraSpills(callee);
-              child.typeEnvironmentReceiver = member.receiver;
-              child.flags |= TypedFrame.flagHasTypeEnv;
-              state.sp = nextSp;
-              frame = child;
-              iBase = nextIBase;
-              dBase = nextDBase;
-              oBase = nextOBase;
-              pc = callee.entry;
-            } else {
-              final site = program.callSites[siteIdx];
-              final callTypeArguments =
-                  runtime == null || site.typeArguments.isEmpty
-                  ? site.typeArguments
-                  : runtime.resolveTypedCallTypeArguments(
-                      site.typeArguments,
-                      actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
-                      callableTypeArguments: frame.effectiveTypeArguments,
-                      typeEnvironment: frame.typeEnvironment,
-                    );
-              var res = TypedDispatch.invokeSlice(
-                program,
-                runtime,
-                oStack,
-                argBase,
-                siteIdx,
-                callTypeArguments,
-              );
-              res = TypedInterop.annotateBridgeFuture(
-                runtime,
-                res,
-                site.returnTypeId,
-                frame,
-              );
-              final retReg = (ins >> 8) & 0xFF;
-              if (retReg != 255) {
-                oStack[oBase + retReg] = res;
-              }
-            }
+            continue virtualCall;
           }
           continue dispatch;
         case TypedOp.callIndexInt:
@@ -1373,87 +1306,87 @@ abstract final class TypedMachine {
             }
           } else if (recv is TypedNativeMap) {
             oStack[idxBase] = null;
-            final value = recv.$value[$int(idx)] as $Value?;
+            final value = recv.rawStringMap != null
+                ? null
+                : recv.$value[$int(idx)] as $Value?;
             final retReg = (ins >> 8) & 0xFF;
             if (retReg != 255) {
               oStack[oBase + retReg] = value is $null ? null : value;
             }
           } else {
             oStack[idxBase + 1] = $int(idx);
-            final siteIdx = (ins >> 16) & 0xFFFF;
-            final argBase = oBase + frame.function.objectLocals;
-            final member = TypedDispatch.resolveSlice(
-              program,
-              oStack,
-              argBase,
-              siteIdx,
-              runtime,
-            );
-            if (member != null) {
-              oStack[argBase] = member.receiver;
-              final callee = member.function;
-              final caller = frame;
-              final callerFn = caller.function;
-              final nextSp = state.sp + 1;
-              if (nextSp >= maxDepth) throw StackOverflowError();
-              var frames = state.frames;
-              if (nextSp >= frames.length) frames = state.growFrames();
-              final nextIBase = iBase + callerFn.intLocals;
-              final nextDBase = dBase + callerFn.doubleLocals;
-              final nextOBase = oBase + callerFn.objectLocals;
-              final iNeed = nextIBase + callee.intFrameSize;
-              if (iNeed > iStack.length) iStack = state.growIntStack(iNeed);
-              final dNeed = nextDBase + callee.doubleFrameSize;
-              if (dNeed > dStack.length) dStack = state.growDoubleStack(dNeed);
-              final oNeed = nextOBase + callee.objectFrameSize;
-              if (oNeed > oStack.length) oStack = state.growObjectStack(oNeed);
-              final child = frames[nextSp];
-              child.function = callee;
-              child.parent = caller;
-              child.returnPc = pc;
-              child.returnReg = (ins >> 8) & 0xFF;
-              child.iBase = nextIBase;
-              child.dBase = nextDBase;
-              child.oBase = nextOBase;
-              if (callee.hasExtraSpills) child.ensureExtraSpills(callee);
-              child.typeEnvironmentReceiver = member.receiver;
-              child.flags |= TypedFrame.flagHasTypeEnv;
-              state.sp = nextSp;
-              frame = child;
-              iBase = nextIBase;
-              dBase = nextDBase;
-              oBase = nextOBase;
-              pc = callee.entry;
-            } else {
-              final site = program.callSites[siteIdx];
-              final callTypeArguments =
-                  runtime == null || site.typeArguments.isEmpty
-                  ? site.typeArguments
-                  : runtime.resolveTypedCallTypeArguments(
-                      site.typeArguments,
-                      actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
-                      callableTypeArguments: frame.effectiveTypeArguments,
-                      typeEnvironment: frame.typeEnvironment,
-                    );
-              var res = TypedDispatch.invokeSlice(
-                program,
-                runtime,
-                oStack,
-                argBase,
-                siteIdx,
-                callTypeArguments,
-              );
-              res = TypedInterop.annotateBridgeFuture(
-                runtime,
-                res,
-                site.returnTypeId,
-                frame,
-              );
-              final retReg = (ins >> 8) & 0xFF;
-              if (retReg != 255) {
-                oStack[oBase + retReg] = res;
-              }
+            continue virtualCall;
+          }
+          continue dispatch;
+        case TypedOp.callIndexStr:
+          final idxBase = oBase + frame.function.objectLocals;
+          final recv = oStack[idxBase];
+          final key = oStack[idxBase + 1] as String;
+          if (recv is TypedNativeMap) {
+            oStack[idxBase] = null;
+            oStack[idxBase + 1] = null;
+            final raw = recv.rawStringMap;
+            final value =
+                (raw != null ? raw[key] : recv.$value[$String(key)]) as $Value?;
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) {
+              oStack[oBase + retReg] = value is $null ? null : value;
             }
+          } else {
+            oStack[idxBase + 1] = $String(key);
+            continue virtualCall;
+          }
+          continue dispatch;
+        case TypedOp.callIndexSetStr:
+          final idxBase = oBase + frame.function.objectLocals;
+          final recv = oStack[idxBase];
+          final key = oStack[idxBase + 1] as String;
+          if (recv is TypedNativeMap && runtime != null) {
+            final val = oStack[idxBase + 2] as $Value?;
+            oStack[idxBase] = null;
+            oStack[idxBase + 1] = null;
+            oStack[idxBase + 2] = null;
+            recv.checkedSetString(runtime, key, val);
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) {
+              oStack[oBase + retReg] = null;
+            }
+          } else {
+            oStack[idxBase + 1] = $String(key);
+            continue virtualCall;
+          }
+          continue dispatch;
+        case TypedOp.callBufWriteStr:
+          final idxBase = oBase + frame.function.objectLocals;
+          final recv = oStack[idxBase];
+          final str = oStack[idxBase + 1] as String;
+          if (recv is $StringBuffer) {
+            oStack[idxBase] = null;
+            oStack[idxBase + 1] = null;
+            recv.$value.write(str);
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) {
+              oStack[oBase + retReg] = null;
+            }
+          } else {
+            oStack[idxBase + 1] = $String(str);
+            continue virtualCall;
+          }
+          continue dispatch;
+        case TypedOp.callBufWriteCharCode:
+          final idxBase = oBase + frame.function.objectLocals;
+          final recv = oStack[idxBase];
+          final codeUnit = iStack[iBase + frame.function.intLocals];
+          if (recv is $StringBuffer) {
+            oStack[idxBase] = null;
+            recv.$value.writeCharCode(codeUnit);
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) {
+              oStack[oBase + retReg] = null;
+            }
+          } else {
+            oStack[idxBase + 1] = $int(codeUnit);
+            continue virtualCall;
           }
           continue dispatch;
         case TypedOp.callAppend:
@@ -1469,80 +1402,7 @@ abstract final class TypedMachine {
               oStack[oBase + retReg] = null;
             }
           } else {
-            final siteIdx = (ins >> 16) & 0xFFFF;
-            final argBase = oBase + frame.function.objectLocals;
-            final member = TypedDispatch.resolveSlice(
-              program,
-              oStack,
-              argBase,
-              siteIdx,
-              runtime,
-            );
-            if (member != null) {
-              oStack[argBase] = member.receiver;
-              final callee = member.function;
-              final caller = frame;
-              final callerFn = caller.function;
-              final nextSp = state.sp + 1;
-              if (nextSp >= maxDepth) throw StackOverflowError();
-              var frames = state.frames;
-              if (nextSp >= frames.length) frames = state.growFrames();
-              final nextIBase = iBase + callerFn.intLocals;
-              final nextDBase = dBase + callerFn.doubleLocals;
-              final nextOBase = oBase + callerFn.objectLocals;
-              final iNeed = nextIBase + callee.intFrameSize;
-              if (iNeed > iStack.length) iStack = state.growIntStack(iNeed);
-              final dNeed = nextDBase + callee.doubleFrameSize;
-              if (dNeed > dStack.length) dStack = state.growDoubleStack(dNeed);
-              final oNeed = nextOBase + callee.objectFrameSize;
-              if (oNeed > oStack.length) oStack = state.growObjectStack(oNeed);
-              final child = frames[nextSp];
-              child.function = callee;
-              child.parent = caller;
-              child.returnPc = pc;
-              child.returnReg = (ins >> 8) & 0xFF;
-              child.iBase = nextIBase;
-              child.dBase = nextDBase;
-              child.oBase = nextOBase;
-              if (callee.hasExtraSpills) child.ensureExtraSpills(callee);
-              child.typeEnvironmentReceiver = member.receiver;
-              child.flags |= TypedFrame.flagHasTypeEnv;
-              state.sp = nextSp;
-              frame = child;
-              iBase = nextIBase;
-              dBase = nextDBase;
-              oBase = nextOBase;
-              pc = callee.entry;
-            } else {
-              final site = program.callSites[siteIdx];
-              final callTypeArguments =
-                  runtime == null || site.typeArguments.isEmpty
-                  ? site.typeArguments
-                  : runtime.resolveTypedCallTypeArguments(
-                      site.typeArguments,
-                      actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
-                      callableTypeArguments: frame.effectiveTypeArguments,
-                      typeEnvironment: frame.typeEnvironment,
-                    );
-              var res = TypedDispatch.invokeSlice(
-                program,
-                runtime,
-                oStack,
-                argBase,
-                siteIdx,
-                callTypeArguments,
-              );
-              res = TypedInterop.annotateBridgeFuture(
-                runtime,
-                res,
-                site.returnTypeId,
-                frame,
-              );
-              final retReg = (ins >> 8) & 0xFF;
-              if (retReg != 255) {
-                oStack[oBase + retReg] = res;
-              }
-            }
+            continue virtualCall;
           }
           continue dispatch;
         case TypedOp.callClosure:
@@ -2024,7 +1884,8 @@ abstract final class TypedMachine {
               ? null
               : oStack[oBase + superReg] as $Instance?;
           final rawTypeId = iStack[iBase + typeDescReg];
-          final runtimeTypeId = runtime == null
+          final runtimeTypeId =
+              runtime == null || runtime.isGroundDescriptor(rawTypeId)
               ? rawTypeId
               : runtime.resolveTypedEnvironmentType(
                   rawTypeId,
@@ -2061,14 +1922,18 @@ abstract final class TypedMachine {
           continue dispatch;
         case TypedOp.isType:
           final w2 = code[pc++];
+          final typeId = (ins >> 16) & 0xFFFF;
+          final val = oStack[oBase + (w2 & 0xFF)];
           iStack[iBase + ((ins >> 8) & 0xFF)] =
-              runtime!.isTypedValueTypeInCallableEnvironment(
-                oStack[oBase + (w2 & 0xFF)],
-                (ins >> 16) & 0xFFFF,
-                frame.effectiveTypeArguments,
-                typeEnvironment: frame.typeEnvironment,
-                actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
-              )
+              (runtime!.isGroundDescriptor(typeId) && val is! TypedHostFunction
+                  ? runtime.isTypedValueType(val, typeId)
+                  : runtime.isTypedValueTypeInCallableEnvironment(
+                      val,
+                      typeId,
+                      frame.effectiveTypeArguments,
+                      typeEnvironment: frame.typeEnvironment,
+                      actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+                    ))
               ? 1
               : 0;
           continue dispatch;
@@ -2086,13 +1951,17 @@ abstract final class TypedMachine {
           if (runtime != null) {
             final val = oStack[oBase + ((ins >> 8) & 0xFF)];
             final typeId = (ins >> 16) & 0xFFFF;
-            if (!runtime.isTypedValueTypeInCallableEnvironment(
-              val,
-              typeId,
-              frame.effectiveTypeArguments,
-              typeEnvironment: frame.typeEnvironment,
-              actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
-            )) {
+            final ok =
+                runtime.isGroundDescriptor(typeId) && val is! TypedHostFunction
+                ? runtime.isTypedValueType(val, typeId)
+                : runtime.isTypedValueTypeInCallableEnvironment(
+                    val,
+                    typeId,
+                    frame.effectiveTypeArguments,
+                    typeEnvironment: frame.typeEnvironment,
+                    actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+                  );
+            if (!ok) {
               TypedInterop.throwTypeError(runtime, val, typeId, frame);
             }
           }
@@ -2116,7 +1985,8 @@ abstract final class TypedMachine {
           continue dispatch;
         case TypedOp.resolveType:
           final typeId = (ins >> 16) & 0xFFFF;
-          iStack[iBase + ((ins >> 8) & 0xFF)] = runtime == null
+          iStack[iBase + ((ins >> 8) & 0xFF)] =
+              runtime == null || runtime.isGroundDescriptor(typeId)
               ? typeId
               : runtime.resolveTypedEnvironmentType(
                   typeId,
@@ -2155,7 +2025,8 @@ abstract final class TypedMachine {
         case TypedOp.boxListTyped:
           final w2 = code[pc++];
           final typeId = (ins >> 16) & 0xFFFF;
-          final runtimeTypeId = runtime == null
+          final runtimeTypeId =
+              runtime == null || runtime.isGroundDescriptor(typeId)
               ? typeId
               : runtime.resolveTypedEnvironmentType(
                   typeId,
@@ -2172,7 +2043,8 @@ abstract final class TypedMachine {
         case TypedOp.boxMap:
           final w2 = code[pc++];
           final typeId = (ins >> 16) & 0xFFFF;
-          final runtimeTypeId = runtime == null
+          final runtimeTypeId =
+              runtime == null || runtime.isGroundDescriptor(typeId)
               ? typeId
               : runtime.resolveTypedEnvironmentType(
                   typeId,
@@ -2189,7 +2061,8 @@ abstract final class TypedMachine {
         case TypedOp.boxSet:
           final w2 = code[pc++];
           final typeId = (ins >> 16) & 0xFFFF;
-          final runtimeTypeId = runtime == null
+          final runtimeTypeId =
+              runtime == null || runtime.isGroundDescriptor(typeId)
               ? typeId
               : runtime.resolveTypedEnvironmentType(
                   typeId,
@@ -2211,12 +2084,16 @@ abstract final class TypedMachine {
               ? src
               : runtime.internConst(
                   src,
-                  runtime.resolveTypedEnvironmentType(
-                    typeId,
-                    actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
-                    callableTypeArguments: frame.effectiveTypeArguments,
-                    typeEnvironment: frame.typeEnvironment,
-                  ),
+                  runtime.isGroundDescriptor(typeId)
+                      ? typeId
+                      : runtime.resolveTypedEnvironmentType(
+                          typeId,
+                          actualOwnerType: frame.typeEnvironmentOwnerType(
+                            runtime,
+                          ),
+                          callableTypeArguments: frame.effectiveTypeArguments,
+                          typeEnvironment: frame.typeEnvironment,
+                        ),
                 );
           continue dispatch;
         case TypedOp.createRecord:
@@ -2316,7 +2193,17 @@ abstract final class TypedMachine {
           oStack[oBase + ((ins >> 8) & 0xFF)] = TypedExceptions.trace(frame);
           continue dispatch;
         case TypedOp.throwObj:
-          throw WrappedException(oStack[oBase + ((ins >> 8) & 0xFF)]!);
+          final thrown = oStack[oBase + ((ins >> 8) & 0xFF)]!;
+          final targetPc = TypedExceptions.throwInVm(frame, thrown, runtime);
+          if (targetPc >= 0) {
+            frame = state.frames[state.sp];
+            iBase = frame.iBase;
+            dBase = frame.dBase;
+            oBase = frame.oBase;
+            pc = targetPc;
+            continue dispatch;
+          }
+          throw WrappedException(thrown);
         case TypedOp.rethrowCaught:
           TypedExceptions.rethrowCaught(program, frame, (ins >> 16) & 0xFFFF);
         case TypedOp.assertBool:

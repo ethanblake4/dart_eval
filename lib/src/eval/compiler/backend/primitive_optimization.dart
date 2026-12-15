@@ -113,14 +113,46 @@ void optimizePrimitives(
           code[i] = alu.Increment(op.writesTo!, op.right);
         }
       } else if (op is objects.InvokeDynamic &&
-          op.name == '[]' &&
-          op.args.length == 1 &&
-          op.positionalCount == 1 &&
           op.namedNames.isEmpty &&
-          op.typeArguments.isEmpty) {
-        final box = definition(op.args.single);
-        if (box is primitives.BoxInt) {
-          code[i] = op.withUnboxedIndex(box.source);
+          op.typeArguments.isEmpty &&
+          op.positionalCount == op.args.length) {
+        if (op.name == '[]' && op.args.length == 1) {
+          final box = definition(op.args.single);
+          if (box is primitives.BoxInt) {
+            code[i] = op.withUnboxedArgs(
+              [box.source],
+              objects.UnboxedCallKind.indexInt,
+            );
+          } else if (box is primitives.BoxString) {
+            code[i] = op.withUnboxedArgs(
+              [box.source],
+              objects.UnboxedCallKind.indexStr,
+            );
+          }
+        } else if (op.name == '[]=' && op.args.length == 2) {
+          final box = definition(op.args[0]);
+          if (box is primitives.BoxString) {
+            code[i] = op.withUnboxedArgs(
+              [box.source, op.args[1]],
+              objects.UnboxedCallKind.indexSetStr,
+            );
+          }
+        } else if (op.name == 'write' && op.args.length == 1) {
+          final box = definition(op.args.single);
+          if (box is primitives.BoxString) {
+            code[i] = op.withUnboxedArgs(
+              [box.source],
+              objects.UnboxedCallKind.bufWriteStr,
+            );
+          }
+        } else if (op.name == 'writeCharCode' && op.args.length == 1) {
+          final box = definition(op.args.single);
+          if (box is primitives.BoxInt) {
+            code[i] = op.withUnboxedArgs(
+              [box.source],
+              objects.UnboxedCallKind.bufWriteCharCode,
+            );
+          }
         }
       }
     }

@@ -684,17 +684,20 @@ class TypedProgram {
         }
         if (last.immediate == TypedImmediate.callSite) {
           final site = callSites[index];
-          if ((opcode == TypedOp.callIndex || opcode == TypedOp.callIndexInt) &&
+          if ((opcode == TypedOp.callIndex ||
+                  opcode == TypedOp.callIndexInt ||
+                  opcode == TypedOp.callIndexStr) &&
               !site.isIndexRead) {
             throw const FormatException('Invalid indexed-read call site');
           }
           if (opcode == TypedOp.callAppend && !site.isListAppend) {
             throw const FormatException('Invalid list-append call site');
           }
-          if (opcode == TypedOp.callIndexInt) {
+          if (opcode == TypedOp.callIndexInt ||
+              opcode == TypedOp.callBufWriteCharCode) {
             if (objectOut < 2 || intOut < 1) {
               throw const FormatException(
-                'Insufficient outgoing storage for int-indexed member call',
+                'Insufficient outgoing storage for int-arg member call',
               );
             }
           } else if (site.argumentCount + 1 > objectOut) {
@@ -792,6 +795,10 @@ class TypedProgram {
       case TypedOp.callVirtual:
       case TypedOp.callIndex:
       case TypedOp.callIndexInt:
+      case TypedOp.callIndexStr:
+      case TypedOp.callIndexSetStr:
+      case TypedOp.callBufWriteStr:
+      case TypedOp.callBufWriteCharCode:
       case TypedOp.callAppend:
         final idx = (ins >> 16) & 0xFFFF;
         if (idx >= callSites.length) return true;
