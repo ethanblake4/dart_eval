@@ -191,9 +191,9 @@ final class TypedMachineState {
   Int64List iStack = Int64List(2048);
   Float64List dStack = Float64List(1024);
   List<Object?> oStack = List<Object?>.filled(2048, null);
-  List<TypedFrame> frames = List<TypedFrame>.generate(
+  late List<TypedFrame> frames = List<TypedFrame>.generate(
     64,
-    (_) => TypedFrame._pooled(),
+    (i) => TypedFrame._pooled(this, i),
     growable: false,
   );
 
@@ -205,7 +205,7 @@ final class TypedMachineState {
     final nextLen = frames.length * 2;
     final next = List<TypedFrame>.generate(
       nextLen,
-      (i) => i < frames.length ? frames[i] : TypedFrame._pooled(),
+      (i) => i < frames.length ? frames[i] : TypedFrame._pooled(this, i),
       growable: false,
     );
     frames = next;
@@ -268,7 +268,9 @@ final class TypedMachineState {
 class TypedFrame {
   TypedFrame(this.function, [this.parent]) : flags = 0;
 
-  TypedFrame._pooled() : function = _sentinelFunction, flags = 0;
+  TypedFrame._pooled(this._state, this._slotIndex)
+    : function = _sentinelFunction,
+      flags = 0;
 
   static const int flagHasEnv = 1;
   static const int flagHasTypeEnv = 2;
@@ -422,7 +424,7 @@ class TypedFrame {
       if (_slotIndex >= 0 &&
           _slotIndex < state.frames.length &&
           identical(state.frames[_slotIndex], this)) {
-        state.frames[_slotIndex] = TypedFrame._pooled();
+        state.frames[_slotIndex] = TypedFrame._pooled(state, _slotIndex);
       }
       state.sp = _slotIndex - 1;
       _state = null;
@@ -484,8 +486,9 @@ class TypedFrame {
       ..flags = flags;
     if (savedI != null) copy.savedI = Int64List.fromList(savedI!);
     if (savedD != null) copy.savedD = Float64List.fromList(savedD!);
-    if (savedO != null)
+    if (savedO != null) {
       copy.savedO = List<Object?>.of(savedO!, growable: false);
+    }
     if (extraIntSpills != null) {
       copy.extraIntSpills = Int64List.fromList(extraIntSpills!);
     }

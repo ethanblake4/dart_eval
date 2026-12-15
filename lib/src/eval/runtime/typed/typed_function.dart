@@ -108,6 +108,11 @@ class TypedFunction {
   bool get hasExtraSpills =>
       extraIntSpills != 0 || extraDoubleSpills != 0 || extraObjectSpills != 0;
 
+  /// Whether any instruction in this function can inspect the frame's type
+  /// environment (`typeEnvironmentReceiver` / `typeArguments`). Defaults to
+  /// true for standalone functions; [TypedProgram] computes the exact value.
+  bool get usesTypeEnv => true;
+
   List<int> get layout => [
     entry,
     intLocals,

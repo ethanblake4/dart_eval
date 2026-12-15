@@ -111,6 +111,15 @@ class TypedProgram {
   final List<TypedCompletionJump> completionJumps;
   final int entryFunction;
 
+  /// Per-call-site class-indexed inline caches (lazily populated at runtime).
+  late final List<TypedCallSiteCache?> callSiteCaches =
+      List<TypedCallSiteCache?>.filled(callSites.length, null);
+
+  /// Precomputed host-method fast-path tag per call site.
+  late final Uint8List callSiteHostKinds = Uint8List.fromList([
+    for (final site in callSites) TypedHostFastKind.classify(site),
+  ]);
+
   late final Map<int, TypedClosureDescriptor> _boundReceiverDescriptors =
       _indexBoundReceiverDescriptors();
 
@@ -561,13 +570,16 @@ class TypedProgram {
         }
         functionIndex++;
       }
-      final function = ordered[functionIndex];
+      final function = ordered[functionIndex] as _ProgramFunction;
       final ins = code[pc];
       final opcode = ins & 0xFF;
       if (opcode >= TypedOp.instructions.length) {
         throw FormatException('Unknown typed opcode $opcode', code, pc);
       }
       last = TypedOp.instructions[opcode];
+      if (!function.usesTypeEnv && _opcodeUsesTypeEnv(opcode, ins)) {
+        function.usesTypeEnv = true;
+      }
       final end = pc + last.length;
       if (end > code.length) {
         throw FormatException('Truncated ${last.name}', code, pc);
@@ -755,13 +767,52 @@ class TypedProgram {
       }
     }
   }
+
+  bool _opcodeUsesTypeEnv(int opcode, int ins) {
+    switch (opcode) {
+      case TypedOp.callExternal:
+      case TypedOp.createClosure:
+      case TypedOp.createClass:
+      case TypedOp.isType:
+      case TypedOp.assertType:
+      case TypedOp.loadTypeParam:
+      case TypedOp.resolveType:
+      case TypedOp.setCallTypeArgs:
+      case TypedOp.boxListTyped:
+      case TypedOp.boxMap:
+      case TypedOp.boxSet:
+      case TypedOp.internConst:
+      case TypedOp.createRecord:
+      case TypedOp.beginAsync:
+      case TypedOp.awaitObj:
+      case TypedOp.beginSyncGen:
+      case TypedOp.beginAsyncGen:
+      case TypedOp.attachBridge:
+        return true;
+      case TypedOp.callVirtual:
+      case TypedOp.callIndex:
+      case TypedOp.callIndexInt:
+      case TypedOp.callAppend:
+        final idx = (ins >> 16) & 0xFFFF;
+        if (idx >= callSites.length) return true;
+        final site = callSites[idx];
+        return site.typeArguments.isNotEmpty || site.returnTypeId != -1;
+      case TypedOp.callClosure:
+        final idx = (ins >> 16) & 0xFFFF;
+        if (idx >= closureCalls.length) return true;
+        return closureCalls[idx].typeArguments.isNotEmpty;
+      default:
+        return false;
+    }
+  }
 }
 
 /// Own the signature before caching derived locations. Public TypedFunction
 /// values can be const or refer to a caller-owned mutable argument list.
 final class _ProgramFunction extends TypedFunction {
   _ProgramFunction(TypedFunction source)
-    : super(
+    : usesTypeEnv = source.typeParameterOwners.isNotEmpty,
+      super(
         source.entry,
         debugName: source.debugName,
         intLocals: source.intLocals,
@@ -777,6 +828,9 @@ final class _ProgramFunction extends TypedFunction {
         typeParameterOwners: List.unmodifiable(source.typeParameterOwners),
         resultKind: source.resultKind,
       );
+
+  @override
+  bool usesTypeEnv;
 
   @override
   late final TypedCallLayout callLayout = super.callLayout;

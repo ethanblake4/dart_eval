@@ -829,6 +829,19 @@ class $Map<K, V> implements Map<K, V>, $Instance {
 
   static const $Function __indexSet = $Function(_indexSet);
 
+  static $Value? $checkedIndexSet(
+    Runtime runtime,
+    $Map wrapper,
+    $Value? key,
+    $Value? value,
+  ) {
+    if (wrapper._unmodifiable) {
+      return wrapper.$value[wrapper._identityKey(key)] = value;
+    }
+    wrapper._checkEntry(runtime, key, value);
+    return wrapper.$value[wrapper._identityKey(key, writing: true)] = value;
+  }
+
   static $Value? _indexSet(
     Runtime runtime,
     $Value? target,
@@ -836,14 +849,12 @@ class $Map<K, V> implements Map<K, V>, $Instance {
     Object? s,
     Object? c,
   ) {
-    final wrapper = target as $Map;
-    final key = (r as $Value?);
-    final value = (s as $Value?);
-    if (wrapper._unmodifiable) {
-      return wrapper.$value[wrapper._identityKey(key)] = value;
-    }
-    wrapper._checkEntry(runtime, key, value);
-    return wrapper.$value[wrapper._identityKey(key, writing: true)] = value;
+    return $checkedIndexSet(
+      runtime,
+      target as $Map,
+      r as $Value?,
+      s as $Value?,
+    );
   }
 
   static const $Function __addAll = $Function(_addAll);

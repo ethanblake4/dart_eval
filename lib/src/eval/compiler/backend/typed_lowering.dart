@@ -1105,7 +1105,13 @@ class _LoweringSession {
           final target = value(op.target);
           final src = value(op.source);
           if (rep == MachineRepresentation.object) {
-            lowered.add(cfg.Assign(target, src));
+            if (nativeLists.contains(op.source)) {
+              lowered.add(cfg.Assign(target, src));
+            } else {
+              lowered.add(
+                _RegOp(TypedOp.unboxCollection, dst: target, src: [src]),
+              );
+            }
           } else {
             final opcode = switch (rep) {
               MachineRepresentation.integer => TypedOp.unboxInt,

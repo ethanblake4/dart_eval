@@ -50,7 +50,26 @@ final class TypedClosure extends EvalFunction {
            definingTypeArguments.isEmpty &&
            definingTypeEnvironment == null &&
            _runtimeTypeIdOverride == null,
-       function = program.functions[descriptor.functionId];
+       function = program.functions[descriptor.functionId] {
+    final noTypeEnv =
+        descriptor.defaultTypeArguments.isEmpty &&
+        definingTypeEnvironmentReceiver == null &&
+        definingTypeArguments.isEmpty &&
+        definingTypeEnvironment == null &&
+        function.typeParameterOwners.isEmpty &&
+        descriptor.positionalCount == descriptor.requiredPositional &&
+        descriptor.namedNames.isEmpty &&
+        !descriptor.needsCovariantParameterChecks;
+    fastDirect = noTypeEnv && descriptor.hasEnvironment && !descriptor.boundReceiver;
+    fastBound =
+        noTypeEnv &&
+        !descriptor.hasEnvironment &&
+        descriptor.boundReceiver &&
+        function.argumentKinds.length == descriptor.argumentCount + 1 &&
+        function.argumentKinds.every((k) => k == TypedArgumentKind.object) &&
+        (function.resultKind == null ||
+            function.resultKind == TypedArgumentKind.object);
+  }
 
   final TypedProgram program;
   final TypedClosureDescriptor descriptor;
@@ -61,6 +80,8 @@ final class TypedClosure extends EvalFunction {
   final List<int> definingTypeArguments;
   final TypedTypeEnvironment? definingTypeEnvironment;
   final bool plainCapturedEntry;
+  late bool fastDirect;
+  late bool fastBound;
   final int? _runtimeTypeIdOverride;
   int? _resolvedRuntimeTypeId;
   List<int>? _resolvedDefaultTypeArguments;

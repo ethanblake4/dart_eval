@@ -95,8 +95,7 @@ void optimizePrimitives(
           !op.isLateFinal &&
           op.rep == MachineRepresentation.object) {
         final primitive = _primitiveBox(definition(op.value));
-        if (primitive != null &&
-            primitive.representation != MachineRepresentation.string) {
+        if (primitive != null) {
           code[i] = objects.SetPropertyStatic(
             op.object,
             op.index,

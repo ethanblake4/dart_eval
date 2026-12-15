@@ -2,16 +2,361 @@ import 'package:dart_eval/src/eval/runtime/class.dart';
 import 'package:dart_eval/src/eval/bridge/runtime_bridge.dart';
 import 'package:dart_eval/src/eval/runtime/runtime.dart';
 import 'package:dart_eval/src/eval/runtime/function.dart';
+import 'package:dart_eval/stdlib/core.dart'
+    show
+        $Iterator,
+        $List,
+        $Map,
+        $String,
+        $StringBuffer,
+        $bool,
+        $double,
+        $int,
+        $null;
 
 import 'typed_call_site.dart';
 import 'typed_closure.dart';
+import 'typed_closure_descriptor.dart';
 import 'typed_function.dart';
 import 'typed_instance.dart';
 import 'typed_interop.dart';
+import 'typed_native_list.dart';
+import 'typed_native_map.dart';
 import 'typed_program.dart';
 
 /// Resolve members outside the arithmetic loop without moving their arguments.
 abstract final class TypedDispatch {
+  /// Sentinel returned by [invokeHostFast] when the receiver/method pair is not
+  /// handled by a host fast path.
+  static const Object unhandled = Object();
+
+  static final $bool _boxedTrue = $bool(true);
+  static final $bool _boxedFalse = $bool(false);
+  static final $String _boxedTrueStr = $String('true');
+  static final $String _boxedFalseStr = $String('false');
+  static final $String _boxedNullStr = $String('null');
+
+  /// Outlined host SDK fast-path dispatcher so the VM's hot `_dispatch` loop
+  /// stays compact while avoiding `$Closure` allocations and bridge overhead
+  /// on common `StringBuffer`, `List`, `Map`, `String`, and `Iterator` calls.
+  @pragma('vm:never-inline')
+  static Object? invokeHostFast(
+    int hostKind,
+    Object? recv,
+    List<Object?> oStack,
+    int argBase,
+    Runtime? runtime,
+  ) {
+    switch (hostKind) {
+      case TypedHostFastKind.bufWrite:
+        if (recv is $StringBuffer) {
+          final a = oStack[argBase + 1];
+          oStack[argBase] = null;
+          oStack[argBase + 1] = null;
+          if (a == null || a is $null) {
+            recv.$value.write(null);
+          } else if (a is $String) {
+            recv.$value.write(a.$value);
+          } else if (a is $int) {
+            recv.$value.write(a.$value);
+          } else if (a is $double) {
+            recv.$value.write(a.$value);
+          } else if (a is $bool) {
+            recv.$value.write(a.$value);
+          } else {
+            recv.$value.write(
+              TypedInterop.exportExternal(a, runtime: runtime),
+            );
+          }
+          return null;
+        }
+      case TypedHostFastKind.bufWriteCharCode:
+        if (recv is $StringBuffer) {
+          final a = oStack[argBase + 1];
+          if (a is $int) {
+            oStack[argBase] = null;
+            oStack[argBase + 1] = null;
+            recv.$value.writeCharCode(a.$value);
+            return null;
+          }
+        }
+      case TypedHostFastKind.toStringMethod:
+        if (recv is $String) {
+          oStack[argBase] = null;
+          return recv;
+        } else if (recv is $StringBuffer) {
+          oStack[argBase] = null;
+          return $String(recv.$value.toString());
+        } else if (recv is $int) {
+          oStack[argBase] = null;
+          return $String(recv.$value.toString());
+        } else if (recv is $double) {
+          oStack[argBase] = null;
+          return $String(recv.$value.toString());
+        } else if (recv is $bool) {
+          oStack[argBase] = null;
+          return recv.$value ? _boxedTrueStr : _boxedFalseStr;
+        } else if (recv == null || recv is $null) {
+          oStack[argBase] = null;
+          return _boxedNullStr;
+        }
+      case TypedHostFastKind.moveNextMethod:
+        if (recv is $Iterator) {
+          oStack[argBase] = null;
+          return recv.$value.moveNext() ? _boxedTrue : _boxedFalse;
+        }
+      case TypedHostFastKind.currentGetter:
+        if (recv is $Iterator) {
+          oStack[argBase] = null;
+          final cur = recv.$value.current;
+          if (cur == null || cur is $null) return null;
+          if (cur is $Value) return cur;
+          return (cur is List || cur is Map || cur is Set)
+              ? TypedInterop.boxExternal(cur, runtime: runtime)
+              : runtime!.wrapAlways(cur);
+        }
+      case TypedHostFastKind.isEmptyGetter:
+        if (recv is TypedNativeList) {
+          oStack[argBase] = null;
+          return recv.$value.isEmpty ? _boxedTrue : _boxedFalse;
+        } else if (recv is TypedNativeMap) {
+          oStack[argBase] = null;
+          return recv.$value.isEmpty ? _boxedTrue : _boxedFalse;
+        } else if (recv is $String) {
+          oStack[argBase] = null;
+          return recv.$value.isEmpty ? _boxedTrue : _boxedFalse;
+        } else if (recv is $StringBuffer) {
+          oStack[argBase] = null;
+          return recv.$value.isEmpty ? _boxedTrue : _boxedFalse;
+        }
+      case TypedHostFastKind.isNotEmptyGetter:
+        if (recv is TypedNativeList) {
+          oStack[argBase] = null;
+          return recv.$value.isNotEmpty ? _boxedTrue : _boxedFalse;
+        } else if (recv is TypedNativeMap) {
+          oStack[argBase] = null;
+          return recv.$value.isNotEmpty ? _boxedTrue : _boxedFalse;
+        } else if (recv is $String) {
+          oStack[argBase] = null;
+          return recv.$value.isNotEmpty ? _boxedTrue : _boxedFalse;
+        } else if (recv is $StringBuffer) {
+          oStack[argBase] = null;
+          return recv.$value.isNotEmpty ? _boxedTrue : _boxedFalse;
+        }
+      case TypedHostFastKind.lengthGetter:
+        if (recv is TypedNativeList) {
+          oStack[argBase] = null;
+          return $int(recv.$value.length);
+        } else if (recv is TypedNativeMap) {
+          oStack[argBase] = null;
+          return $int(recv.$value.length);
+        } else if (recv is $String) {
+          oStack[argBase] = null;
+          return $int(recv.$value.length);
+        } else if (recv is $StringBuffer) {
+          oStack[argBase] = null;
+          return $int(recv.$value.length);
+        }
+      case TypedHostFastKind.toListMethod:
+        if (recv is TypedNativeList) {
+          oStack[argBase] = null;
+          return TypedNativeList.wrap(
+            List<Object?>.of(recv.$value, growable: true),
+            runtime: recv.typedRuntime,
+            runtimeTypeId: recv.typedRuntimeTypeId,
+          );
+        }
+      case TypedHostFastKind.containsKeyMethod:
+        if (recv is TypedNativeMap) {
+          final key = oStack[argBase + 1];
+          oStack[argBase] = null;
+          oStack[argBase + 1] = null;
+          return recv.$value.containsKey(key ?? const $null())
+              ? _boxedTrue
+              : _boxedFalse;
+        }
+      case TypedHostFastKind.removeMethod:
+        if (recv is TypedNativeList) {
+          final target = oStack[argBase + 1];
+          oStack[argBase] = null;
+          oStack[argBase + 1] = null;
+          final list = recv.$value;
+          for (var k = 0; k < list.length; k++) {
+            final elem = list[k];
+            if (identical(elem, target) ||
+                TypedInterop.equals(runtime, elem, target)) {
+              list.removeAt(k);
+              return _boxedTrue;
+            }
+          }
+          return _boxedFalse;
+        }
+      case TypedHostFastKind.indexSetMethod:
+        if (recv is TypedNativeMap && runtime != null) {
+          final key = oStack[argBase + 1] as $Value?;
+          final val = oStack[argBase + 2] as $Value?;
+          oStack[argBase] = null;
+          oStack[argBase + 1] = null;
+          oStack[argBase + 2] = null;
+          $Map.$checkedIndexSet(runtime, recv, key, val);
+          return null;
+        } else if (recv is TypedNativeList && runtime != null) {
+          final idxVal = oStack[argBase + 1];
+          if (idxVal is $int) {
+            final val = oStack[argBase + 2] as $Value?;
+            oStack[argBase] = null;
+            oStack[argBase + 1] = null;
+            oStack[argBase + 2] = null;
+            $List.$checkedIndexSet(runtime, recv, idxVal.$value, val);
+            return null;
+          }
+        }
+    }
+    return unhandled;
+  }
+
+  /// Initialize or reset a per-call-site cache for [runtime], then resolve.
+  @pragma('vm:never-inline')
+  static TypedFunction? resolveAndCacheInit(
+    TypedProgram program,
+    TypedInstance receiver,
+    List<Object?> oStack,
+    int argBase,
+    int siteIndex,
+    Runtime? runtime,
+  ) {
+    final ic = TypedCallSiteCache(program.classes.length, runtime);
+    program.callSiteCaches[siteIndex] = ic;
+    return resolveAndCache(
+      program,
+      ic,
+      receiver,
+      oStack,
+      argBase,
+      siteIndex,
+      runtime,
+    );
+  }
+
+  /// Check exact arguments for a cached non-generic bound method against the
+  /// CURRENT [receiver]'s runtime type (safe across distinct generic
+  /// instantiations of the same class).
+  @pragma('vm:never-inline')
+  static void checkDescriptorArgs(
+    TypedClosureDescriptor descriptor,
+    TypedInstance receiver,
+    List<Object?> oStack,
+    int firstArgIndex,
+    Runtime? runtime,
+  ) {
+    final paramTypes = descriptor.parameterTypeIds;
+    if (runtime != null) {
+      final ownerType = receiver.dispatchRoot.$getRuntimeType(runtime);
+      for (var i = 0; i < paramTypes.length; i++) {
+        final typeId = paramTypes[i];
+        if (typeId < 0) continue;
+        final value = oStack[firstArgIndex + i];
+        if (!runtime.isTypedValueTypeInClassEnvironment(
+          value,
+          typeId,
+          ownerType,
+        )) {
+          final expectedType = runtime.resolveTypedEnvironmentType(
+            typeId,
+            actualOwnerType: ownerType,
+            callableTypeArguments: const [],
+          );
+          TypedInterop.throwTypeError(runtime, value, expectedType);
+        }
+      }
+      return;
+    }
+    for (var i = 0; i < paramTypes.length; i++) {
+      if (oStack[firstArgIndex + i] == null &&
+          !descriptor.parameterNullable[i]) {
+        throw TypeError();
+      }
+    }
+  }
+
+  /// Populate a missing entry in [ic] for `receiver.dispatchRoot.classId` and
+  /// verify exact arguments if needed. Returns the resolved [TypedFunction] for
+  /// direct frame entry, or `null` to fall back to [invokeSlice].
+  @pragma('vm:never-inline')
+  static TypedFunction? resolveAndCache(
+    TypedProgram program,
+    TypedCallSiteCache ic,
+    TypedInstance receiver,
+    List<Object?> oStack,
+    int argBase,
+    int siteIndex,
+    Runtime? runtime,
+  ) {
+    if (receiver.runtime != null && !identical(receiver.runtime, runtime)) {
+      return null;
+    }
+    final root = receiver.dispatchRoot;
+    final cid = root.classId;
+    final site = program.callSites[siteIndex];
+    final member = root.resolve(
+      site.kind,
+      site.name,
+      callerLibrary: site.callerLibrary,
+    );
+    if (member == null || !identical(member.receiver.program, program)) {
+      ic.hops[cid] = -2;
+      return null;
+    }
+    final function = member.function;
+    if (site.typeArguments.isNotEmpty ||
+        site.namedNames.isNotEmpty ||
+        site.positionalCount != site.argumentCount ||
+        function.argumentKinds.length != site.argumentCount + 1 ||
+        (function.resultKind != TypedArgumentKind.object &&
+            function.resultKind != null)) {
+      ic.hops[cid] = -2;
+      return null;
+    }
+    var hops = 0;
+    Object? cur = root;
+    while (!identical(cur, member.receiver)) {
+      if (cur is! TypedInstance || hops >= 127) {
+        ic.hops[cid] = -2;
+        return null;
+      }
+      cur = cur.superclass;
+      hops++;
+    }
+    final descriptor = program.boundReceiverDescriptor(member.functionId);
+    final isTrusted =
+        site.argumentCount == 0 ||
+        descriptor == null ||
+        member.acceptsArgumentTypes(site.argumentTypes);
+    if (!isTrusted) {
+      if (descriptor.typeParameterBounds.isNotEmpty ||
+          descriptor.defaultTypeArguments.isNotEmpty ||
+          descriptor.instantiationTypeArguments.isNotEmpty) {
+        ic.hops[cid] = -2;
+        return null;
+      }
+      ic.descriptors[cid] = descriptor;
+      checkDescriptorArgs(
+        descriptor,
+        member.receiver,
+        oStack,
+        argBase + 1,
+        runtime,
+      );
+    }
+    ic.functions[cid] = function;
+    ic.trusted[cid] = isTrusted ? 1 : 0;
+    ic.hops[cid] = hops;
+    if (!identical(member.receiver, receiver)) {
+      oStack[argBase] = member.receiver;
+    }
+    return function;
+  }
+
   /// Resolve directly against an argument slice on [oStack] where
   /// `oStack[argBase]` is the receiver and `oStack[argBase + 1 ..]` are args.
   @pragma('vm:never-inline')

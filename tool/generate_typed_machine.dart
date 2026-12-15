@@ -67,19 +67,19 @@ List<Instruction> specification() {
   );
   add(
     'intConst',
-    'iStack[iBase + ((ins >> 8) & 0xFF)] = integers[(ins >> 16) & 0xFFFF];',
+    'iStack[iBase + ((ins >> 8) & 0xFF)] = program.integers[(ins >> 16) & 0xFFFF];',
     format: Format.abx,
     immediate: 'intConstant',
   );
   add(
     'doubleConst',
-    'dStack[dBase + ((ins >> 8) & 0xFF)] = doubles[(ins >> 16) & 0xFFFF];',
+    'dStack[dBase + ((ins >> 8) & 0xFF)] = program.doubles[(ins >> 16) & 0xFFFF];',
     format: Format.abx,
     immediate: 'doubleConstant',
   );
   add(
     'objConst',
-    'oStack[oBase + ((ins >> 8) & 0xFF)] = objects[(ins >> 16) & 0xFFFF];',
+    'oStack[oBase + ((ins >> 8) & 0xFF)] = program.objects[(ins >> 16) & 0xFFFF];',
     format: Format.abx,
     immediate: 'objectConstant',
   );
@@ -361,6 +361,10 @@ List<Instruction> specification() {
     mayThrow: true,
   );
   add(
+    'unboxCollection',
+    r'final v = oStack[oBase + ((ins >> 16) & 0xFF)]; oStack[oBase + ((ins >> 8) & 0xFF)] = v is $Value ? v.$value : v;',
+  );
+  add(
     'intFromObjRaw',
     'iStack[iBase + ((ins >> 8) & 0xFF)] = oStack[oBase + ((ins >> 16) & 0xFF)] as int;',
     mayThrow: true,
@@ -409,7 +413,7 @@ List<Instruction> specification() {
   );
   add(
     'listGet',
-    'oStack[oBase + ((ins >> 8) & 0xFF)] = (oStack[oBase + ((ins >> 16) & 0xFF)] as List<Object?>)[iStack[iBase + ((ins >> 24) & 0xFF)]];',
+    r'final v = (oStack[oBase + ((ins >> 16) & 0xFF)] as List<Object?>)[iStack[iBase + ((ins >> 24) & 0xFF)]]; oStack[oBase + ((ins >> 8) & 0xFF)] = v is $null ? null : v;',
     mayThrow: true,
   );
   add(
@@ -424,7 +428,7 @@ List<Instruction> specification() {
   );
   add(
     'mapGet',
-    "final m = oStack[oBase + ((ins >> 16) & 0xFF)]; final k = oStack[oBase + ((ins >> 24) & 0xFF)]; oStack[oBase + ((ins >> 8) & 0xFF)] = m is TypedInstance ? TypedInterop.invoke(runtime, m, '[]', 1, k, null) : (m as Map<Object?, Object?>)[k];",
+    r"final m = oStack[oBase + ((ins >> 16) & 0xFF)]; final k = oStack[oBase + ((ins >> 24) & 0xFF)]; final v = m is TypedInstance ? TypedInterop.invoke(runtime, m, '[]', 1, k, null) : (m as Map<Object?, Object?>)[k]; oStack[oBase + ((ins >> 8) & 0xFF)] = v is $null ? null : v;",
     mayThrow: true,
   );
   add(
@@ -459,7 +463,7 @@ List<Instruction> specification() {
   );
   add(
     'isNativeCollection',
-    r'final v = oStack[oBase + ((ins >> 16) & 0xFF)]; final kind = (ins >> 24) & 0xFF; iStack[iBase + ((ins >> 8) & 0xFF)] = (kind == 0 ? v is List : kind == 1 ? v is Set : kind == 2 ? v is Map : (v is TypedNativeList || v is $MappedListView)) ? 1 : 0;',
+    r'final v = oStack[oBase + ((ins >> 16) & 0xFF)]; final kind = (ins >> 24) & 0xFF; iStack[iBase + ((ins >> 8) & 0xFF)] = (kind == 0 ? (v is List || v is TypedNativeList) : kind == 1 ? v is Set : kind == 2 ? (v is Map || v is TypedNativeMap) : (v is TypedNativeList || v is $MappedListView)) ? 1 : 0;',
   );
   add(
     'boxList',
@@ -556,8 +560,9 @@ List<Instruction> specification() {
       '''final callee = $calleeExpr;
           final caller = frame;
           final callerFn = caller.function;
-          final nextSp = sp + 1;
+          final nextSp = state.sp + 1;
           if (nextSp >= maxDepth) throw StackOverflowError();
+          var frames = state.frames;
           if (nextSp >= frames.length) frames = state.growFrames();
           final nextIBase = iBase + callerFn.intLocals;
           final nextDBase = dBase + callerFn.doubleLocals;
@@ -576,10 +581,9 @@ List<Instruction> specification() {
           child.iBase = nextIBase;
           child.dBase = nextDBase;
           child.oBase = nextOBase;
-          child.attach(state, nextSp);
           if (callee.hasExtraSpills) child.ensureExtraSpills(callee);
           $setupChild
-          state.sp = sp = nextSp;
+          state.sp = nextSp;
           frame = child;
           iBase = nextIBase;
           dBase = nextDBase;
@@ -588,7 +592,7 @@ List<Instruction> specification() {
 
   add(
     'callPlain',
-    enterCallee(calleeExpr: 'functions[(ins >> 16) & 0xFFFF]', setupChild: ''),
+    enterCallee(calleeExpr: 'program.functions[(ins >> 16) & 0xFFFF]', setupChild: ''),
     format: Format.abx,
     immediate: 'function',
     mayThrow: true,
@@ -599,7 +603,7 @@ List<Instruction> specification() {
           final typeArguments = frame.pendingTypeArguments;
           frame.pendingTypeEnvironmentReceiver = null;
           frame.pendingTypeArguments = const [];
-          ${enterCallee(calleeExpr: 'functions[(ins >> 16) & 0xFFFF]', setupChild: '''if (typeEnvironmentReceiver != null || typeArguments.isNotEmpty) {
+          ${enterCallee(calleeExpr: 'program.functions[(ins >> 16) & 0xFFFF]', setupChild: '''if (typeEnvironmentReceiver != null || typeArguments.isNotEmpty) {
             child.typeEnvironmentReceiver = typeEnvironmentReceiver;
             child.typeArguments = typeArguments;
             child.flags |= TypedFrame.flagHasTypeEnv;
@@ -609,7 +613,7 @@ List<Instruction> specification() {
     mayThrow: true,
   );
 
-  final virtualCallBody =
+  final virtualCallFallback =
       '''final siteIdx = (ins >> 16) & 0xFFFF;
           final argBase = oBase + frame.function.objectLocals;
           final member = TypedDispatch.resolveSlice(program, oStack, argBase, siteIdx, runtime);
@@ -634,7 +638,118 @@ List<Instruction> specification() {
               runtime, res, site.returnTypeId, frame,
             );
             final retReg = (ins >> 8) & 0xFF;
-            if (retReg != 255) oStack[oBase + retReg] = res;
+            if (retReg != 255) {
+              oStack[oBase + retReg] = res;
+            }
+          }''';
+
+  final virtualCallBody =
+      '''final siteIdx = (ins >> 16) & 0xFFFF;
+          final argBase = oBase + frame.function.objectLocals;
+          final recv = oStack[argBase];
+          if (recv is TypedInstance && identical(recv.program, program)) {
+            final root = recv.dispatchRoot;
+            final cid = root.classId;
+            final ic = program.callSiteCaches[siteIdx];
+            TypedFunction? icCallee;
+            if (ic != null && identical(ic.runtime, runtime)) {
+              final h = ic.hops[cid];
+              if (h >= 0) {
+                icCallee = ic.functions[cid];
+                var target = root;
+                if (h > 0) {
+                  for (var k = 0; k < h; k++) {
+                    target = target.superclass as TypedInstance;
+                  }
+                }
+                if (!identical(target, recv)) {
+                  oStack[argBase] = target;
+                }
+                if (ic.trusted[cid] == 0) {
+                  TypedDispatch.checkDescriptorArgs(
+                    ic.descriptors[cid]!,
+                    target,
+                    oStack,
+                    argBase + 1,
+                    runtime,
+                  );
+                }
+              } else if (h == -1) {
+                icCallee = TypedDispatch.resolveAndCache(
+                  program,
+                  ic,
+                  recv,
+                  oStack,
+                  argBase,
+                  siteIdx,
+                  runtime,
+                );
+              }
+            } else {
+              icCallee = TypedDispatch.resolveAndCacheInit(
+                program,
+                recv,
+                oStack,
+                argBase,
+                siteIdx,
+                runtime,
+              );
+            }
+            if (icCallee != null) {
+              ${enterCallee(calleeExpr: 'icCallee', setupChild: '''if (icCallee.usesTypeEnv) {
+                child.typeEnvironmentReceiver = oStack[nextOBase];
+                child.flags |= TypedFrame.flagHasTypeEnv;
+              }''')}
+              continue dispatch;
+            }
+          } else {
+            final hostKind = program.callSiteHostKinds[siteIdx];
+            if (hostKind != 0) {
+              final fastRes = TypedDispatch.invokeHostFast(
+                hostKind,
+                recv,
+                oStack,
+                argBase,
+                runtime,
+              );
+              if (!identical(fastRes, TypedDispatch.unhandled)) {
+                final retReg = (ins >> 8) & 0xFF;
+                if (retReg != 255) {
+                  oStack[oBase + retReg] = fastRes;
+                }
+                continue dispatch;
+              }
+            }
+          }
+          final member = recv is \$Bridge
+              ? TypedDispatch.resolveSlice(program, oStack, argBase, siteIdx, runtime)
+              : null;
+          if (member != null) {
+            oStack[argBase] = member.receiver;
+            ${enterCallee(calleeExpr: 'member.function', setupChild: '''if (callee.usesTypeEnv) {
+              child.typeEnvironmentReceiver = member.receiver;
+              child.flags |= TypedFrame.flagHasTypeEnv;
+            }''')}
+          } else {
+            final site = program.callSites[siteIdx];
+            final callTypeArguments = runtime == null || site.typeArguments.isEmpty
+                ? site.typeArguments
+                : runtime.resolveTypedCallTypeArguments(
+                    site.typeArguments,
+                    actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+                    callableTypeArguments: frame.effectiveTypeArguments,
+                    typeEnvironment: frame.typeEnvironment,
+                  );
+            var res = TypedDispatch.invokeSlice(
+              program, runtime, oStack, argBase, siteIdx, callTypeArguments,
+            );
+            res = TypedInterop.annotateBridgeFuture(
+              runtime, res, site.returnTypeId, frame,
+            );
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) {
+              oStack[oBase + retReg] = res;
+            }
           }''';
 
   add(
@@ -667,7 +782,7 @@ List<Instruction> specification() {
               oStack[oBase + retReg] = value is \$null ? null : value;
             }
           } else {
-            $virtualCallBody
+            $virtualCallFallback
           }''',
     format: Format.abx,
     immediate: 'callSite',
@@ -694,7 +809,7 @@ List<Instruction> specification() {
             }
           } else {
             oStack[idxBase + 1] = \$int(idx);
-            $virtualCallBody
+            $virtualCallFallback
           }''',
     format: Format.abx,
     immediate: 'callSite',
@@ -714,7 +829,7 @@ List<Instruction> specification() {
               oStack[oBase + retReg] = null;
             }
           } else {
-            $virtualCallBody
+            $virtualCallFallback
           }''',
     format: Format.abx,
     immediate: 'callSite',
@@ -725,6 +840,32 @@ List<Instruction> specification() {
     '''final siteIdx = (ins >> 16) & 0xFFFF;
           final site = program.closureCalls[siteIdx];
           final argBase = oBase + frame.function.objectLocals;
+          final rawRecv = oStack[argBase];
+          final fastRecv = rawRecv is TypedMember ? rawRecv.boundClosure : rawRecv;
+          if (fastRecv is TypedClosure &&
+              site.trusted &&
+              site.typeArguments.isEmpty &&
+              site.namedNames.isEmpty &&
+              identical(fastRecv.program, program) &&
+              (fastRecv.runtime == null || identical(fastRecv.runtime, runtime)) &&
+              fastRecv.descriptor.positionalCount == site.positionalCount) {
+            if (fastRecv.fastDirect) {
+              ${enterCallee(calleeExpr: 'fastRecv.function', setupChild: '''if (fastRecv.captures.isNotEmpty) {
+                child.environment = fastRecv.captures;
+                child.flags |= TypedFrame.flagHasEnv;
+              }''')}
+              continue dispatch;
+            }
+            if (fastRecv.fastBound) {
+              final boundTarget = fastRecv.captures[0];
+              oStack[argBase] = boundTarget;
+              ${enterCallee(calleeExpr: 'fastRecv.function', setupChild: '''if (callee.usesTypeEnv) {
+                child.typeEnvironmentReceiver = boundTarget;
+                child.flags |= TypedFrame.flagHasTypeEnv;
+              }''')}
+              continue dispatch;
+            }
+          }
           final callTypeArguments = site.typeArguments.isEmpty || runtime == null
               ? site.typeArguments
               : runtime.resolveTypedCallTypeArguments(
@@ -769,7 +910,9 @@ List<Instruction> specification() {
               program, runtime, oStack, argBase, siteIdx, callTypeArguments,
             );
             final retReg = (ins >> 8) & 0xFF;
-            if (retReg != 255) oStack[oBase + retReg] = res;
+            if (retReg != 255) {
+              oStack[oBase + retReg] = res;
+            }
           }''',
     format: Format.abx,
     immediate: 'closureCall',
@@ -822,14 +965,22 @@ List<Instruction> specification() {
               oStack[k] = null;
             }
           }
-          if (frame.flags != 0) frame.clearMeta();
+          final f = frame.flags;
+          if (f != 0) {
+            if (f == TypedFrame.flagHasEnv) {
+              frame.environment = const [];
+              frame.flags = 0;
+            } else {
+              frame.clearMeta();
+            }
+          }
           final retReg = frame.returnReg;
           pc = frame.returnPc;
           final caller = frame.parent!;
           frame.parent = null;
           frame.returnPc = -1;
           frame = caller;
-          state.sp = --sp;
+          state.sp--;
           iBase = frame.iBase;
           dBase = frame.dBase;
           oBase = frame.oBase;
@@ -1378,7 +1529,6 @@ List<Instruction> specification() {
           );
           if (caller == null) return future;
           frame = caller;
-          sp = state.sp;
           iBase = frame.iBase;
           dBase = frame.dBase;
           oBase = frame.oBase;
@@ -1416,7 +1566,6 @@ List<Instruction> specification() {
           );
           if (caller == null) return iterable;
           frame = caller;
-          sp = state.sp;
           iBase = frame.iBase;
           dBase = frame.dBase;
           oBase = frame.oBase;
@@ -1452,7 +1601,6 @@ List<Instruction> specification() {
           );
           if (caller == null) return stream;
           frame = caller;
-          sp = state.sp;
           iBase = frame.iBase;
           dBase = frame.dBase;
           oBase = frame.oBase;
@@ -1718,6 +1866,7 @@ abstract final class TypedOp {
     '''// GENERATED by tool/generate_typed_machine.dart. Do not edit.
 import 'typed_ops.g.dart';
 import 'typed_program.dart';
+import 'typed_function.dart';
 import 'typed_frame.dart';
 import 'typed_interop.dart';
 import 'typed_instance.dart';
@@ -1733,6 +1882,7 @@ import 'typed_collections.dart';
 import 'typed_records.dart';
 import 'typed_async.dart';
 import 'typed_generator.dart';
+import 'package:dart_eval/src/eval/bridge/runtime_bridge.dart';
 import 'package:dart_eval/src/eval/runtime/class.dart';
 import 'package:dart_eval/src/eval/runtime/runtime.dart';
 import 'package:dart_eval/stdlib/core.dart';
@@ -2048,15 +2198,9 @@ abstract final class TypedMachine {
     Runtime? runtime,
   ) {
     final code = program.code;
-    final integers = program.integers;
-    final doubles = program.doubles;
-    final objects = program.objects;
-    final functions = program.functions;
     var iStack = state.iStack;
     var dStack = state.dStack;
     var oStack = state.oStack;
-    var frames = state.frames;
-    var sp = state.sp;
     var iBase = frame.iBase;
     var dBase = frame.dBase;
     var oBase = frame.oBase;

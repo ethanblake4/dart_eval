@@ -1160,6 +1160,12 @@ class $List<E> implements List<E>, $Instance {
   final int? _runtimeTypeId;
   final Runtime? _runtime;
 
+  /// Runtime type descriptor ID preserved by typed list wrappers.
+  int? get typedRuntimeTypeId => _runtimeTypeId;
+
+  /// Owning runtime preserved by typed list wrappers.
+  Runtime? get typedRuntime => _runtime;
+
   /// Native storage capabilities retained by guest heap snapshots.
   final bool isolateGrowable;
   final bool isolateReadOnly;
@@ -1410,6 +1416,16 @@ class $List<E> implements List<E>, $Instance {
 
   @override
   void operator []=(int index, E value) => $value[index] = value;
+  static void $checkedIndexSet(
+    Runtime runtime,
+    $List wrapper,
+    int index,
+    $Value? value,
+  ) {
+    wrapper._checkElement(runtime, value);
+    wrapper.$value[index] = value;
+  }
+
   static const __$indexSet = $Function(_$indexSet);
   static $Value? _$indexSet(
     Runtime runtime,
@@ -1418,12 +1434,12 @@ class $List<E> implements List<E>, $Instance {
     Object? s,
     Object? c,
   ) {
-    final wrapper = target as $List;
-    final $this = wrapper.$value;
-    final index = (r as $Value?)?.$value as int;
-    final value = (s as $Value?);
-    wrapper._checkElement(runtime, value);
-    $this[index] = value;
+    $checkedIndexSet(
+      runtime,
+      target as $List,
+      (r as $Value?)?.$value as int,
+      s as $Value?,
+    );
     return null;
   }
 
