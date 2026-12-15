@@ -263,6 +263,38 @@ extension TypedRuntimeInterop on Runtime {
         k == _fastObject;
   }
 
+  /// Returns `1` when [listTypeId] is exact non-nullable `List<int>`,
+  /// `2` when exact non-nullable `List<double>`, and `0` otherwise.
+  int listElementBackingKind(int? listTypeId) {
+    if (listTypeId == null ||
+        listTypeId < 0 ||
+        listTypeId >= _typeDescriptors.length) {
+      return 0;
+    }
+    final d = _typeDescriptors[listTypeId];
+    if (d.length != 3 || d[0] != _listTypeId) return 0;
+    final elemKind = _fastKindOf(d[2]);
+    if (elemKind == _fastInt) return 1;
+    if (elemKind == _fastDouble) return 2;
+    return 0;
+  }
+
+  /// Compact element/value check category for fast collection write guards:
+  /// 0 = fallback, 1 = top, 2 = int, 3 = double, 4 = String, 5 = bool,
+  /// 6 = ground non-null type (fast exact `TypedInstance.runtimeTypeId` hit).
+  int fastValueCheckKind(int type) {
+    if (type < 0 || type >= _typeDescriptors.length) return 1;
+    return switch (_fastKindOf(type)) {
+      _fastTop => 1,
+      _fastInt => 2,
+      _fastDouble => 3,
+      _fastString => 4,
+      _fastBool => 5,
+      _fastGround => 6,
+      _ => 0,
+    };
+  }
+
   @pragma('vm:never-inline')
   bool isTypedValueType(Object? value, int expected) {
     if (expected < 0 || expected >= _typeDescriptors.length) return true;

@@ -516,6 +516,7 @@ bool _canInline(cfg.Operation op) => switch (op) {
   alu.Negate() ||
   NumericBinary() ||
   IntToDouble() ||
+  DoubleToInt() ||
   logic.LogicalNot() ||
   logic.LogicalAnd() ||
   logic.LogicalOr() ||
@@ -533,7 +534,8 @@ bool _canInline(cfg.Operation op) => switch (op) {
   collection.ListSet() ||
   collection.ListAppend() ||
   StringOperation() ||
-  StringSubstring() => true,
+  StringSubstring() ||
+  StringIndexOfFrom() => true,
   objects.InvokeDynamic(:final typeArguments, :final returnTypeId) =>
     typeArguments.isEmpty && returnTypeId == -1,
   _ => false,

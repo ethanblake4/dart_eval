@@ -93,9 +93,20 @@ Variable compileListLiteral(
   final listType = CoreTypes.list
       .ref(ctx)
       .copyWith(arguments: [listSpecifiedType ?? UnknownTypeRef.instance]);
+  final elementKind =
+      !l.isConst &&
+          listSpecifiedType != null &&
+          !listSpecifiedType.nullable &&
+          !listSpecifiedType.hasSchemaHoles
+      ? (listSpecifiedType.isSpec(CoreTypes.int)
+            ? 1
+            : listSpecifiedType.isSpec(CoreTypes.double)
+            ? 2
+            : 0)
+      : 0;
   var list = Variable.ssa(
     ctx,
-    NewList(ctx.svar('list')),
+    NewList(ctx.svar('list'), elementKind: elementKind),
     listType,
     rep: ValueRep.nativeList,
     facts: ValueFacts(exact: listType),

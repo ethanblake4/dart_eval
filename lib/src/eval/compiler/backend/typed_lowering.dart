@@ -341,8 +341,16 @@ class _LoweringSession {
     }
     final opcode = switch (unboxedKind) {
       objects_ir.UnboxedCallKind.indexInt => TypedOp.callIndexInt,
+      objects_ir.UnboxedCallKind.indexIntToInt => TypedOp.callIndexIntInt,
+      objects_ir.UnboxedCallKind.indexIntToDouble => TypedOp.callIndexIntDouble,
       objects_ir.UnboxedCallKind.indexStr => TypedOp.callIndexStr,
       objects_ir.UnboxedCallKind.indexSetStr => TypedOp.callIndexSetStr,
+      objects_ir.UnboxedCallKind.indexSetIntInt => TypedOp.callIndexSetIntInt,
+      objects_ir.UnboxedCallKind.indexSetIntDouble =>
+        TypedOp.callIndexSetIntDouble,
+      objects_ir.UnboxedCallKind.indexSetIntObj => TypedOp.callIndexSetIntObj,
+      objects_ir.UnboxedCallKind.appendInt => TypedOp.callAppendInt,
+      objects_ir.UnboxedCallKind.appendDouble => TypedOp.callAppendDouble,
       objects_ir.UnboxedCallKind.bufWriteStr => TypedOp.callBufWriteStr,
       objects_ir.UnboxedCallKind.bufWriteCharCode =>
         TypedOp.callBufWriteCharCode,
@@ -373,12 +381,24 @@ class _LoweringSession {
           src: [value(receiver)],
         ),
       );
+    } else if (opcode == TypedOp.callIndexIntInt ||
+        opcode == TypedOp.callIndexIntDouble) {
+      out.add(
+        _RegOp(
+          opcode,
+          dst: op.writesTo == null ? null : value(op.writesTo!),
+          imm: siteIndex,
+          src: [value(receiver), value(arguments.single)],
+        ),
+      );
     } else if (opcode == TypedOp.callIndex ||
         opcode == TypedOp.callIndexInt ||
         opcode == TypedOp.callIndexStr ||
         opcode == TypedOp.callBufWriteStr ||
         opcode == TypedOp.callBufWriteCharCode ||
-        opcode == TypedOp.callAppend) {
+        opcode == TypedOp.callAppend ||
+        opcode == TypedOp.callAppendInt ||
+        opcode == TypedOp.callAppendDouble) {
       out.add(
         _RegOp(
           opcode,
@@ -388,7 +408,10 @@ class _LoweringSession {
           outObjCount: 2,
         ),
       );
-    } else if (opcode == TypedOp.callIndexSetStr) {
+    } else if (opcode == TypedOp.callIndexSetStr ||
+        opcode == TypedOp.callIndexSetIntInt ||
+        opcode == TypedOp.callIndexSetIntDouble ||
+        opcode == TypedOp.callIndexSetIntObj) {
       out.add(
         _RegOp(
           opcode,
@@ -1271,6 +1294,19 @@ class _LoweringSession {
             dst: dst(),
             src: [value(source)],
           ),
+          DoubleToInt(:final source, :final mode) => _RegOp(
+            TypedOp.doubleToInt,
+            dst: dst(),
+            src: [value(source)],
+            imm: mode,
+          ),
+          ParseNumber(:final source, :final representation) => _RegOp(
+            representation == MachineRepresentation.integer
+                ? TypedOp.intParse
+                : TypedOp.doubleParse,
+            dst: dst(),
+            src: [value(source)],
+          ),
           memory.LoadInt(:final value) when value >= -32768 && value <= 32767 =>
             _RegOp(TypedOp.intImm, dst: dst(), imm: value & 0xFFFF),
           memory.LoadInt(:final value) => _RegOp(
@@ -1323,6 +1359,7 @@ class _LoweringSession {
                 StringOperator.isEmpty => TypedOp.strIsEmpty,
                 StringOperator.isNotEmpty => TypedOp.strIsNotEmpty,
                 StringOperator.startsWith => TypedOp.strStartsWith,
+                StringOperator.compareTo => TypedOp.strCompareTo,
               },
               dst: dst(),
               src: [value(string), if (argument != null) value(argument)],
@@ -1347,7 +1384,17 @@ class _LoweringSession {
             dst: dst(),
             src: [value(string), value(start), value(end)],
           ),
-          collection.NewList() => _RegOp(TypedOp.newList, dst: dst()),
+          StringIndexOfFrom(:final string, :final pattern, :final start) =>
+            _RegOp(
+              TypedOp.strIndexOfFrom,
+              dst: dst(),
+              src: [value(string), value(pattern), value(start)],
+            ),
+          collection.NewList(:final elementKind) => _RegOp(
+            TypedOp.newList,
+            dst: dst(),
+            imm: elementKind,
+          ),
           collection.NewRecord(
             :final fields,
             :final fieldIndices,
@@ -1407,11 +1454,12 @@ class _LoweringSession {
             dst: dst(),
             imm: constBacking ? 1 : 0,
           ),
-          collection.IndexMap(:final map, :final key) => _RegOp(
-            TypedOp.mapGet,
-            dst: dst(),
-            src: [value(map), value(key)],
-          ),
+          collection.IndexMap(:final map, :final key, :final stringKey) =>
+            _RegOp(
+              stringKey ? TypedOp.mapGetStr : TypedOp.mapGet,
+              dst: dst(),
+              src: [value(map), value(key)],
+            ),
           collection.MapSet(:final map, :final key, :final value) => _RegOp(
             TypedOp.mapSet,
             src: [this.value(map), this.value(key), this.value(value)],
@@ -1421,19 +1469,48 @@ class _LoweringSession {
             dst: dst(),
             src: [this.value(set), this.value(value)],
           ),
-          collection.IndexList(:final list, :final index) => _RegOp(
-            TypedOp.listGet,
-            dst: dst(),
-            src: [value(list), value(index)],
-          ),
-          collection.ListSet(:final list, :final index, :final value) => _RegOp(
-            TypedOp.listSet,
-            src: [this.value(list), this.value(index), this.value(value)],
-          ),
-          collection.ListAppend(:final list, :final value) => _RegOp(
-            TypedOp.listAppend,
-            src: [this.value(list), this.value(value)],
-          ),
+          collection.IndexList(
+            :final list,
+            :final index,
+            :final unboxedResult,
+          ) =>
+            _RegOp(
+              switch (unboxedResult) {
+                MachineRepresentation.integer => TypedOp.listGetInt,
+                MachineRepresentation.doublePrecision => TypedOp.listGetDouble,
+                _ => TypedOp.listGet,
+              },
+              dst: dst(),
+              src: [value(list), value(index)],
+            ),
+          collection.ListSet(
+            :final list,
+            :final index,
+            :final value,
+            :final unboxedValue,
+          ) =>
+            _RegOp(
+              switch (unboxedValue) {
+                MachineRepresentation.integer => TypedOp.listSetInt,
+                MachineRepresentation.doublePrecision => TypedOp.listSetDouble,
+                _ => TypedOp.listSet,
+              },
+              src: [this.value(list), this.value(index), this.value(value)],
+            ),
+          collection.ListAppend(
+            :final list,
+            :final value,
+            :final unboxedValue,
+          ) =>
+            _RegOp(
+              switch (unboxedValue) {
+                MachineRepresentation.integer => TypedOp.listAppendInt,
+                MachineRepresentation.doublePrecision =>
+                  TypedOp.listAppendDouble,
+                _ => TypedOp.listAppend,
+              },
+              src: [this.value(list), this.value(value)],
+            ),
           collection.IsCanonicalList(:final value) => _RegOp(
             TypedOp.isNativeCollection,
             dst: dst(),
@@ -2442,6 +2519,7 @@ class _LoweringSession {
       switch (code) {
         case TypedOp.strConcat3:
         case TypedOp.strSub:
+        case TypedOp.strIndexOfFrom:
           final s0 = loadInput(regOp.src[0], 0);
           final s1 = loadInput(regOp.src[1], 1);
           final s2 = loadInput(regOp.src[2], 2);
@@ -2469,10 +2547,14 @@ class _LoweringSession {
         case TypedOp.attachBridge:
         case TypedOp.callIndex:
         case TypedOp.callIndexInt:
+        case TypedOp.callIndexIntInt:
+        case TypedOp.callIndexIntDouble:
         case TypedOp.callIndexStr:
         case TypedOp.callBufWriteStr:
         case TypedOp.callBufWriteCharCode:
         case TypedOp.callAppend:
+        case TypedOp.callAppendInt:
+        case TypedOp.callAppendDouble:
           final s0 = loadInput(regOp.src[0], 0);
           final s1 = loadInput(regOp.src[1], 1);
           final (dReg, dSpill, dBank) = prepareDst(regOp.dst);
@@ -2497,6 +2579,9 @@ class _LoweringSession {
           finishDst(dReg, dSpill, dBank);
         case TypedOp.createInvocation:
         case TypedOp.callIndexSetStr:
+        case TypedOp.callIndexSetIntInt:
+        case TypedOp.callIndexSetIntDouble:
+        case TypedOp.callIndexSetIntObj:
           final s0 = loadInput(regOp.src[0], 0);
           final s1 = loadInput(regOp.src[1], 1);
           final s2 = loadInput(regOp.src[2], 2);
@@ -2575,10 +2660,12 @@ class _LoweringSession {
       case TypedOp.intModImm:
       case TypedOp.nativeElements:
       case TypedOp.isNativeCollection:
+      case TypedOp.doubleToInt:
         final s0 = loadInput(regOp.src.single, 0);
         final (dReg, dSpill, dBank) = prepareDst(regOp.dst);
         out.add(_WordOp.plain(TypedOp.abc(code, dReg, s0, regOp.imm)));
         finishDst(dReg, dSpill, dBank);
+      case TypedOp.newList:
       case TypedOp.newMap:
       case TypedOp.newSet:
         final (dReg, dSpill, dBank) = prepareDst(regOp.dst);

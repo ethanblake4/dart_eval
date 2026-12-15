@@ -33,7 +33,7 @@ void main() {
     ''');
     expect(
       _opNames(program),
-      containsAll(['newMap', 'mapSet', 'mapGet', 'boxMap']),
+      containsAll(['newMap', 'mapSet', 'mapGetStr', 'boxMap']),
     );
     for (final (kind, runtime) in _runtimes(program)) {
       expect(runtime.executeLib(_library, 'main'), 17, reason: kind);

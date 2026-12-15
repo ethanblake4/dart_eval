@@ -2,7 +2,10 @@ import 'dart:collection';
 
 import 'package:dart_eval/src/eval/runtime/class.dart';
 import 'package:dart_eval/src/eval/runtime/runtime.dart';
-import 'package:dart_eval/stdlib/core.dart' show $Map, $String;
+import 'package:dart_eval/src/eval/runtime/typed/typed_instance.dart';
+import 'package:dart_eval/src/eval/shared/types.dart' show CoreTypes;
+import 'package:dart_eval/stdlib/core.dart'
+    show $Iterable, $Map, $String, $bool, $double, $int;
 
 /// Backing map for string-keyed guest maps (`Map<String, V>`).
 ///
@@ -83,7 +86,28 @@ final class TypedNativeMap<K, V> extends $Map<K, V> {
   Runtime? _strCheckRuntime;
   int _strCheckOwnerType = -1;
   bool _strKeyValid = false;
-  bool _strValueIsTop = false;
+  int _strValueCheckKind = 0;
+  int _strValueTypeId = -1;
+  Runtime? _valuesTypeRuntime;
+  int? _valuesTypeId;
+
+  /// Fast `map.values` iterable preserving exact reified `Iterable<V>` type.
+  @pragma('vm:prefer-inline')
+  $Iterable valuesIterable(Runtime runtime) {
+    final raw = rawStringMap;
+    final Iterable vals = raw != null ? raw.values : $value.values;
+    if (!identical(_valuesTypeRuntime, runtime)) {
+      _valuesTypeRuntime = runtime;
+      final elementType = runtime.runtimeTypeArgumentAt(
+        $getRuntimeType(runtime),
+        1,
+      );
+      _valuesTypeId = elementType == null
+          ? null
+          : runtime.internParameterizedType(CoreTypes.iterable, [elementType]);
+    }
+    return $Iterable.wrap(vals, runtime: runtime, runtimeTypeId: _valuesTypeId);
+  }
 
   /// Checked `map[stringKey] = value` without allocating a `$String` wrapper
   /// when backed by [TypedStringBackingMap].
@@ -101,9 +125,15 @@ final class TypedNativeMap<K, V> extends $Map<K, V> {
         final ownerType = $getRuntimeType(runtime);
         _strCheckOwnerType = ownerType;
         final desc = runtime.descriptorFor(ownerType);
-        _strKeyValid =
-            desc.length >= 4 && runtime.acceptsRawStringType(desc[2]);
-        _strValueIsTop = desc.length >= 4 && runtime.isTopType(desc[3]);
+        if (desc.length >= 4) {
+          _strKeyValid = runtime.acceptsRawStringType(desc[2]);
+          _strValueTypeId = desc[3];
+          _strValueCheckKind = runtime.fastValueCheckKind(desc[3]);
+        } else {
+          _strKeyValid = false;
+          _strValueTypeId = -1;
+          _strValueCheckKind = 1;
+        }
       }
       if (!_strKeyValid) {
         runtime.assertTypedTypeArgument(
@@ -112,7 +142,20 @@ final class TypedNativeMap<K, V> extends $Map<K, V> {
           0,
         );
       }
-      if (!_strValueIsTop) {
+      final ok = switch (_strValueCheckKind) {
+        1 => true,
+        2 => value is $int,
+        3 => value is $double,
+        4 => value is $String,
+        5 => value is $bool,
+        6 =>
+          value is TypedInstance &&
+              value.dispatchRoot.runtimeTypeId == _strValueTypeId &&
+              (value.dispatchRoot.runtime == null ||
+                  identical(value.dispatchRoot.runtime, runtime)),
+        _ => false,
+      };
+      if (!ok) {
         runtime.assertTypedTypeArgument(value, _strCheckOwnerType, 1);
       }
     }

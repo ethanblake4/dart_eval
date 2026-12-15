@@ -184,6 +184,7 @@ final class LoadPropertyStatic extends Operation {
   final SSA object;
   final int index;
   final bool isLate;
+  final bool isFinal;
   final String? fieldName;
 
   /// The bank the read lands in; `object` yields a `$Value`, a scalar bank
@@ -195,6 +196,7 @@ final class LoadPropertyStatic extends Operation {
     this.object,
     this.index, {
     this.isLate = false,
+    this.isFinal = false,
     this.fieldName,
     this.rep = MachineRepresentation.object,
   });
@@ -215,6 +217,7 @@ final class LoadPropertyStatic extends Operation {
       object == other.object &&
       index == other.index &&
       isLate == other.isLate &&
+      isFinal == other.isFinal &&
       fieldName == other.fieldName &&
       rep == other.rep;
 
@@ -224,6 +227,7 @@ final class LoadPropertyStatic extends Operation {
       object.hashCode ^
       index.hashCode ^
       isLate.hashCode ^
+      isFinal.hashCode ^
       fieldName.hashCode ^
       rep.hashCode;
 
@@ -234,6 +238,7 @@ final class LoadPropertyStatic extends Operation {
       readsFrom?.first ?? object,
       index,
       isLate: isLate,
+      isFinal: isFinal,
       fieldName: fieldName,
       rep: rep,
     );
@@ -422,6 +427,13 @@ enum UnboxedCallKind {
   bufWriteStr,
   bufWriteCharCode,
   toStringStr,
+  indexIntToInt,
+  indexIntToDouble,
+  indexSetIntInt,
+  indexSetIntDouble,
+  indexSetIntObj,
+  appendInt,
+  appendDouble,
 }
 
 final class InvokeDynamic extends Operation {

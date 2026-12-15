@@ -494,7 +494,25 @@ class $List<E> implements List<E>, $Instance {
             BridgeParameter(
               'compare',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.function, []),
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.int, []),
+                    ),
+                    params: [
+                      BridgeParameter(
+                        'a',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('E', [])),
+                        false,
+                      ),
+                      BridgeParameter(
+                        'b',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('E', [])),
+                        false,
+                      ),
+                    ],
+                  ),
+                ),
                 nullable: true,
               ),
               true,
@@ -787,7 +805,20 @@ class $List<E> implements List<E>, $Instance {
             BridgeParameter(
               'test',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.function, []),
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.bool, []),
+                    ),
+                    params: [
+                      BridgeParameter(
+                        'element',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('E', [])),
+                        false,
+                      ),
+                    ],
+                  ),
+                ),
                 nullable: false,
               ),
               false,
@@ -807,7 +838,20 @@ class $List<E> implements List<E>, $Instance {
             BridgeParameter(
               'test',
               BridgeTypeAnnotation(
-                BridgeTypeRef(CoreTypes.function, []),
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.bool, []),
+                    ),
+                    params: [
+                      BridgeParameter(
+                        'element',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('E', [])),
+                        false,
+                      ),
+                    ],
+                  ),
+                ),
                 nullable: false,
               ),
               false,
@@ -1174,6 +1218,8 @@ class $List<E> implements List<E>, $Instance {
   // keep the last translation instead of importing on every element write.
   Runtime? _checkRuntime;
   int _checkOwnerType = -1;
+  int _checkElemKind = 0;
+  int _checkElemTypeId = -1;
 
   /// Create a lazy canonical view of a host [List] (supports writeback).
   ///
@@ -1284,14 +1330,39 @@ class $List<E> implements List<E>, $Instance {
         : runtime.importRuntimeType(_runtime ?? runtime, typeId);
   }
 
+  @pragma('vm:prefer-inline')
   void _checkElement(Runtime runtime, Object? value) {
     final runtimeTypeId = _runtimeTypeId;
     if (runtimeTypeId != null) {
       if (!identical(_checkRuntime, runtime)) {
         _checkRuntime = runtime;
-        _checkOwnerType = $getRuntimeType(runtime);
+        final ownerType = $getRuntimeType(runtime);
+        _checkOwnerType = ownerType;
+        final desc = runtime.descriptorFor(ownerType);
+        if (desc.length >= 3) {
+          _checkElemTypeId = desc[2];
+          _checkElemKind = runtime.fastValueCheckKind(desc[2]);
+        } else {
+          _checkElemTypeId = -1;
+          _checkElemKind = 1;
+        }
       }
-      runtime.assertTypedTypeArgument(value, _checkOwnerType, 0);
+      final ok = switch (_checkElemKind) {
+        1 => true,
+        2 => value is $int,
+        3 => value is $double,
+        4 => value is $String,
+        5 => value is $bool,
+        6 =>
+          value is TypedInstance &&
+              value.dispatchRoot.runtimeTypeId == _checkElemTypeId &&
+              (value.dispatchRoot.runtime == null ||
+                  identical(value.dispatchRoot.runtime, runtime)),
+        _ => false,
+      };
+      if (!ok) {
+        runtime.assertTypedTypeArgument(value, _checkOwnerType, 0);
+      }
     }
   }
 
@@ -1490,8 +1561,48 @@ class $List<E> implements List<E>, $Instance {
     Object? c,
   ) {
     final $this = target?.$value as List;
+    final compareArg = r as $Value?;
+    if (compareArg == null &&
+        ($this is TypedIntBackingList || $this is TypedDoubleBackingList)) {
+      $this.sort();
+      return null;
+    }
+    if (compareArg is TypedClosure &&
+        compareArg.fastDirect &&
+        compareArg.descriptor.positionalCount == 2 &&
+        compareArg.function.argumentKinds.length == 3 &&
+        compareArg.function.argumentKinds[0] == TypedArgumentKind.object &&
+        compareArg.function.argumentKinds[1] == TypedArgumentKind.object &&
+        compareArg.function.argumentKinds[2] == TypedArgumentKind.object &&
+        (compareArg.runtime == null || identical(compareArg.runtime, runtime))) {
+      final paramIds = compareArg.descriptor.parameterTypeIds;
+      final t0 = paramIds.isNotEmpty ? paramIds[0] : -1;
+      final t1 = paramIds.length > 1 ? paramIds[1] : -1;
+      final k0 = t0 < 0 ? 1 : runtime.fastValueCheckKind(t0);
+      final k1 = t1 < 0 ? 1 : runtime.fastValueCheckKind(t1);
+      bool fastOk(Object? v, int kind, int typeId) => switch (kind) {
+        1 => true,
+        2 => v is $int,
+        3 => v is $double,
+        4 => v is $String,
+        5 => v is $bool,
+        6 =>
+          v is TypedInstance &&
+              v.dispatchRoot.runtimeTypeId == typeId &&
+              (v.dispatchRoot.runtime == null ||
+                  identical(v.dispatchRoot.runtime, runtime)),
+        _ => false,
+      };
+      $this.sort((a, b) {
+        if (!fastOk(a, k0, t0) || !fastOk(b, k1, t1)) {
+          compareArg.checkExactArguments(2, a, b, runtime);
+        }
+        return TypedMachine.runClosure2Int(compareArg, a, b, runtime);
+      });
+      return null;
+    }
     final compare =
-        (r as $Value?) as EvalFunction? ??
+        compareArg as EvalFunction? ??
         $Function((runtime, target, r, s, c) {
           final a = r as $Value?;
           final b = s as $Value?;
@@ -2012,8 +2123,25 @@ class $List<E> implements List<E>, $Instance {
     if (runtimeTypeId != null) {
       runtime.assertTypedTypeArgument(fill, runtimeTypeId, 0);
     }
-    return $List.wrap(
-      List.filled(length, fill, growable: growable),
+    final backingKind = runtime.listElementBackingKind(runtimeTypeId);
+    final List<Object?> backing;
+    if (backingKind == 1 && fill is $int) {
+      backing = TypedIntBackingList.filled(
+        length,
+        fill.$value,
+        growable: growable,
+      );
+    } else if (backingKind == 2 && fill is $double) {
+      backing = TypedDoubleBackingList.filled(
+        length,
+        fill.$value,
+        growable: growable,
+      );
+    } else {
+      backing = List.filled(length, fill, growable: growable);
+    }
+    return TypedNativeList.wrap(
+      backing,
       isolateGrowable: growable,
       runtimeTypeId: runtimeTypeId,
       runtime: runtime,
@@ -2027,10 +2155,17 @@ class $List<E> implements List<E>, $Instance {
     Object? c,
   ) {
     final growable = (r as $Value?)?.$value as bool? ?? false;
-    return $List.wrap(
-      List.empty(growable: growable),
+    final runtimeTypeId = runtime.bridgeConstructorTypeId;
+    final backingKind = runtime.listElementBackingKind(runtimeTypeId);
+    final List<Object?> backing = switch (backingKind) {
+      1 => TypedIntBackingList.empty(growable: growable),
+      2 => TypedDoubleBackingList.empty(growable: growable),
+      _ => List.empty(growable: growable),
+    };
+    return TypedNativeList.wrap(
+      backing,
       isolateGrowable: growable,
-      runtimeTypeId: runtime.bridgeConstructorTypeId,
+      runtimeTypeId: runtimeTypeId,
       runtime: runtime,
     );
   }
@@ -2039,11 +2174,44 @@ class $List<E> implements List<E>, $Instance {
     final elements = (r as $Value?)?.$value as Iterable;
     final growable = (s as $Value?)?.$value as bool? ?? true;
     final runtimeTypeId = runtime.bridgeConstructorTypeId;
-    return $List.wrap(
-      List.from(
+    final backingKind = runtime.listElementBackingKind(runtimeTypeId);
+    final List<Object?> backing;
+    if (backingKind == 1) {
+      final raw = <int>[];
+      for (final value in _checkedConstructorElements(
+        runtime,
+        elements,
+        runtimeTypeId,
+      )) {
+        raw.add((value as $int).$value);
+      }
+      backing = TypedIntBackingList.fromData(
+        Int64List.fromList(raw),
+        raw.length,
+        growable: growable,
+      );
+    } else if (backingKind == 2) {
+      final raw = <double>[];
+      for (final value in _checkedConstructorElements(
+        runtime,
+        elements,
+        runtimeTypeId,
+      )) {
+        raw.add((value as $double).$value);
+      }
+      backing = TypedDoubleBackingList.fromData(
+        Float64List.fromList(raw),
+        raw.length,
+        growable: growable,
+      );
+    } else {
+      backing = List.from(
         _checkedConstructorElements(runtime, elements, runtimeTypeId),
         growable: growable,
-      ),
+      );
+    }
+    return TypedNativeList.wrap(
+      backing,
       isolateGrowable: growable,
       runtimeTypeId: runtimeTypeId,
       runtime: runtime,
@@ -2054,11 +2222,48 @@ class $List<E> implements List<E>, $Instance {
     final elements = (r as $Value?)?.$value as Iterable;
     final growable = (s as $Value?)?.$value as bool? ?? true;
     final runtimeTypeId = runtime.bridgeConstructorTypeId;
-    return $List.wrap(
-      List.of(
+    final backingKind = runtime.listElementBackingKind(runtimeTypeId);
+    final List<Object?> backing;
+    if (backingKind == 1 && elements is TypedIntBackingList) {
+      backing = TypedIntBackingList.copy(elements, growable: growable);
+    } else if (backingKind == 2 && elements is TypedDoubleBackingList) {
+      backing = TypedDoubleBackingList.copy(elements, growable: growable);
+    } else if (backingKind == 1) {
+      final raw = <int>[];
+      for (final value in _checkedConstructorElements(
+        runtime,
+        elements,
+        runtimeTypeId,
+      )) {
+        raw.add((value as $int).$value);
+      }
+      backing = TypedIntBackingList.fromData(
+        Int64List.fromList(raw),
+        raw.length,
+        growable: growable,
+      );
+    } else if (backingKind == 2) {
+      final raw = <double>[];
+      for (final value in _checkedConstructorElements(
+        runtime,
+        elements,
+        runtimeTypeId,
+      )) {
+        raw.add((value as $double).$value);
+      }
+      backing = TypedDoubleBackingList.fromData(
+        Float64List.fromList(raw),
+        raw.length,
+        growable: growable,
+      );
+    } else {
+      backing = List.of(
         _checkedConstructorElements(runtime, elements, runtimeTypeId),
         growable: growable,
-      ),
+      );
+    }
+    return TypedNativeList.wrap(
+      backing,
       isolateGrowable: growable,
       runtimeTypeId: runtimeTypeId,
       runtime: runtime,
@@ -2075,14 +2280,45 @@ class $List<E> implements List<E>, $Instance {
     final generator = s as EvalCallable;
     final growable = (c as $Value?)?.$value as bool? ?? true;
     final runtimeTypeId = runtime.bridgeConstructorTypeId;
-    return $List.wrap(
-      List.generate(length, (index) {
+    final backingKind = runtime.listElementBackingKind(runtimeTypeId);
+    final List<Object?> backing;
+    if (backingKind == 1) {
+      RangeError.checkNotNegative(length, 'length');
+      final data = Int64List(length);
+      for (var index = 0; index < length; index++) {
+        final value = generator.call(runtime, null, $int(index), null, 1);
+        if (value is! $int) {
+          runtime.assertTypedTypeArgument(value, runtimeTypeId!, 0);
+        }
+        data[index] = (value as $int).$value;
+      }
+      backing = TypedIntBackingList.fromData(data, length, growable: growable);
+    } else if (backingKind == 2) {
+      RangeError.checkNotNegative(length, 'length');
+      final data = Float64List(length);
+      for (var index = 0; index < length; index++) {
+        final value = generator.call(runtime, null, $int(index), null, 1);
+        if (value is! $double) {
+          runtime.assertTypedTypeArgument(value, runtimeTypeId!, 0);
+        }
+        data[index] = (value as $double).$value;
+      }
+      backing = TypedDoubleBackingList.fromData(
+        data,
+        length,
+        growable: growable,
+      );
+    } else {
+      backing = List.generate(length, (index) {
         final value = generator.call(runtime, null, $int(index), null, 1);
         if (runtimeTypeId != null) {
           runtime.assertTypedTypeArgument(value, runtimeTypeId, 0);
         }
         return value;
-      }, growable: growable),
+      }, growable: growable);
+    }
+    return TypedNativeList.wrap(
+      backing,
       isolateGrowable: growable,
       runtimeTypeId: runtimeTypeId,
       runtime: runtime,
@@ -2097,7 +2333,7 @@ class $List<E> implements List<E>, $Instance {
   ) {
     final elements = (r as $Value?)?.$value as Iterable;
     final runtimeTypeId = runtime.bridgeConstructorTypeId;
-    return $List.wrap(
+    return TypedNativeList.wrap(
       List.unmodifiable(
         _checkedConstructorElements(runtime, elements, runtimeTypeId),
       ),

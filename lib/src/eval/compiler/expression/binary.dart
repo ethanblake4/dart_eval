@@ -192,6 +192,15 @@ Variable compileBinaryExpression(
           R,
         ], lexicalSuper: e.leftOperand is SuperExpression).result;
   if (!e.inConstantContext && !(leftConst && R.isConst)) return result;
+  // Primitive ints, doubles, and bools already carry value identity in host
+  // `identical()` without runtime interning; avoid boxing + hash-interning
+  // arithmetic on `const` numeric/boolean bindings.
+  if (!result.type.nullable &&
+      (result.type.isSpec(CoreTypes.int) ||
+          result.type.isSpec(CoreTypes.double) ||
+          result.type.isSpec(CoreTypes.bool))) {
+    return result.withFacts(result.facts.copyWith(isConst: true));
+  }
   // Operators on const operands produce compile-time constants that must
   // canonicalize: `identical("ab", "a" + "b")` holds in the host VM.
   final boxed = result.boxIfNeeded(ctx);

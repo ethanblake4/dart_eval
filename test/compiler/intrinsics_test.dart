@@ -190,7 +190,7 @@ void main() {
     final program = envelope.typedProgram;
     expect(
       opNames(program),
-      containsAll(['newList', 'listAppend', 'listGet', 'listLen']),
+      containsAll(['newList', 'listAppendInt', 'listGetInt', 'listLen']),
     );
     for (final (runtime, value, expected) in [
       (Runtime.ofProgram(envelope), 4, 13),

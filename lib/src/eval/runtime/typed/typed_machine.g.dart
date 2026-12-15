@@ -161,6 +161,78 @@ abstract final class TypedMachine {
     }
   }
 
+  /// Zero-allocation host callback entry for a 2-arg `fastDirect` closure
+  /// returning an `int` (such as `List.sort` comparators).
+  @pragma('vm:never-inline')
+  static int runClosure2Int(
+    TypedClosure closure,
+    Object? arg0,
+    Object? arg1,
+    Runtime runtime,
+  ) {
+    final program = closure.program;
+    final state = runtime.typedMachineState;
+    final maxDepth = runtime.maxCallDepth;
+    final entry = closure.function;
+    final prevSp = state.sp;
+    final entrySp = prevSp + 1;
+    if (entrySp >= maxDepth) throw StackOverflowError();
+    if (entrySp >= state.frames.length) state.growFrames();
+    var iBase = 0, dBase = 0, oBase = 0;
+    if (prevSp >= 0) {
+      final outer = state.frames[prevSp];
+      final outerFn = outer.function;
+      iBase = outer.iBase + outerFn.intFrameSize;
+      dBase = outer.dBase + outerFn.doubleFrameSize;
+      oBase = outer.oBase + outerFn.objectFrameSize;
+    }
+    state.ensureCapacity(iBase, dBase, oBase, entry);
+    final oStack = state.oStack;
+    oStack[oBase] = closure;
+    oStack[oBase + 1] = arg0;
+    oStack[oBase + 2] = arg1;
+    final root = state.frames[entrySp];
+    root.function = entry;
+    root.parent = null;
+    root.returnPc = -1;
+    root.returnReg = 255;
+    root.iBase = iBase;
+    root.dBase = dBase;
+    root.oBase = oBase;
+    root.attach(state, entrySp);
+    if (entry.hasExtraSpills) root.ensureExtraSpills(entry);
+    final captures = closure.captures;
+    if (captures.isNotEmpty) {
+      root.environment = captures;
+      root.flags |= TypedFrame.flagHasEnv;
+    }
+    final prevMaxDepth = state.enterMaxDepth(maxDepth);
+    state.sp = entrySp;
+    try {
+      final res = _drive(state, program, root, entry.entry, runtime);
+      return res is $int ? res.$value : res as int;
+    } finally {
+      state.enterMaxDepth(prevMaxDepth);
+      final stillHere = identical(state.frames[entrySp], root);
+      if (stillHere) {
+        final oClear = entry.objectFrameSize;
+        if (oClear > 0) {
+          final end = oBase + oClear;
+          for (var k = oBase; k < end; k++) {
+            oStack[k] = null;
+          }
+        }
+        if (root.flags != 0) root.clearMeta();
+        root.asyncState = null;
+        root.syncIterator = null;
+        root.asyncGenerator = null;
+        root.parent = null;
+        root.returnPc = -1;
+      }
+      state.sp = prevSp;
+    }
+  }
+
   static void _resumeAsync(
     TypedProgram program,
     TypedFrame frame,
@@ -493,8 +565,25 @@ abstract final class TypedMachine {
               iStack[iBase + ((ins >> 16) & 0xFF)].toDouble();
           continue dispatch;
         case TypedOp.doubleToInt:
-          iStack[iBase + ((ins >> 8) & 0xFF)] =
-              dStack[dBase + ((ins >> 16) & 0xFF)].toInt();
+          final v = dStack[dBase + ((ins >> 16) & 0xFF)];
+          final m = (ins >> 24) & 0xFF;
+          iStack[iBase + ((ins >> 8) & 0xFF)] = m == 0
+              ? v.toInt()
+              : m == 1
+              ? v.floor()
+              : m == 2
+              ? v.ceil()
+              : v.round();
+          continue dispatch;
+        case TypedOp.intParse:
+          iStack[iBase + ((ins >> 8) & 0xFF)] = int.parse(
+            oStack[oBase + ((ins >> 16) & 0xFF)] as String,
+          );
+          continue dispatch;
+        case TypedOp.doubleParse:
+          dStack[dBase + ((ins >> 8) & 0xFF)] = double.parse(
+            oStack[oBase + ((ins >> 16) & 0xFF)] as String,
+          );
           continue dispatch;
         case TypedOp.intEq:
           iStack[iBase + ((ins >> 8) & 0xFF)] =
@@ -836,15 +925,67 @@ abstract final class TypedMachine {
                   as List<Object?>)[iStack[iBase + ((ins >> 24) & 0xFF)]];
           oStack[oBase + ((ins >> 8) & 0xFF)] = v is $null ? null : v;
           continue dispatch;
+        case TypedOp.listGetInt:
+          final l = oStack[oBase + ((ins >> 16) & 0xFF)];
+          final i = iStack[iBase + ((ins >> 24) & 0xFF)];
+          iStack[iBase + ((ins >> 8) & 0xFF)] = l is TypedIntBackingList
+              ? l.getInt(i)
+              : ((l as List<Object?>)[i] as $int).$value;
+          continue dispatch;
+        case TypedOp.listGetDouble:
+          final l = oStack[oBase + ((ins >> 16) & 0xFF)];
+          final i = iStack[iBase + ((ins >> 24) & 0xFF)];
+          dStack[dBase + ((ins >> 8) & 0xFF)] = l is TypedDoubleBackingList
+              ? l.getDouble(i)
+              : ((l as List<Object?>)[i] as $double).$value;
+          continue dispatch;
         case TypedOp.listSet:
           (oStack[oBase + ((ins >> 8) & 0xFF)] as List<Object?>)[iStack[iBase +
                   ((ins >> 16) & 0xFF)]] =
               oStack[oBase + ((ins >> 24) & 0xFF)];
           continue dispatch;
+        case TypedOp.listSetInt:
+          final l = oStack[oBase + ((ins >> 8) & 0xFF)];
+          final i = iStack[iBase + ((ins >> 16) & 0xFF)];
+          final v = iStack[iBase + ((ins >> 24) & 0xFF)];
+          if (l is TypedIntBackingList) {
+            l.setInt(i, v);
+          } else {
+            (l as List<Object?>)[i] = $int(v);
+          }
+          continue dispatch;
+        case TypedOp.listSetDouble:
+          final l = oStack[oBase + ((ins >> 8) & 0xFF)];
+          final i = iStack[iBase + ((ins >> 16) & 0xFF)];
+          final v = dStack[dBase + ((ins >> 24) & 0xFF)];
+          if (l is TypedDoubleBackingList) {
+            l.setDouble(i, v);
+          } else {
+            (l as List<Object?>)[i] = $double(v);
+          }
+          continue dispatch;
         case TypedOp.listAppend:
           (oStack[oBase + ((ins >> 8) & 0xFF)] as List<Object?>).add(
             oStack[oBase + ((ins >> 16) & 0xFF)],
           );
+          continue dispatch;
+        case TypedOp.listAppendInt:
+          final l = oStack[oBase + ((ins >> 8) & 0xFF)];
+          final v = iStack[iBase + ((ins >> 16) & 0xFF)];
+          if (l is TypedIntBackingList) {
+            l.addInt(v);
+          } else {
+            (l as List<Object?>).add($int(v));
+          }
+          continue dispatch;
+        case TypedOp.listAppendDouble:
+          final l = oStack[oBase + ((ins >> 8) & 0xFF)];
+          final v = dStack[dBase + ((ins >> 16) & 0xFF)];
+          if (l is TypedDoubleBackingList) {
+            l.addDouble(v);
+          } else {
+            (l as List<Object?>).add($double(v));
+          }
           continue dispatch;
         case TypedOp.mapGet:
           final m = oStack[oBase + ((ins >> 16) & 0xFF)];
@@ -852,6 +993,16 @@ abstract final class TypedMachine {
           final v = m is TypedInstance
               ? TypedInterop.invoke(runtime, m, '[]', 1, k, null)
               : (m as Map<Object?, Object?>)[k];
+          oStack[oBase + ((ins >> 8) & 0xFF)] = v is $null ? null : v;
+          continue dispatch;
+        case TypedOp.mapGetStr:
+          final m = oStack[oBase + ((ins >> 16) & 0xFF)];
+          final k = oStack[oBase + ((ins >> 24) & 0xFF)] as String;
+          final v = m is TypedStringBackingMap
+              ? m.raw[k]
+              : m is TypedInstance
+              ? TypedInterop.invoke(runtime, m, '[]', 1, $String(k), null)
+              : (m as Map<Object?, Object?>)[$String(k)];
           oStack[oBase + ((ins >> 8) & 0xFF)] = v is $null ? null : v;
           continue dispatch;
         case TypedOp.mapSet:
@@ -871,7 +1022,12 @@ abstract final class TypedMachine {
           if (dst != 255) iStack[iBase + dst] = added ? 1 : 0;
           continue dispatch;
         case TypedOp.newList:
-          oStack[oBase + ((ins >> 8) & 0xFF)] = <Object?>[];
+          final kind = (ins >> 16) & 0xFF;
+          oStack[oBase + ((ins >> 8) & 0xFF)] = kind == 0
+              ? <Object?>[]
+              : kind == 1
+              ? TypedIntBackingList.empty()
+              : TypedDoubleBackingList.empty();
           continue dispatch;
         case TypedOp.newMap:
           final kind = (ins >> 16) & 0xFF;
@@ -976,6 +1132,12 @@ abstract final class TypedMachine {
               ? 1
               : 0;
           continue dispatch;
+        case TypedOp.strCompareTo:
+          iStack[iBase + ((ins >> 8) & 0xFF)] =
+              (oStack[oBase + ((ins >> 16) & 0xFF)] as String).compareTo(
+                oStack[oBase + ((ins >> 24) & 0xFF)] as String,
+              );
+          continue dispatch;
         case TypedOp.intToStr:
           oStack[oBase + ((ins >> 8) & 0xFF)] =
               iStack[iBase + ((ins >> 16) & 0xFF)].toString();
@@ -1015,6 +1177,15 @@ abstract final class TypedMachine {
           oStack[oBase + ((ins >> 8) & 0xFF)] =
               (oStack[oBase + (bx & 0xFF)] as String).substring(
                 iStack[iBase + (bx >> 8)],
+                iStack[iBase + (w2 & 0xFF)],
+              );
+          continue dispatch;
+        case TypedOp.strIndexOfFrom:
+          final w2 = code[pc++];
+          final bx = (ins >> 16) & 0xFFFF;
+          iStack[iBase + ((ins >> 8) & 0xFF)] =
+              (oStack[oBase + (bx & 0xFF)] as String).indexOf(
+                oStack[oBase + (bx >> 8)] as String,
                 iStack[iBase + (w2 & 0xFF)],
               );
           continue dispatch;
@@ -1395,6 +1566,122 @@ abstract final class TypedMachine {
             continue virtualCall;
           }
           continue dispatch;
+        case TypedOp.callIndexIntInt:
+          final w2 = code[pc++];
+          final recv = oStack[oBase + (w2 & 0xFF)];
+          final idx = iStack[iBase + ((w2 >> 8) & 0xFF)];
+          final int res;
+          if (recv is TypedNativeList) {
+            final rawI = recv.rawIntList;
+            if (rawI != null) {
+              res = rawI.getInt(idx);
+            } else {
+              final v = recv.$value[idx];
+              res = v is $int ? v.$value : v as int;
+            }
+          } else {
+            res = TypedDispatch.invokeIndexIntToIntFallback(
+              program,
+              runtime,
+              recv,
+              idx,
+              (ins >> 16) & 0xFFFF,
+            );
+          }
+          final retReg = (ins >> 8) & 0xFF;
+          if (retReg != 255) iStack[iBase + retReg] = res;
+          continue dispatch;
+        case TypedOp.callIndexIntDouble:
+          final w2 = code[pc++];
+          final recv = oStack[oBase + (w2 & 0xFF)];
+          final idx = iStack[iBase + ((w2 >> 8) & 0xFF)];
+          final double res;
+          if (recv is TypedNativeList) {
+            final rawD = recv.rawDoubleList;
+            if (rawD != null) {
+              res = rawD.getDouble(idx);
+            } else {
+              final v = recv.$value[idx];
+              res = v is $double ? v.$value : v as double;
+            }
+          } else {
+            res = TypedDispatch.invokeIndexIntToDoubleFallback(
+              program,
+              runtime,
+              recv,
+              idx,
+              (ins >> 16) & 0xFFFF,
+            );
+          }
+          final retReg = (ins >> 8) & 0xFF;
+          if (retReg != 255) dStack[dBase + retReg] = res;
+          continue dispatch;
+        case TypedOp.callIndexSetIntInt:
+          final w2 = code[pc++];
+          final recv = oStack[oBase + (w2 & 0xFF)];
+          final idx = iStack[iBase + ((w2 >> 8) & 0xFF)];
+          final val = iStack[iBase + ((w2 >> 16) & 0xFF)];
+          if (recv is TypedNativeList && runtime != null) {
+            final rawI = recv.rawIntList;
+            if (rawI != null) {
+              rawI.setInt(idx, val);
+            } else {
+              $List.$checkedIndexSet(runtime, recv, idx, $int(val));
+            }
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) oStack[oBase + retReg] = null;
+          } else {
+            final idxBase = oBase + frame.function.objectLocals;
+            oStack[idxBase] = recv;
+            oStack[idxBase + 1] = $int(idx);
+            oStack[idxBase + 2] = $int(val);
+            continue virtualCall;
+          }
+          continue dispatch;
+        case TypedOp.callIndexSetIntDouble:
+          final w2 = code[pc++];
+          final recv = oStack[oBase + (w2 & 0xFF)];
+          final idx = iStack[iBase + ((w2 >> 8) & 0xFF)];
+          final val = dStack[dBase + ((w2 >> 16) & 0xFF)];
+          if (recv is TypedNativeList && runtime != null) {
+            final rawD = recv.rawDoubleList;
+            if (rawD != null) {
+              rawD.setDouble(idx, val);
+            } else {
+              $List.$checkedIndexSet(runtime, recv, idx, $double(val));
+            }
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) oStack[oBase + retReg] = null;
+          } else {
+            final idxBase = oBase + frame.function.objectLocals;
+            oStack[idxBase] = recv;
+            oStack[idxBase + 1] = $int(idx);
+            oStack[idxBase + 2] = $double(val);
+            continue virtualCall;
+          }
+          continue dispatch;
+        case TypedOp.callIndexSetIntObj:
+          final w2 = code[pc++];
+          final recv = oStack[oBase + (w2 & 0xFF)];
+          final idx = iStack[iBase + ((w2 >> 8) & 0xFF)];
+          final val = oStack[oBase + ((w2 >> 16) & 0xFF)];
+          if (recv is TypedNativeList && runtime != null) {
+            final rawI = recv.rawIntList;
+            if (rawI != null && val is $int) {
+              rawI.setInt(idx, val.$value);
+            } else {
+              $List.$checkedIndexSet(runtime, recv, idx, val as $Value?);
+            }
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) oStack[oBase + retReg] = null;
+          } else {
+            final idxBase = oBase + frame.function.objectLocals;
+            oStack[idxBase] = recv;
+            oStack[idxBase + 1] = $int(idx);
+            oStack[idxBase + 2] = val;
+            continue virtualCall;
+          }
+          continue dispatch;
         case TypedOp.callIndexStr:
           final w2 = code[pc++];
           final recv = oStack[oBase + (w2 & 0xFF)];
@@ -1573,7 +1860,12 @@ abstract final class TypedMachine {
           final recv = oStack[oBase + (w2 & 0xFF)];
           final val = oStack[oBase + ((w2 >> 8) & 0xFF)];
           if (recv is TypedNativeList && runtime != null) {
-            $List.$checkedAdd(runtime, recv, val as $Value?);
+            final rawI = recv.rawIntList;
+            if (rawI != null && val is $int) {
+              rawI.addInt(val.$value);
+            } else {
+              $List.$checkedAdd(runtime, recv, val as $Value?);
+            }
             final retReg = (ins >> 8) & 0xFF;
             if (retReg != 255) {
               oStack[oBase + retReg] = null;
@@ -1582,6 +1874,46 @@ abstract final class TypedMachine {
             final idxBase = oBase + frame.function.objectLocals;
             oStack[idxBase] = recv;
             oStack[idxBase + 1] = val;
+            continue virtualCall;
+          }
+          continue dispatch;
+        case TypedOp.callAppendInt:
+          final w2 = code[pc++];
+          final recv = oStack[oBase + (w2 & 0xFF)];
+          final val = iStack[iBase + ((w2 >> 8) & 0xFF)];
+          if (recv is TypedNativeList && runtime != null) {
+            final rawI = recv.rawIntList;
+            if (rawI != null) {
+              rawI.addInt(val);
+            } else {
+              $List.$checkedAdd(runtime, recv, $int(val));
+            }
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) oStack[oBase + retReg] = null;
+          } else {
+            final idxBase = oBase + frame.function.objectLocals;
+            oStack[idxBase] = recv;
+            oStack[idxBase + 1] = $int(val);
+            continue virtualCall;
+          }
+          continue dispatch;
+        case TypedOp.callAppendDouble:
+          final w2 = code[pc++];
+          final recv = oStack[oBase + (w2 & 0xFF)];
+          final val = dStack[dBase + ((w2 >> 8) & 0xFF)];
+          if (recv is TypedNativeList && runtime != null) {
+            final rawD = recv.rawDoubleList;
+            if (rawD != null) {
+              rawD.addDouble(val);
+            } else {
+              $List.$checkedAdd(runtime, recv, $double(val));
+            }
+            final retReg = (ins >> 8) & 0xFF;
+            if (retReg != 255) oStack[oBase + retReg] = null;
+          } else {
+            final idxBase = oBase + frame.function.objectLocals;
+            oStack[idxBase] = recv;
+            oStack[idxBase + 1] = $double(val);
             continue virtualCall;
           }
           continue dispatch;

@@ -49,6 +49,7 @@ MachineRepresentation? outputBankOf(cfg.Operation operation) =>
       StringOperation(:final operator) => switch (operator) {
         StringOperator.length ||
         StringOperator.indexOf ||
+        StringOperator.compareTo ||
         StringOperator.codeUnitAt => MachineRepresentation.integer,
         StringOperator.equal ||
         StringOperator.notEqual ||
@@ -59,6 +60,8 @@ MachineRepresentation? outputBankOf(cfg.Operation operation) =>
         StringOperator.substringFrom ||
         StringOperator.indexAt => MachineRepresentation.string,
       },
+      StringIndexOfFrom() || DoubleToInt() => MachineRepresentation.integer,
+      ParseNumber(:final representation) => representation,
       StringSubstring() ||
       StringConcat3() ||
       PrimitiveToString() => MachineRepresentation.string,
@@ -94,10 +97,15 @@ MachineRepresentation? outputBankOf(cfg.Operation operation) =>
       memory.LoadString() => MachineRepresentation.string,
       primitives.Unbox(:final representation) => representation,
       closures.ReadCaptureCell(:final representation) => representation,
-      objects.InvokeDynamic(:final unboxedKind) =>
-        unboxedKind == objects.UnboxedCallKind.toStringStr
-            ? MachineRepresentation.string
-            : MachineRepresentation.object,
+      objects.InvokeDynamic(:final unboxedKind) => switch (unboxedKind) {
+        objects.UnboxedCallKind.toStringStr => MachineRepresentation.string,
+        objects.UnboxedCallKind.indexIntToInt => MachineRepresentation.integer,
+        objects.UnboxedCallKind.indexIntToDouble =>
+          MachineRepresentation.doublePrecision,
+        _ => MachineRepresentation.object,
+      },
+      collection.IndexList(:final unboxedResult) =>
+        unboxedResult ?? MachineRepresentation.object,
       objects.LoadPropertyDynamic(:final resultRep) => resultRep,
       primitives.BoxInt() ||
       primitives.BoxDouble() ||
@@ -136,7 +144,6 @@ MachineRepresentation? outputBankOf(cfg.Operation operation) =>
       collection.NewList() ||
       collection.NewMap() ||
       collection.NewSet() ||
-      collection.IndexList() ||
       collection.IndexMap() ||
       collection.SetToList() ||
       collection.MapKeys() ||
@@ -205,12 +212,18 @@ Map<cfg.SSA, MachineRepresentation> analyzeRepresentations(
                     operator == StringOperator.equal ||
                     operator == StringOperator.notEqual ||
                     operator == StringOperator.startsWith ||
-                    operator == StringOperator.indexOf
+                    operator == StringOperator.indexOf ||
+                    operator == StringOperator.compareTo
                 ? MachineRepresentation.string
                 : integer,
           );
         }
         output(operation, outputBankOf(operation)!);
+      case StringIndexOfFrom(:final string, :final pattern, :final start):
+        constrain(string, MachineRepresentation.string);
+        constrain(pattern, MachineRepresentation.string);
+        constrain(start, integer);
+        output(operation, integer);
       case PrimitiveToString(:final input, :final representation):
         constrain(input, representation);
         output(operation, string);
@@ -231,6 +244,12 @@ Map<cfg.SSA, MachineRepresentation> analyzeRepresentations(
       case IntToDouble():
         inputs(operation, integer);
         output(operation, floating);
+      case DoubleToInt():
+        inputs(operation, floating);
+        output(operation, integer);
+      case ParseNumber(:final representation):
+        inputs(operation, string);
+        output(operation, representation);
       case memory.LoadInt():
         output(operation, integer);
       case memory.LoadDouble():
@@ -344,15 +363,37 @@ Map<cfg.SSA, MachineRepresentation> analyzeRepresentations(
         constrain(object, MachineRepresentation.object);
         switch (unboxedKind) {
           case objects.UnboxedCallKind.indexInt ||
-              objects.UnboxedCallKind.bufWriteCharCode:
+              objects.UnboxedCallKind.bufWriteCharCode ||
+              objects.UnboxedCallKind.appendInt:
             constrain(args.single, MachineRepresentation.integer);
             output(operation, MachineRepresentation.object);
+          case objects.UnboxedCallKind.appendDouble:
+            constrain(args.single, MachineRepresentation.doublePrecision);
+            output(operation, MachineRepresentation.object);
+          case objects.UnboxedCallKind.indexIntToInt:
+            constrain(args.single, MachineRepresentation.integer);
+            output(operation, MachineRepresentation.integer);
+          case objects.UnboxedCallKind.indexIntToDouble:
+            constrain(args.single, MachineRepresentation.integer);
+            output(operation, MachineRepresentation.doublePrecision);
           case objects.UnboxedCallKind.indexStr ||
               objects.UnboxedCallKind.bufWriteStr:
             constrain(args.single, MachineRepresentation.string);
             output(operation, MachineRepresentation.object);
           case objects.UnboxedCallKind.indexSetStr:
             constrain(args[0], MachineRepresentation.string);
+            constrain(args[1], MachineRepresentation.object);
+            output(operation, MachineRepresentation.object);
+          case objects.UnboxedCallKind.indexSetIntInt:
+            constrain(args[0], MachineRepresentation.integer);
+            constrain(args[1], MachineRepresentation.integer);
+            output(operation, MachineRepresentation.object);
+          case objects.UnboxedCallKind.indexSetIntDouble:
+            constrain(args[0], MachineRepresentation.integer);
+            constrain(args[1], MachineRepresentation.doublePrecision);
+            output(operation, MachineRepresentation.object);
+          case objects.UnboxedCallKind.indexSetIntObj:
+            constrain(args[0], MachineRepresentation.integer);
             constrain(args[1], MachineRepresentation.object);
             output(operation, MachineRepresentation.object);
           case objects.UnboxedCallKind.toStringStr:
@@ -442,12 +483,13 @@ Map<cfg.SSA, MachineRepresentation> analyzeRepresentations(
       ):
         constrain(cell, object);
         constrain(value, representation);
-      case collection.IndexList(:final list, :final index):
+      case collection.IndexList(:final list, :final index, :final unboxedResult):
         constrain(list, object);
         constrain(index, integer);
-        output(operation, object);
-      case collection.IndexMap():
-        inputs(operation, object);
+        output(operation, unboxedResult ?? object);
+      case collection.IndexMap(:final map, :final key, :final stringKey):
+        constrain(map, object);
+        constrain(key, stringKey ? string : object);
         output(operation, object);
       case collection.NewRecord():
         inputs(operation, object);
@@ -467,9 +509,11 @@ Map<cfg.SSA, MachineRepresentation> analyzeRepresentations(
           types.AssertType() ||
           objects.SetPropertyDynamic() ||
           collection.MapSet() ||
-          collection.ListAppend() ||
           bridge.ParentBridgeSuperShim():
         inputs(operation, object);
+      case collection.ListAppend(:final list, :final value, :final unboxedValue):
+        constrain(list, object);
+        constrain(value, unboxedValue ?? object);
       case objects.BufferWrite(:final buffer, :final value, :final isString):
         constrain(buffer, object);
         constrain(value, isString ? string : object);
@@ -479,10 +523,15 @@ Map<cfg.SSA, MachineRepresentation> analyzeRepresentations(
       case objects.SetPropertyStatic(:final object, :final value, :final rep):
         constrain(object, MachineRepresentation.object);
         constrain(value, rep);
-      case collection.ListSet(:final list, :final index, :final value):
+      case collection.ListSet(
+        :final list,
+        :final index,
+        :final value,
+        :final unboxedValue,
+      ):
         constrain(list, object);
         constrain(index, integer);
-        constrain(value, object);
+        constrain(value, unboxedValue ?? object);
       case globals.LoadGlobal(:final index):
         output(operation, globalRepresentations[index] ?? object);
       case globals.SetGlobal(:final index):

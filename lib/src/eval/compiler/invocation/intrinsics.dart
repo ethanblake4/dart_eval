@@ -50,6 +50,45 @@ final class Intrinsics {
   ) {
     final type = receiver.type;
     final boolType = CoreTypes.bool.ref(ctx);
+    if (args.isEmpty && !type.nullable) {
+      if (method == 'toDouble' && type.isSpec(CoreTypes.int)) {
+        final value = receiver.unboxIfNeeded(ctx, false);
+        return (
+          target: value,
+          result: Variable.ssa(
+            ctx,
+            IntToDouble(ctx.svar('int_to_double'), value.ssa),
+            CoreTypes.double.ref(ctx),
+            rep: ValueRep.double,
+          ),
+          args: const [],
+          namedArgs: const {},
+        );
+      }
+      if (type.isSpec(CoreTypes.double)) {
+        final mode = switch (method) {
+          'truncate' || 'toInt' => 0,
+          'floor' => 1,
+          'ceil' => 2,
+          'round' => 3,
+          _ => -1,
+        };
+        if (mode >= 0) {
+          final value = receiver.unboxIfNeeded(ctx, false);
+          return (
+            target: value,
+            result: Variable.ssa(
+              ctx,
+              DoubleToInt(ctx.svar('double_to_int'), value.ssa, mode),
+              CoreTypes.int.ref(ctx),
+              rep: ValueRep.int,
+            ),
+            args: const [],
+            namedArgs: const {},
+          );
+        }
+      }
+    }
     if (method == 'toString' && args.isEmpty && !type.nullable) {
       final representation = type.isSpec(CoreTypes.int)
           ? MachineRepresentation.integer
@@ -184,6 +223,7 @@ final class Intrinsics {
     final stringOperation = switch (method) {
       '+' => const (StringOperator.concatenate, CoreTypes.string),
       'indexOf' => const (StringOperator.indexOf, CoreTypes.string),
+      'compareTo' => const (StringOperator.compareTo, CoreTypes.string),
       'codeUnitAt' => const (StringOperator.codeUnitAt, CoreTypes.int),
       '[]' => const (StringOperator.indexAt, CoreTypes.int),
       'substring' => const (StringOperator.substringFrom, CoreTypes.int),
@@ -214,7 +254,8 @@ final class Intrinsics {
           : args.single.unboxIfNeeded(ctx, false);
       final integerResult =
           operator == StringOperator.codeUnitAt ||
-          operator == StringOperator.indexOf;
+          operator == StringOperator.indexOf ||
+          operator == StringOperator.compareTo;
       return (
         target: receiverUnboxed,
         result: Variable.ssa(
@@ -229,6 +270,50 @@ final class Intrinsics {
           rep: integerResult ? ValueRep.int : ValueRep.string,
         ),
         args: [argument],
+        namedArgs: const {},
+      );
+    }
+
+    if (args.length == 2 &&
+        method == 'indexOf' &&
+        type.isAssignableTo(
+          ctx,
+          CoreTypes.string.ref(ctx),
+          forceAllowDynamic: false,
+        ) &&
+        args[0].type.isAssignableTo(
+          ctx,
+          CoreTypes.string.ref(ctx),
+          forceAllowDynamic: false,
+        ) &&
+        args[1].type.isAssignableTo(
+          ctx,
+          CoreTypes.int.ref(ctx),
+          forceAllowDynamic: false,
+        )) {
+      final receiverUnboxed = receiver.toRep(
+        ctx,
+        ValueRep.string,
+        into: receiver.rep == ValueRep.string ? null : ctx.svar('string'),
+      );
+      final pattern = args[0].ssa == receiver.ssa
+          ? receiverUnboxed
+          : args[0].unboxIfNeeded(ctx, false);
+      final start = args[1].unboxIfNeeded(ctx, false);
+      return (
+        target: receiverUnboxed,
+        result: Variable.ssa(
+          ctx,
+          StringIndexOfFrom(
+            ctx.svar('index_of_result'),
+            receiverUnboxed.ssa,
+            pattern.ssa,
+            start.ssa,
+          ),
+          CoreTypes.int.ref(ctx),
+          rep: ValueRep.int,
+        ),
+        args: [pattern, start],
         namedArgs: const {},
       );
     }

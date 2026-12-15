@@ -686,17 +686,30 @@ class TypedProgram {
           final site = callSites[index];
           if ((opcode == TypedOp.callIndex ||
                   opcode == TypedOp.callIndexInt ||
+                  opcode == TypedOp.callIndexIntInt ||
+                  opcode == TypedOp.callIndexIntDouble ||
                   opcode == TypedOp.callIndexStr) &&
               !site.isIndexRead) {
             throw const FormatException('Invalid indexed-read call site');
           }
-          if (opcode == TypedOp.callAppend && !site.isListAppend) {
+          if ((opcode == TypedOp.callIndexSetIntInt ||
+                  opcode == TypedOp.callIndexSetIntDouble ||
+                  opcode == TypedOp.callIndexSetIntObj) &&
+              !site.isIndexSet) {
+            throw const FormatException('Invalid indexed-write call site');
+          }
+          if ((opcode == TypedOp.callAppend ||
+                  opcode == TypedOp.callAppendInt ||
+                  opcode == TypedOp.callAppendDouble) &&
+              !site.isListAppend) {
             throw const FormatException('Invalid list-append call site');
           }
           if (opcode != TypedOp.callToStringStr &&
               opcode != TypedOp.callIsEmpty &&
               opcode != TypedOp.callIsNotEmpty &&
               opcode != TypedOp.callLengthInt &&
+              opcode != TypedOp.callIndexIntInt &&
+              opcode != TypedOp.callIndexIntDouble &&
               site.argumentCount + 1 > objectOut) {
             throw const FormatException(
               'Insufficient outgoing storage for member call',

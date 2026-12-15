@@ -228,6 +228,7 @@ sealed class GetTarget {
           hops: hops,
           index: index,
           isLate: (member.node as FieldDeclaration).fields.isLate,
+          isFinal: (member.node as FieldDeclaration).fields.isFinal,
           fieldType: fieldType(),
         ).emit(ctx);
       }
@@ -591,6 +592,7 @@ sealed class GetTarget {
             hops: hops,
             index: fieldIndex,
             isLate: fieldDecl.fields.isLate,
+            isFinal: fieldDecl.fields.isFinal,
             fieldType: fieldType,
           );
         }
@@ -821,6 +823,7 @@ final class FieldSlotGet extends GetTarget {
     required this.hops,
     required this.index,
     required this.isLate,
+    this.isFinal = false,
     required this.fieldType,
   });
 
@@ -834,6 +837,7 @@ final class FieldSlotGet extends GetTarget {
 
   final int index;
   final bool isLate;
+  final bool isFinal;
   final TypeRef fieldType;
 
   @override
@@ -851,6 +855,7 @@ final class FieldSlotGet extends GetTarget {
         linkSsa,
         index,
         isLate: isLate,
+        isFinal: isFinal,
         fieldName: name,
         rep: rep,
       ),

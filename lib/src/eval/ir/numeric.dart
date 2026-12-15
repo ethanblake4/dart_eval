@@ -42,6 +42,44 @@ final class IntToDouble extends Operation {
       IntToDouble(writesTo ?? target, readsFrom?.single ?? source);
 }
 
+/// `double → int` rounding/truncation (`0`: truncate/toInt, `1`: floor,
+/// `2`: ceil, `3`: round).
+final class DoubleToInt extends Operation {
+  DoubleToInt(this.target, this.source, this.mode);
+
+  final SSA target;
+  final SSA source;
+  final int mode;
+
+  @override
+  SSA get writesTo => target;
+  @override
+  Set<SSA> get readsFrom => {source};
+  @override
+  Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) =>
+      DoubleToInt(writesTo ?? target, readsFrom?.single ?? source, mode);
+}
+
+/// `int.parse(str)` or `double.parse(str)` on a non-null native String.
+final class ParseNumber extends Operation {
+  ParseNumber(this.target, this.source, this.representation);
+
+  final SSA target;
+  final SSA source;
+  final MachineRepresentation representation;
+
+  @override
+  SSA get writesTo => target;
+  @override
+  Set<SSA> get readsFrom => {source};
+  @override
+  Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) => ParseNumber(
+    writesTo ?? target,
+    readsFrom?.single ?? source,
+    representation,
+  );
+}
+
 /// An operation on two values of the same primitive numeric representation.
 final class NumericBinary extends Operation {
   NumericBinary(

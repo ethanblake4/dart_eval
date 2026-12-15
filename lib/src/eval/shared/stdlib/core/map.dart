@@ -457,7 +457,13 @@ class $Map<K, V> implements Map<K, V>, $Instance {
             ),
             BridgeParameter(
               'ifAbsent',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.function)),
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+                  ),
+                ),
+              ),
               false,
             ),
           ],
@@ -470,7 +476,27 @@ class $Map<K, V> implements Map<K, V>, $Instance {
           params: [
             BridgeParameter(
               'action',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.function)),
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.voidType),
+                    ),
+                    params: [
+                      BridgeParameter(
+                        'key',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
+                        false,
+                      ),
+                      BridgeParameter(
+                        'value',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+                        false,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
               false,
             ),
           ],

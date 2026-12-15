@@ -6,14 +6,19 @@ import '../../ir/flow.dart' as flow;
 import '../../ir/logic.dart' as logic;
 import '../../ir/memory.dart' as memory;
 import '../../ir/numeric.dart';
+import '../../ir/objects.dart' as objects;
 
 /// Moves non-throwing primitive computations to existing loop preheaders.
 /// Mutable reads, allocations and conversions from boxed values stay in place.
 void hoistLoopInvariants(cfg.ControlFlowGraph graph) {
   final locations = <cfg.SSA, int>{};
+  final nonNullThis = <cfg.SSA>{};
+  final writtenFields = <int>{};
   for (final id in graph.graph.vertices) {
     for (final op in graph[id]!.code) {
       if (op is exceptions.EnterTry) return;
+      if (op is objects.LoadThis) nonNullThis.add(op.target);
+      if (op is objects.SetPropertyStatic) writtenFields.add(op.index);
       if (op.writesTo case final target?) locations[target] = id;
     }
   }
@@ -76,7 +81,14 @@ void hoistLoopInvariants(cfg.ControlFlowGraph graph) {
         final code = graph[id]!.code;
         for (var i = 0; i < code.length; i++) {
           final op = code[i];
-          if (!isNonThrowingPrimitive(op) ||
+          final hoistable =
+              isNonThrowingPrimitive(op) ||
+              (op is objects.LoadPropertyStatic &&
+                  op.isFinal &&
+                  !op.isLate &&
+                  !writtenFields.contains(op.index) &&
+                  nonNullThis.contains(op.object));
+          if (!hoistable ||
               !op.readsFrom.every((input) {
                 final definition = locations[input];
                 return definition != null &&

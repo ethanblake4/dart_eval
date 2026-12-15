@@ -4,10 +4,12 @@ import '../../ir/closures.dart' as closures;
 import '../../ir/collection.dart' as collection;
 import '../../ir/exception.dart' as exceptions;
 import '../../ir/memory.dart' as memory;
+import '../../ir/numeric.dart' show DoubleToInt, ParseNumber;
 import '../../ir/objects.dart' as objects;
 import '../../ir/primitives.dart' as primitives;
 import '../../ir/representation.dart';
 import '../../ir/string.dart';
+import '../../ir/types.dart' as types_ir;
 import 'loop_invariants.dart';
 import 'native_list_read_reuse.dart';
 
@@ -82,10 +84,12 @@ void optimizePrimitives(
   final definitions = cfg.SSADefinitions(graph);
   cfg.Operation? definition(cfg.SSA value) => definitions.throughCopies(value);
 
-  // Count uses (operations + phi inputs) so single-use dynamic calls/getters
-  // immediately consumed by Unbox can produce their unboxed result directly.
-  final useCounts = <cfg.SSA, int>{};
+  // Track def locations and all use sites so dynamic calls/getters/list reads
+  // whose consumers are all identical Unbox ops can produce unboxed values
+  // directly (even across Assign copies and versioned loops).
+  final uses = <cfg.SSA, List<(int blockId, int index)>>{};
   final defLoc = <cfg.SSA, (int blockId, int index)>{};
+  final writtenFields = <int>{};
   for (final id in graph.graph.vertices) {
     final code = graph[id]!.code;
     for (var i = 0; i < code.length; i++) {
@@ -93,10 +97,38 @@ void optimizePrimitives(
       if (op.writesTo case final dst?) {
         defLoc[dst] = (id, i);
       }
+      if (op is objects.SetPropertyStatic) {
+        writtenFields.add(op.index);
+      }
       for (final src in op.readsFrom) {
-        useCounts[src] = (useCounts[src] ?? 0) + 1;
+        (uses[src] ??= []).add((id, i));
       }
     }
+  }
+
+  List<(int, int)>? collectAllUnboxUses(
+    cfg.SSA root,
+    MachineRepresentation rep,
+  ) {
+    final result = <(int, int)>[];
+    final work = [root];
+    final seen = <cfg.SSA>{root};
+    while (work.isNotEmpty) {
+      final s = work.removeLast();
+      final list = uses[s];
+      if (list == null) continue;
+      for (final loc in list) {
+        final u = graph[loc.$1]!.code[loc.$2];
+        if (u is cfg.Assign) {
+          if (seen.add(u.target)) work.add(u.target);
+        } else if (u is primitives.Unbox && u.representation == rep) {
+          result.add(loc);
+        } else {
+          return null;
+        }
+      }
+    }
+    return result.isEmpty ? null : result;
   }
 
   for (final id in graph.graph.vertices) {
@@ -108,11 +140,25 @@ void optimizePrimitives(
         if (primitive != null &&
             primitive.representation == op.representation) {
           code[i] = cfg.Assign(op.target, primitive.source);
-        } else if (useCounts[op.source] == 1) {
-          final loc = defLoc[op.source];
+        } else {
+          var cur = op.source;
+          (int, int)? loc;
+          final visited = <cfg.SSA>{};
+          while (visited.add(cur)) {
+            final nextLoc = defLoc[cur];
+            if (nextLoc == null) break;
+            final nextOp = graph[nextLoc.$1]!.code[nextLoc.$2];
+            if (nextOp is cfg.Assign) {
+              cur = nextOp.source;
+              continue;
+            }
+            loc = nextLoc;
+            break;
+          }
           if (loc != null) {
             final defCode = graph[loc.$1]!.code;
             final defOp = defCode[loc.$2];
+            cfg.Operation? replacement;
             if (op.representation == MachineRepresentation.string &&
                 defOp is objects.InvokeDynamic &&
                 defOp.unboxedKind == objects.UnboxedCallKind.none &&
@@ -120,11 +166,45 @@ void optimizePrimitives(
                 defOp.args.isEmpty &&
                 defOp.namedNames.isEmpty &&
                 defOp.typeArguments.isEmpty) {
-              defCode[loc.$2] = defOp.withUnboxedArgs(
+              replacement = defOp.withUnboxedArgs(
                 const [],
                 objects.UnboxedCallKind.toStringStr,
               );
-              code[i] = cfg.Assign(op.target, op.source);
+            } else if ((op.representation == MachineRepresentation.integer ||
+                    op.representation ==
+                        MachineRepresentation.doublePrecision) &&
+                defOp is objects.InvokeDynamic &&
+                defOp.name == '[]' &&
+                defOp.args.length == 1 &&
+                defOp.namedNames.isEmpty &&
+                defOp.typeArguments.isEmpty &&
+                defOp.positionalCount == 1) {
+              final targetKind =
+                  op.representation == MachineRepresentation.integer
+                  ? objects.UnboxedCallKind.indexIntToInt
+                  : objects.UnboxedCallKind.indexIntToDouble;
+              if (defOp.unboxedKind == objects.UnboxedCallKind.indexInt) {
+                replacement = defOp.withUnboxedArgs(defOp.args, targetKind);
+              } else if (defOp.unboxedKind == objects.UnboxedCallKind.none) {
+                final box = definition(defOp.args.single);
+                if (box is primitives.BoxInt) {
+                  replacement = defOp.withUnboxedArgs(
+                    [box.source],
+                    targetKind,
+                  );
+                }
+              }
+            } else if ((op.representation == MachineRepresentation.integer ||
+                    op.representation ==
+                        MachineRepresentation.doublePrecision) &&
+                defOp is collection.IndexList &&
+                defOp.unboxedResult == null) {
+              replacement = collection.IndexList(
+                defOp.target,
+                defOp.list,
+                defOp.index,
+                unboxedResult: op.representation,
+              );
             } else if (defOp is objects.LoadPropertyDynamic &&
                 defOp.resultRep == MachineRepresentation.object &&
                 ((op.representation == MachineRepresentation.boolean &&
@@ -132,16 +212,36 @@ void optimizePrimitives(
                             defOp.name == 'isNotEmpty')) ||
                     (op.representation == MachineRepresentation.integer &&
                         defOp.name == 'length'))) {
-              defCode[loc.$2] = objects.LoadPropertyDynamic(
+              replacement = objects.LoadPropertyDynamic(
                 defOp.target,
                 defOp.object,
                 defOp.name,
                 callerLibrary: defOp.callerLibrary,
                 resultRep: op.representation,
               );
-              code[i] = cfg.Assign(op.target, op.source);
+            }
+            if (replacement != null) {
+              final unboxLocs = collectAllUnboxUses(cur, op.representation);
+              if (unboxLocs != null) {
+                defCode[loc.$2] = replacement;
+                for (final uLoc in unboxLocs) {
+                  final uCode = graph[uLoc.$1]!.code;
+                  final uOp = uCode[uLoc.$2] as primitives.Unbox;
+                  uCode[uLoc.$2] = cfg.Assign(uOp.target, uOp.source);
+                }
+              }
             }
           }
+        }
+      } else if (op is collection.IndexMap && !op.stringKey) {
+        final box = definition(op.key);
+        if (box is primitives.BoxString) {
+          code[i] = collection.IndexMap(
+            op.target,
+            op.map,
+            box.source,
+            stringKey: true,
+          );
         }
       } else if (op is objects.SetPropertyStatic &&
           !op.isLateFinal &&
@@ -164,7 +264,40 @@ void optimizePrimitives(
         } else if (left is memory.LoadInt && left.value == 1) {
           code[i] = alu.Increment(op.writesTo!, op.right);
         }
+      } else if (op is collection.ListSet && op.unboxedValue == null) {
+        final box = definition(op.value);
+        if (box is primitives.BoxInt) {
+          code[i] = collection.ListSet(
+            op.list,
+            op.index,
+            box.source,
+            unboxedValue: MachineRepresentation.integer,
+          );
+        } else if (box is primitives.BoxDouble) {
+          code[i] = collection.ListSet(
+            op.list,
+            op.index,
+            box.source,
+            unboxedValue: MachineRepresentation.doublePrecision,
+          );
+        }
+      } else if (op is collection.ListAppend && op.unboxedValue == null) {
+        final box = definition(op.value);
+        if (box is primitives.BoxInt) {
+          code[i] = collection.ListAppend(
+            op.list,
+            box.source,
+            unboxedValue: MachineRepresentation.integer,
+          );
+        } else if (box is primitives.BoxDouble) {
+          code[i] = collection.ListAppend(
+            op.list,
+            box.source,
+            unboxedValue: MachineRepresentation.doublePrecision,
+          );
+        }
       } else if (op is objects.InvokeDynamic &&
+          op.unboxedKind == objects.UnboxedCallKind.none &&
           op.namedNames.isEmpty &&
           op.typeArguments.isEmpty &&
           op.positionalCount == op.args.length) {
@@ -187,6 +320,37 @@ void optimizePrimitives(
             code[i] = op.withUnboxedArgs(
               [box.source, op.args[1]],
               objects.UnboxedCallKind.indexSetStr,
+            );
+          } else if (box is primitives.BoxInt) {
+            final valBox = definition(op.args[1]);
+            if (valBox is primitives.BoxInt) {
+              code[i] = op.withUnboxedArgs(
+                [box.source, valBox.source],
+                objects.UnboxedCallKind.indexSetIntInt,
+              );
+            } else if (valBox is primitives.BoxDouble) {
+              code[i] = op.withUnboxedArgs(
+                [box.source, valBox.source],
+                objects.UnboxedCallKind.indexSetIntDouble,
+              );
+            } else {
+              code[i] = op.withUnboxedArgs(
+                [box.source, op.args[1]],
+                objects.UnboxedCallKind.indexSetIntObj,
+              );
+            }
+          }
+        } else if (op.name == 'add' && op.args.length == 1) {
+          final box = definition(op.args.single);
+          if (box is primitives.BoxInt) {
+            code[i] = op.withUnboxedArgs(
+              [box.source],
+              objects.UnboxedCallKind.appendInt,
+            );
+          } else if (box is primitives.BoxDouble) {
+            code[i] = op.withUnboxedArgs(
+              [box.source],
+              objects.UnboxedCallKind.appendDouble,
             );
           }
         } else if (op.name == 'write' && op.args.length == 1) {
@@ -231,6 +395,15 @@ void optimizePrimitives(
         primitives.Unbox(:final source, :final representation)
             when representation != MachineRepresentation.object =>
           (primitives.Unbox, resolve(source), representation),
+        objects.LoadPropertyStatic(
+          :final object,
+          :final index,
+          :final isFinal,
+          :final isLate,
+          :final rep,
+        )
+            when isFinal && !isLate && !writtenFields.contains(index) =>
+          (objects.LoadPropertyStatic, resolve(object), index, rep),
         _ => null,
       },
       // Dead-code removal immediately rebuilds SSA metadata after this pass.
@@ -245,7 +418,8 @@ void optimizePrimitives(
         op is primitives.BoxBool ||
         op is primitives.BoxString ||
         op is cfg.Assign ||
-        op is memory.LoadInt,
+        op is memory.LoadInt ||
+        op is types_ir.LoadConstantType,
   );
   hoistLoopInvariants(graph);
   if (!operations().any((op) => op is exceptions.EnterTry)) {
@@ -366,7 +540,10 @@ bool _preservesNativeFieldReads(cfg.Operation op) => switch (op) {
   primitives.BoxNull() ||
   StringOperation() ||
   StringSubstring() ||
+  StringIndexOfFrom() ||
   StringConcat3() ||
+  DoubleToInt() ||
+  ParseNumber() ||
   PrimitiveToString() => true,
   _ => isNonThrowingPrimitive(op),
 };

@@ -24,6 +24,8 @@ abstract final class TypedHostFastKind {
   static const int containsKeyMethod = 11;
   static const int removeMethod = 12;
   static const int indexSetMethod = 13;
+  static const int removeLastMethod = 14;
+  static const int valuesGetter = 15;
 
   static int classify(TypedCallSite site) {
     if (site.namedNames.isNotEmpty || site.typeArguments.isNotEmpty) {
@@ -41,6 +43,7 @@ abstract final class TypedHostFastKind {
           'containsKey' when site.argumentCount == 1 => containsKeyMethod,
           'remove' when site.argumentCount == 1 => removeMethod,
           '[]=' when site.argumentCount == 2 => indexSetMethod,
+          'removeLast' when site.argumentCount == 0 => removeLastMethod,
           _ => none,
         };
       case TypedMemberKind.getter:
@@ -51,6 +54,7 @@ abstract final class TypedHostFastKind {
           'isEmpty' => isEmptyGetter,
           'isNotEmpty' => isNotEmptyGetter,
           'length' => lengthGetter,
+          'values' => valuesGetter,
           _ => none,
         };
       case TypedMemberKind.setter:
@@ -125,6 +129,15 @@ final class TypedCallSite {
       name == '[]' &&
       argumentCount == 1 &&
       positionalCount == 1 &&
+      namedNames.isEmpty &&
+      typeArguments.isEmpty;
+
+  /// The fixed shape required by the native indexed-write instructions.
+  bool get isIndexSet =>
+      kind == TypedMemberKind.method &&
+      name == '[]=' &&
+      argumentCount == 2 &&
+      positionalCount == 2 &&
       namedNames.isEmpty &&
       typeArguments.isEmpty;
 }

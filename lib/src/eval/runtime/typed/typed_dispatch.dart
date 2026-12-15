@@ -167,8 +167,15 @@ abstract final class TypedDispatch {
       case TypedHostFastKind.toListMethod:
         if (recv is TypedNativeList) {
           oStack[argBase] = null;
+          final rawI = recv.rawIntList;
+          final rawD = recv.rawDoubleList;
+          final List<Object?> copy = rawI != null
+              ? TypedIntBackingList.copy(rawI, growable: true)
+              : rawD != null
+              ? TypedDoubleBackingList.copy(rawD, growable: true)
+              : List<Object?>.of(recv.$value, growable: true);
           return TypedNativeList.wrap(
-            List<Object?>.of(recv.$value, growable: true),
+            copy,
             runtime: recv.typedRuntime,
             runtimeTypeId: recv.typedRuntimeTypeId,
           );
@@ -199,6 +206,30 @@ abstract final class TypedDispatch {
             }
           }
           return _boxedFalse;
+        } else if (recv is TypedNativeMap) {
+          final key = oStack[argBase + 1];
+          oStack[argBase] = null;
+          oStack[argBase + 1] = null;
+          final raw = recv.rawStringMap;
+          final removed = raw != null
+              ? (key is $String ? raw.remove(key.$value) : null)
+              : recv.$value.remove(key ?? const $null());
+          return removed is $null ? null : removed;
+        }
+      case TypedHostFastKind.removeLastMethod:
+        if (recv is TypedNativeList) {
+          oStack[argBase] = null;
+          final rawI = recv.rawIntList;
+          if (rawI != null) return $int(rawI.removeLastInt());
+          final rawD = recv.rawDoubleList;
+          if (rawD != null) return $double(rawD.removeLastDouble());
+          final removed = recv.$value.removeLast();
+          return removed is $null ? null : removed;
+        }
+      case TypedHostFastKind.valuesGetter:
+        if (recv is TypedNativeMap && runtime != null) {
+          oStack[argBase] = null;
+          return recv.valuesIterable(runtime);
         }
       case TypedHostFastKind.indexSetMethod:
         if (recv is TypedNativeMap && runtime != null) {
@@ -380,6 +411,34 @@ abstract final class TypedDispatch {
   ) {
     final res = invoke(program, runtime, receiver, null, null, siteIndex);
     return res is String ? res : (res as $String).$value;
+  }
+
+  /// Slow-path fallback for `callIndexIntInt` when receiver is not a
+  /// [TypedNativeList].
+  @pragma('vm:never-inline')
+  static int invokeIndexIntToIntFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int index,
+    int siteIndex,
+  ) {
+    final res = invoke(program, runtime, receiver, $int(index), null, siteIndex);
+    return res is $int ? res.$value : res as int;
+  }
+
+  /// Slow-path fallback for `callIndexIntDouble` when receiver is not a
+  /// [TypedNativeList].
+  @pragma('vm:never-inline')
+  static double invokeIndexIntToDoubleFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int index,
+    int siteIndex,
+  ) {
+    final res = invoke(program, runtime, receiver, $int(index), null, siteIndex);
+    return res is $double ? res.$value : res as double;
   }
 
   /// Slow-path fallback for `callIsEmpty`/`callIsNotEmpty` when receiver is a

@@ -140,7 +140,7 @@ int main() {
       }
     ''');
     checkBoth(program, 12);
-    expect(opNames(program.typedProgram), contains('listSet'));
+    expect(opNames(program.typedProgram), contains('listSetInt'));
   });
   test('known List constructor writes use the allocation element type', () {
     final program = compile('''
@@ -153,7 +153,7 @@ int main() {
     ''');
     checkBoth(program, 45);
     final names = opNames(program.typedProgram);
-    expect(names, containsAll(['listSet', 'listAppend']));
+    expect(names, containsAll(['listSetInt', 'listAppendInt']));
     expect(names, isNot(contains('callVirtual')));
   });
 
@@ -320,8 +320,8 @@ int main() {
       checkBoth(program, 1);
       final names = opNames(program.typedProgram);
       expect(names.where((name) => name == 'listLen').length, 2);
-      // The element 9 escapes to add and must still be boxed. Lengths do not.
-      expect(names.where((name) => name == 'boxInt').length, 1);
+      // Both length and unboxed int append avoid boxing altogether.
+      expect(names, isNot(contains('boxInt')));
       expect(names, isNot(contains('unboxInt')));
     },
   );
