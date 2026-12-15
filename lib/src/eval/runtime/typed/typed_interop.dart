@@ -18,12 +18,111 @@ import 'typed_closure.dart';
 import 'typed_call_site.dart';
 import 'typed_async.dart';
 import 'typed_exception_state.dart';
+import 'typed_records.dart';
 
 /// The dynamic-call boundary uses boxed language values exclusively.
 ///
 /// The compiler emits every scalar box and unbox operation. Host functions must
 /// use an explicit bridge wrapper, such as $Function or $Closure.
 abstract final class TypedInterop {
+  /// Outlined non-ground type resolution in the active frame's type environment.
+  @pragma('vm:never-inline')
+  static int resolveEnvType(Runtime runtime, int typeId, TypedFrame frame) =>
+      runtime.resolveTypedEnvironmentType(
+        typeId,
+        actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+        callableTypeArguments: frame.effectiveTypeArguments,
+        typeEnvironment: frame.typeEnvironment,
+      );
+
+  /// Outlined non-ground / host-function `is` check in the active frame.
+  @pragma('vm:never-inline')
+  static bool isValueTypeEnv(
+    Runtime runtime,
+    Object? value,
+    int typeId,
+    TypedFrame frame,
+  ) => runtime.isTypedValueTypeInCallableEnvironment(
+    value,
+    typeId,
+    frame.effectiveTypeArguments,
+    typeEnvironment: frame.typeEnvironment,
+    actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+  );
+
+  /// Outlined `assertType` check for non-ground descriptors or failed casts.
+  @pragma('vm:never-inline')
+  static void assertTypeSlow(
+    Runtime runtime,
+    Object? value,
+    int typeId,
+    TypedFrame frame,
+  ) {
+    final ok = runtime.isGroundDescriptor(typeId) && value is! TypedHostFunction
+        ? runtime.isTypedValueType(value, typeId)
+        : isValueTypeEnv(runtime, value, typeId, frame);
+    if (!ok) {
+      throwTypeError(runtime, value, typeId, frame);
+    }
+  }
+
+  /// Outlined reified type parameter lookup (`loadTypeParam`).
+  @pragma('vm:never-inline')
+  static $TypeImpl loadTypeParam(Runtime runtime, int typeId, TypedFrame frame) =>
+      $TypeImpl(
+        runtime.resolveTypeParameterInEnvironment(
+          typeId,
+          frame.typeEnvironmentOwnerType(runtime),
+          frame.effectiveTypeArguments,
+          typeEnvironment: frame.typeEnvironment,
+        ),
+        runtime,
+      );
+
+  /// Outlined generic call type-argument setup (`setCallTypeArgs`).
+  @pragma('vm:never-inline')
+  static void setCallTypeArgs(Runtime runtime, int constIdx, TypedFrame frame) {
+    final constant = (runtime.typedConstant(constIdx) as List).cast<int>();
+    frame.pendingTypeArguments = runtime.resolveTypedCallTypeArguments(
+      constant,
+      actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+      callableTypeArguments: frame.effectiveTypeArguments,
+      typeEnvironment: frame.typeEnvironment,
+    );
+    frame.flags |= TypedFrame.flagHasTypeEnv;
+  }
+
+  /// Outlined constant interning (`internConst`).
+  @pragma('vm:never-inline')
+  static Object? internConst(
+    Runtime? runtime,
+    Object? src,
+    int typeId,
+    TypedFrame frame,
+  ) {
+    if (runtime == null) return src;
+    final resolved = runtime.isGroundDescriptor(typeId)
+        ? typeId
+        : resolveEnvType(runtime, typeId, frame);
+    return runtime.internConst(src, resolved);
+  }
+
+  /// Outlined record creation (`createRecord`).
+  @pragma('vm:never-inline')
+  static Object? createRecord(
+    Runtime runtime,
+    Object? fields,
+    int constIdx,
+    TypedFrame frame,
+  ) => TypedRecords.create(
+    runtime,
+    fields,
+    constIdx,
+    actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+    callableTypeArguments: frame.effectiveTypeArguments,
+    typeEnvironment: frame.typeEnvironment,
+  );
+
   /// Construct cast diagnostics only after the existing type check fails.
   @pragma('vm:never-inline')
   static Never throwTypeError(

@@ -284,6 +284,82 @@ final class TypedMachineState {
     if (oNeed > oStack.length) growObjectStack(oNeed);
   }
 
+  /// Outlined frame push for cold call paths (`$Bridge` overrides, slow
+  /// closures, etc.), keeping the VM's `_dispatch` loop compact.
+  @pragma('vm:never-inline')
+  TypedFrame pushFrame(
+    TypedFrame caller,
+    TypedFunction callee,
+    int returnPc,
+    int returnReg,
+  ) {
+    final callerFn = caller.function;
+    final nextSp = sp + 1;
+    final nextIBase = caller.iBase + callerFn.intLocals;
+    final nextDBase = caller.dBase + callerFn.doubleLocals;
+    final nextOBase = caller.oBase + callerFn.objectLocals;
+    if (nextSp >= safeFrames ||
+        nextIBase > safeI ||
+        nextDBase > safeD ||
+        nextOBase > safeO) {
+      ensureCallSpace(nextSp, nextIBase, nextDBase, nextOBase, callee);
+    }
+    final child = frames[nextSp];
+    child.function = callee;
+    child.parent = caller;
+    child.returnPc = returnPc;
+    child.returnReg = returnReg;
+    child.iBase = nextIBase;
+    child.dBase = nextDBase;
+    child.oBase = nextOBase;
+    if (callee.hasExtraSpills) child.ensureExtraSpills(callee);
+    sp = nextSp;
+    return child;
+  }
+
+  /// Outlined generic/type-env direct call entry (`call` opcode).
+  @pragma('vm:never-inline')
+  TypedFrame pushCallWithTypeEnv(
+    TypedFrame caller,
+    TypedFunction callee,
+    int returnPc,
+    int returnReg,
+  ) {
+    final typeEnvironmentReceiver = caller.pendingTypeEnvironmentReceiver;
+    final typeArguments = caller.pendingTypeArguments;
+    caller.pendingTypeEnvironmentReceiver = null;
+    caller.pendingTypeArguments = const [];
+    final child = pushFrame(caller, callee, returnPc, returnReg);
+    if (typeEnvironmentReceiver != null || typeArguments.isNotEmpty) {
+      child.typeEnvironmentReceiver = typeEnvironmentReceiver;
+      child.typeArguments = typeArguments;
+      child.flags |= TypedFrame.flagHasTypeEnv;
+    }
+    return child;
+  }
+
+  /// Outlined frame pop for cold return paths (`returnAsync`/`returnAsyncNull`).
+  @pragma('vm:never-inline')
+  TypedFrame popFrameObj(TypedFrame frame, Object? returned) {
+    final oClear = frame.function.objectLocals;
+    if (oClear > 0) {
+      final start = frame.oBase;
+      final end = start + oClear;
+      for (var k = start; k < end; k++) {
+        oStack[k] = null;
+      }
+    }
+    if (frame.flags != 0) frame.clearMeta();
+    final retReg = frame.returnReg;
+    final caller = frame.parent!;
+    frame.parent = null;
+    sp--;
+    if (retReg != 255) {
+      oStack[caller.oBase + retReg] = returned;
+    }
+    return caller;
+  }
+
   /// Ensure stacks can hold a frame at `[iBase, dBase, oBase]` for [fn].
   @pragma('vm:prefer-inline')
   void ensureCapacity(int iBase, int dBase, int oBase, TypedFunction fn) {

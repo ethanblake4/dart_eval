@@ -704,12 +704,8 @@ class TypedProgram {
               !site.isListAppend) {
             throw const FormatException('Invalid list-append call site');
           }
-          if (opcode != TypedOp.callToStringStr &&
-              opcode != TypedOp.callIsEmpty &&
-              opcode != TypedOp.callIsNotEmpty &&
-              opcode != TypedOp.callLengthInt &&
-              opcode != TypedOp.callIndexIntInt &&
-              opcode != TypedOp.callIndexIntDouble &&
+          if ((opcode == TypedOp.callVirtual ||
+                  opcode == TypedOp.callVirtualObj) &&
               site.argumentCount + 1 > objectOut) {
             throw const FormatException(
               'Insufficient outgoing storage for member call',

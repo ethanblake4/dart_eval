@@ -4,7 +4,8 @@ import '../../ir/closures.dart' as closures;
 import '../../ir/collection.dart' as collection;
 import '../../ir/exception.dart' as exceptions;
 import '../../ir/memory.dart' as memory;
-import '../../ir/numeric.dart' show DoubleToInt, ParseNumber;
+import '../../ir/numeric.dart'
+    show DoubleToInt, IntToDouble, NumericBinary, ParseNumber;
 import '../../ir/objects.dart' as objects;
 import '../../ir/primitives.dart' as primitives;
 import '../../ir/representation.dart';
@@ -373,15 +374,26 @@ void optimizePrimitives(
       }
     }
   }
-  reuseFreshNativeListReads(
-    graph,
-    filledListConstructorId: filledListConstructorId,
-  );
-  _reuseNativeFieldReads(graph, definitions);
-  _fuseStringConcatenations(graph);
   // Catch edges can leave before a block's last definition has executed.
   // Normal block dominance is sufficient only without these edges.
+  // Run CSE before list-read reuse so duplicate index arithmetic (e.g. stencil
+  // offsets like `idx - w - 1`) unifies to a single SSA before read reuse.
   if (!operations().any((op) => op is exceptions.EnterTry)) {
+    Object operandKey(cfg.SSA s, cfg.SSA Function(cfg.SSA) resolve) {
+      final r = resolve(s);
+      final def = definitions.throughCopies(r);
+      if (def is memory.LoadInt) return (#intConst, def.value);
+      if (def is memory.LoadDouble && !def.value.isNaN) {
+        return (
+          #doubleConst,
+          def.value == 0.0
+              ? (def.value.isNegative ? #negZero : #posZero)
+              : def.value,
+        );
+      }
+      return r;
+    }
+
     cfg.eliminateCommonExpressions(
       graph,
       (op, resolve) => switch (op) {
@@ -390,7 +402,7 @@ void optimizePrimitives(
           (
             operator,
             resolve(string),
-            argument == null ? null : resolve(argument),
+            argument == null ? null : operandKey(argument, resolve),
           ),
         primitives.Unbox(:final source, :final representation)
             when representation != MachineRepresentation.object =>
@@ -404,12 +416,50 @@ void optimizePrimitives(
         )
             when isFinal && !isLate && !writtenFields.contains(index) =>
           (objects.LoadPropertyStatic, resolve(object), index, rep),
+        alu.IntAdd(:final left, :final right) => (
+          alu.IntAdd,
+          operandKey(left, resolve),
+          operandKey(right, resolve),
+        ),
+        alu.IntSub(:final left, :final right) => (
+          alu.IntSub,
+          operandKey(left, resolve),
+          operandKey(right, resolve),
+        ),
+        alu.Increment(:final source) => (
+          alu.Increment,
+          operandKey(source, resolve),
+        ),
+        NumericBinary(
+          :final left,
+          :final right,
+          :final operandRepresentation,
+          :final operator,
+        )
+            when op.isPure =>
+          (
+            NumericBinary,
+            operandRepresentation,
+            operator,
+            operandKey(left, resolve),
+            operandKey(right, resolve),
+          ),
+        IntToDouble(:final source) => (
+          IntToDouble,
+          operandKey(source, resolve),
+        ),
         _ => null,
       },
       // Dead-code removal immediately rebuilds SSA metadata after this pass.
       refresh: false,
     );
   }
+  reuseFreshNativeListReads(
+    graph,
+    filledListConstructorId: filledListConstructorId,
+  );
+  _reuseNativeFieldReads(graph, definitions);
+  _fuseStringConcatenations(graph);
   // Keep escaped wrappers, arbitrary unboxing, and potentially effectful reads.
   graph.removeUnusedDefines(
     canRemove: (op) =>
@@ -419,6 +469,7 @@ void optimizePrimitives(
         op is primitives.BoxString ||
         op is cfg.Assign ||
         op is memory.LoadInt ||
+        op is memory.LoadDouble ||
         op is types_ir.LoadConstantType,
   );
   hoistLoopInvariants(graph);

@@ -29,7 +29,7 @@ final class _MultiBlockCandidate {
 /// multi-block bodies) before SSA construction. Argument binding and
 /// representation conversions have already happened at the original call site.
 void inlineLeafCalls(CompilerContext context) {
-  const maxBodyOperations = 12;
+  const maxBodyOperations = 24;
   const maxMultiBlockBlocks = 8;
   const maxMultiBlockOperations = 64;
   const maxAllocationCallerOperations = 512;

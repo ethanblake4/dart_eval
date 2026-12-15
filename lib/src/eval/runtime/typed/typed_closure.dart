@@ -756,6 +756,88 @@ final class TypedClosure extends EvalFunction {
     return parameters;
   }
 
+  /// Outlined slow path for `callClosure` (generic closures, named/default
+  /// args, covariant checks, tear-offs, host `$Closure`s). Returns the pushed
+  /// child frame when entering a VM closure directly, or `null` after storing
+  /// any host-call return value into `caller`.
+  @pragma('vm:never-inline')
+  static TypedFrame? callSlow(
+    TypedMachineState state,
+    TypedProgram program,
+    TypedFrame caller,
+    int pc,
+    int retReg,
+    int siteIdx,
+    Runtime? runtime,
+  ) {
+    final site = program.closureCalls[siteIdx];
+    final argBase = caller.oBase + caller.function.objectLocals;
+    final callTypeArguments = site.typeArguments.isEmpty || runtime == null
+        ? site.typeArguments
+        : runtime.resolveTypedCallTypeArguments(
+            site.typeArguments,
+            actualOwnerType: caller.typeEnvironmentOwnerType(runtime),
+            callableTypeArguments: caller.effectiveTypeArguments,
+            typeEnvironment: caller.typeEnvironment,
+          );
+    var oStack = state.oStack;
+    var closure = resolveSlice(
+      program,
+      oStack,
+      argBase,
+      siteIdx,
+      runtime,
+      callTypeArguments,
+    );
+    if (closure == null) {
+      closure = resolveSingleNamedDefault(
+        program,
+        oStack[argBase],
+        site,
+        runtime,
+        callTypeArguments,
+      );
+      if (closure != null) {
+        if (argBase + 2 >= oStack.length) {
+          oStack = state.growObjectStack(argBase + 3);
+        }
+        oStack[argBase + 2] = closure.defaults[1];
+      }
+    }
+    if (closure != null) {
+      if (!closure.descriptor.hasEnvironment) {
+        oStack[argBase] = closure.captures.single;
+      }
+      final child = state.pushFrame(caller, closure.function, pc, retReg);
+      child.environment = closure.captures;
+      child.flags |= TypedFrame.flagHasEnv;
+      if (!(closure.plainCapturedEntry && callTypeArguments.isEmpty)) {
+        child.typeEnvironmentReceiver = closure.descriptor.boundReceiver
+            ? closure.captures.single
+            : null;
+        child.typeArguments = closure.entryTypeArguments(callTypeArguments);
+        child.lexicalTypeEnvironmentReceiver =
+            closure.definingTypeEnvironmentReceiver;
+        child.lexicalTypeArguments = closure.definingTypeArguments;
+        child.lexicalTypeEnvironment = closure.definingTypeEnvironment;
+        child.flags |= TypedFrame.flagHasTypeEnv;
+      }
+      return child;
+    }
+    final res = invokeAtSlice(
+      program,
+      runtime,
+      oStack,
+      argBase,
+      siteIdx,
+      callTypeArguments,
+    );
+    if (retReg != 255) {
+      state.oStack[caller.oBase + retReg] = res;
+    }
+    return null;
+  }
+
   @pragma('vm:never-inline')
   static $Value? invokeAtSlice(
     TypedProgram program,

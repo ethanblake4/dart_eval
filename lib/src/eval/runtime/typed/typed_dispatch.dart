@@ -7,6 +7,7 @@ import 'package:dart_eval/stdlib/core.dart'
         $Iterator,
         $List,
         $Map,
+        $MappedListView,
         $String,
         $StringBuffer,
         $bool,
@@ -17,6 +18,7 @@ import 'package:dart_eval/stdlib/core.dart'
 import 'typed_call_site.dart';
 import 'typed_closure.dart';
 import 'typed_closure_descriptor.dart';
+import 'typed_frame.dart';
 import 'typed_function.dart';
 import 'typed_instance.dart';
 import 'typed_interop.dart';
@@ -400,6 +402,200 @@ abstract final class TypedDispatch {
     return function;
   }
 
+  /// Outlined slow path for `callVirtual` PIC lookup when `ic == null`, runtime
+  /// differs, `tag != 0 && tag != 1` (cache miss, deep inheritance > 1 hop, or
+  /// covariant arg check).
+  @pragma('vm:never-inline')
+  static TypedFunction? resolveVirtualSlow(
+    TypedProgram program,
+    TypedCallSiteCache? ic,
+    TypedInstance recv,
+    TypedInstance root,
+    int cid,
+    List<Object?> oStack,
+    int argBase,
+    int siteIdx,
+    Runtime? runtime,
+  ) {
+    if (ic == null || !identical(ic.runtime, runtime)) {
+      return resolveAndCacheInit(program, recv, oStack, argBase, siteIdx, runtime);
+    }
+    final t = ic.tag[cid];
+    if (t > 0) {
+      var target = root;
+      for (var k = 0; k < t; k++) {
+        target = target.superclass as TypedInstance;
+      }
+      if (!identical(target, recv)) {
+        oStack[argBase] = target;
+      }
+      return ic.functions[cid];
+    }
+    if (t == -1) {
+      return resolveAndCache(program, ic, recv, oStack, argBase, siteIdx, runtime);
+    }
+    if (t <= -3) {
+      final h = -(t + 3);
+      var target = root;
+      for (var k = 0; k < h; k++) {
+        target = target.superclass as TypedInstance;
+      }
+      if (!identical(target, recv)) {
+        oStack[argBase] = target;
+      }
+      checkDescriptorArgs(
+        ic.descriptors[cid]!,
+        target,
+        oStack,
+        argBase + 1,
+        runtime,
+      );
+      return ic.functions[cid];
+    }
+    return null;
+  }
+
+  /// Outlined slow path for `callVirtual` (`$Bridge` guest override, uncached
+  /// host call, generic/named virtual call). Returns the pushed child frame if
+  /// entering a `$Bridge` guest method, or `null` after storing any result in
+  /// `caller`.
+  @pragma('vm:never-inline')
+  static TypedFrame? invokeVirtualSlow(
+    TypedMachineState state,
+    TypedProgram program,
+    TypedFrame caller,
+    int pc,
+    int retReg,
+    int siteIdx,
+    Runtime? runtime,
+  ) {
+    final oStack = state.oStack;
+    final argBase = caller.oBase + caller.function.objectLocals;
+    final recv = oStack[argBase];
+    if (recv is $Bridge) {
+      final member = resolveSlice(program, oStack, argBase, siteIdx, runtime);
+      if (member != null) {
+        oStack[argBase] = member.receiver;
+        final child = state.pushFrame(caller, member.function, pc, retReg);
+        if (member.function.usesTypeEnv) {
+          child.typeEnvironmentReceiver = member.receiver;
+          child.flags |= TypedFrame.flagHasTypeEnv;
+        }
+        return child;
+      }
+    }
+    final site = program.callSites[siteIdx];
+    final callTypeArguments = runtime == null || site.typeArguments.isEmpty
+        ? site.typeArguments
+        : runtime.resolveTypedCallTypeArguments(
+            site.typeArguments,
+            actualOwnerType: caller.typeEnvironmentOwnerType(runtime),
+            callableTypeArguments: caller.effectiveTypeArguments,
+            typeEnvironment: caller.typeEnvironment,
+          );
+    var res = invokeSlice(
+      program,
+      runtime,
+      oStack,
+      argBase,
+      siteIdx,
+      callTypeArguments,
+    );
+    res = TypedInterop.annotateBridgeFuture(
+      runtime,
+      res,
+      site.returnTypeId,
+      caller,
+    );
+    if (retReg != 255) {
+      state.oStack[caller.oBase + retReg] = res;
+    }
+    return null;
+  }
+
+  /// Slow-path fallback for `callIndex` on custom classes or non-native
+  /// receivers.
+  @pragma('vm:never-inline')
+  static Object? invokeIndexFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    Object? key,
+    int siteIndex,
+  ) {
+    final res = invoke(program, runtime, receiver, key, null, siteIndex);
+    return res is $null ? null : res;
+  }
+
+  /// Slow-path fallback for `callIndexInt` on custom classes or non-native
+  /// receivers.
+  @pragma('vm:never-inline')
+  static Object? invokeIndexIntFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int index,
+    int siteIndex,
+  ) {
+    final res = invoke(program, runtime, receiver, $int(index), null, siteIndex);
+    return res is $null ? null : res;
+  }
+
+  /// Slow-path fallback for `callIndexStr` on custom classes or non-native
+  /// receivers.
+  @pragma('vm:never-inline')
+  static Object? invokeIndexStrFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    String key,
+    int siteIndex,
+  ) {
+    final res = invoke(program, runtime, receiver, $String(key), null, siteIndex);
+    return res is $null ? null : res;
+  }
+
+  /// Slow-path fallback for `callIndexSetStr`.
+  @pragma('vm:never-inline')
+  static Object? invokeIndexSetStrFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    String key,
+    Object? value,
+    int siteIndex,
+  ) => invoke(program, runtime, receiver, $String(key), value, siteIndex);
+
+  /// Slow-path fallback for `callBufWriteStr`.
+  @pragma('vm:never-inline')
+  static Object? invokeBufWriteStrFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    String value,
+    int siteIndex,
+  ) => invoke(program, runtime, receiver, $String(value), null, siteIndex);
+
+  /// Slow-path fallback for `callBufWriteCharCode`.
+  @pragma('vm:never-inline')
+  static Object? invokeBufWriteCharCodeFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int codeUnit,
+    int siteIndex,
+  ) => invoke(program, runtime, receiver, $int(codeUnit), null, siteIndex);
+
+  /// Slow-path fallback for `callAppend` (e.g., `Set.add` or custom `add`).
+  @pragma('vm:never-inline')
+  static Object? invokeAppendFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    Object? value,
+    int siteIndex,
+  ) => invoke(program, runtime, receiver, value, null, siteIndex);
+
   /// Slow-path fallback for `callToStringStr` when receiver is a custom class
   /// or bridge overriding `toString()`.
   @pragma('vm:never-inline')
@@ -413,8 +609,8 @@ abstract final class TypedDispatch {
     return res is String ? res : (res as $String).$value;
   }
 
-  /// Slow-path fallback for `callIndexIntInt` when receiver is not a
-  /// [TypedNativeList].
+  /// Slow-path fallback for `callIndexIntInt` when receiver is not an unboxed
+  /// `TypedIntBackingList`.
   @pragma('vm:never-inline')
   static int invokeIndexIntToIntFallback(
     TypedProgram program,
@@ -423,12 +619,16 @@ abstract final class TypedDispatch {
     int index,
     int siteIndex,
   ) {
+    if (receiver is TypedNativeList || receiver is $MappedListView) {
+      final v = (receiver as $List).$value[index];
+      return v is $int ? v.$value : v as int;
+    }
     final res = invoke(program, runtime, receiver, $int(index), null, siteIndex);
     return res is $int ? res.$value : res as int;
   }
 
-  /// Slow-path fallback for `callIndexIntDouble` when receiver is not a
-  /// [TypedNativeList].
+  /// Slow-path fallback for `callIndexIntDouble` when receiver is not an
+  /// unboxed `TypedDoubleBackingList`.
   @pragma('vm:never-inline')
   static double invokeIndexIntToDoubleFallback(
     TypedProgram program,
@@ -437,8 +637,95 @@ abstract final class TypedDispatch {
     int index,
     int siteIndex,
   ) {
+    if (receiver is TypedNativeList || receiver is $MappedListView) {
+      final v = (receiver as $List).$value[index];
+      return v is $double ? v.$value : v as double;
+    }
     final res = invoke(program, runtime, receiver, $int(index), null, siteIndex);
     return res is $double ? res.$value : res as double;
+  }
+
+  /// Slow-path fallback for `callIndexSetIntInt`.
+  @pragma('vm:never-inline')
+  static Object? invokeIndexSetIntIntFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int index,
+    int value,
+    int siteIndex,
+  ) {
+    if (receiver is TypedNativeList && runtime != null) {
+      $List.$checkedIndexSet(runtime, receiver, index, $int(value));
+      return null;
+    }
+    return invoke(program, runtime, receiver, $int(index), $int(value), siteIndex);
+  }
+
+  /// Slow-path fallback for `callIndexSetIntDouble`.
+  @pragma('vm:never-inline')
+  static Object? invokeIndexSetIntDoubleFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int index,
+    double value,
+    int siteIndex,
+  ) {
+    if (receiver is TypedNativeList && runtime != null) {
+      $List.$checkedIndexSet(runtime, receiver, index, $double(value));
+      return null;
+    }
+    return invoke(program, runtime, receiver, $int(index), $double(value), siteIndex);
+  }
+
+  /// Slow-path fallback for `callIndexSetIntObj`.
+  @pragma('vm:never-inline')
+  static Object? invokeIndexSetIntObjFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int index,
+    Object? value,
+    int siteIndex,
+  ) {
+    if (receiver is TypedNativeList && runtime != null) {
+      $List.$checkedIndexSet(runtime, receiver, index, value as $Value?);
+      return null;
+    }
+    return invoke(program, runtime, receiver, $int(index), value, siteIndex);
+  }
+
+  /// Slow-path fallback for `callAppendInt`.
+  @pragma('vm:never-inline')
+  static Object? invokeAppendIntFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    int value,
+    int siteIndex,
+  ) {
+    if (receiver is TypedNativeList && runtime != null) {
+      $List.$checkedAdd(runtime, receiver, $int(value));
+      return null;
+    }
+    return invoke(program, runtime, receiver, $int(value), null, siteIndex);
+  }
+
+  /// Slow-path fallback for `callAppendDouble`.
+  @pragma('vm:never-inline')
+  static Object? invokeAppendDoubleFallback(
+    TypedProgram program,
+    Runtime? runtime,
+    Object? receiver,
+    double value,
+    int siteIndex,
+  ) {
+    if (receiver is TypedNativeList && runtime != null) {
+      $List.$checkedAdd(runtime, receiver, $double(value));
+      return null;
+    }
+    return invoke(program, runtime, receiver, $double(value), null, siteIndex);
   }
 
   /// Slow-path fallback for `callIsEmpty`/`callIsNotEmpty` when receiver is a

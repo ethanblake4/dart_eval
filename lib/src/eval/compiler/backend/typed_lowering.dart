@@ -381,18 +381,10 @@ class _LoweringSession {
           src: [value(receiver)],
         ),
       );
-    } else if (opcode == TypedOp.callIndexIntInt ||
-        opcode == TypedOp.callIndexIntDouble) {
-      out.add(
-        _RegOp(
-          opcode,
-          dst: op.writesTo == null ? null : value(op.writesTo!),
-          imm: siteIndex,
-          src: [value(receiver), value(arguments.single)],
-        ),
-      );
     } else if (opcode == TypedOp.callIndex ||
         opcode == TypedOp.callIndexInt ||
+        opcode == TypedOp.callIndexIntInt ||
+        opcode == TypedOp.callIndexIntDouble ||
         opcode == TypedOp.callIndexStr ||
         opcode == TypedOp.callBufWriteStr ||
         opcode == TypedOp.callBufWriteCharCode ||
@@ -405,7 +397,6 @@ class _LoweringSession {
           dst: op.writesTo == null ? null : value(op.writesTo!),
           imm: siteIndex,
           src: [value(receiver), value(arguments.single)],
-          outObjCount: 2,
         ),
       );
     } else if (opcode == TypedOp.callIndexSetStr ||
@@ -418,7 +409,6 @@ class _LoweringSession {
           dst: op.writesTo == null ? null : value(op.writesTo!),
           imm: siteIndex,
           src: [value(receiver), value(arguments[0]), value(arguments[1])],
-          outObjCount: 3,
         ),
       );
     } else {

@@ -197,7 +197,11 @@ void compileConstructorDeclaration(
         representation: MachineRepresentation.integer,
       ),
     );
-    ctx.pushOp(SetTypeEnvironment(runtimeTypeArgument));
+    final clauses = classLikeClauses(parent);
+    if ((clauses.$4?.typeParameters.isNotEmpty ?? false) ||
+        clauses.$2.isNotEmpty) {
+      ctx.pushOp(SetTypeEnvironment(runtimeTypeArgument));
+    }
     subclassArgument = SSA('arg_${i + 1}');
     ctx.pushOp(Parameter(subclassArgument, i + 1));
   }
@@ -612,7 +616,11 @@ void compileDefaultConstructor(
       representation: MachineRepresentation.integer,
     ),
   );
-  ctx.pushOp(SetTypeEnvironment(runtimeTypeArgument));
+  final defaultClauses = classLikeClauses(parent);
+  if ((defaultClauses.$4?.typeParameters.isNotEmpty ?? false) ||
+      defaultClauses.$2.isNotEmpty) {
+    ctx.pushOp(SetTypeEnvironment(runtimeTypeArgument));
+  }
   final subclassArgument = SSA('arg_${isEnum ? 3 : 1}');
   ctx.pushOp(Parameter(subclassArgument, isEnum ? 3 : 1));
 
