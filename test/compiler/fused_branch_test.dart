@@ -7,7 +7,7 @@ TypedProgram compile(String source) =>
     }, entrypoint: 'package:typed/main.dart');
 
 List<String> names(TypedProgram program) => [
-  for (final e in program.instructions) e.$2.family,
+  for (final e in program.instructions) e.$2.name,
 ];
 
 void main() {
@@ -27,7 +27,7 @@ void main() {
         ''');
         expect(
           names(program),
-          contains('jumpNot$suffix${type == 'int' ? 'AB' : 'FG'}Short'),
+          contains('jumpIfNot${type == 'int' ? 'Int' : 'Double'}$suffix'),
         );
         final values = type == 'int'
             ? <num>[-3, 0, 4]
@@ -70,7 +70,7 @@ void main() {
       }
     ''');
     expect(
-      names(program).where((name) => name.startsWith('jumpNot')).length,
+      names(program).where((name) => name.startsWith('jumpIfNot')).length,
       greaterThanOrEqualTo(3),
     );
     expect(TypedMachine.run(program, intArguments: [0]), 0);
@@ -86,7 +86,7 @@ void main() {
         return sum;
       }
     ''');
-    expect(names(program), contains('Lt'));
+    expect(names(program), contains('intLt'));
     expect(TypedMachine.run(program, intArguments: [1, 2]), 10);
     expect(TypedMachine.run(program, intArguments: [2, 1]), 11);
   });
@@ -118,7 +118,7 @@ void main() {
       int increment(int n) => n + 1;
       int main(int n, int limit) { if (n < limit) { $body } return n; }
     ''');
-    expect(names(program), contains('jumpNotLt'));
+    expect(names(program), containsAll(['intLt', 'jumpIfFalse']));
     expect(TypedMachine.run(program, intArguments: [7, 0]), 7);
     expect(TypedMachine.run(program, intArguments: [7, 9]), 12007);
   });

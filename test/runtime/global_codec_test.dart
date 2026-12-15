@@ -6,18 +6,27 @@ import 'package:test/test.dart';
 void main() {
   test('global opcodes validate slot indices and physical banks', () {
     final operations = {
-      TypedArgumentKind.integer: [TypedOp.aLoadGlobal, TypedOp.aSetGlobal],
-      TypedArgumentKind.doublePrecision: [
-        TypedOp.fLoadGlobal,
-        TypedOp.fSetGlobal,
+      TypedArgumentKind.integer: [
+        TypedOp.loadGlobalInt,
+        TypedOp.storeGlobalInt,
       ],
-      TypedArgumentKind.boolean: [TypedOp.eLoadGlobal, TypedOp.eSetGlobal],
-      TypedArgumentKind.object: [TypedOp.rLoadGlobal, TypedOp.rSetGlobal],
-      TypedArgumentKind.string: [TypedOp.rLoadGlobal, TypedOp.rSetGlobal],
+      TypedArgumentKind.doublePrecision: [
+        TypedOp.loadGlobalDouble,
+        TypedOp.storeGlobalDouble,
+      ],
+      TypedArgumentKind.boolean: [
+        TypedOp.loadGlobalBool,
+        TypedOp.storeGlobalBool,
+      ],
+      TypedArgumentKind.object: [TypedOp.loadGlobalObj, TypedOp.storeGlobalObj],
+      TypedArgumentKind.string: [TypedOp.loadGlobalObj, TypedOp.storeGlobalObj],
     };
     for (final entry in operations.entries) {
       for (final opcode in entry.value) {
-        final code = Uint8List.fromList([opcode, 0, 0, TypedOp.returnNull]);
+        final code = Int32List.fromList([
+          TypedOp.abx(opcode, 0, 0),
+          TypedOp.abc(TypedOp.returnNull),
+        ]);
         final program = TypedProgram(
           code,
           globals: [TypedGlobal(kind: entry.key, isLate: true)],
@@ -61,12 +70,12 @@ void main() {
         ),
       ];
       final program = TypedProgram(
-        Uint8List.fromList([
-          TypedOp.aReturn,
-          TypedOp.fReturn,
-          TypedOp.eReturn,
-          TypedOp.rReturn,
-          TypedOp.rReturn,
+        Int32List.fromList([
+          TypedOp.abc(TypedOp.intReturn, 0),
+          TypedOp.abc(TypedOp.doubleReturn, 0),
+          TypedOp.abc(TypedOp.boolReturn, 0),
+          TypedOp.abc(TypedOp.objReturn, 0),
+          TypedOp.abc(TypedOp.objReturn, 0),
         ]),
         functions: [
           for (var i = 0; i < 5; i++)
@@ -104,7 +113,7 @@ void main() {
         TypedGlobal global, {
         TypedFunction function = const TypedFunction(0),
       }) => TypedProgram(
-        Uint8List.fromList([TypedOp.rReturn]),
+        Int32List.fromList([TypedOp.abc(TypedOp.objReturn, 0)]),
         functions: [function],
         globals: [global],
       );
@@ -153,7 +162,7 @@ void main() {
       }
       expect(
         () => TypedProgram(
-          Uint8List.fromList([TypedOp.rReturn]),
+          Int32List.fromList([TypedOp.abc(TypedOp.objReturn, 0)]),
           globals: List.filled(65537, const TypedGlobal()),
         ),
         throwsFormatException,
@@ -163,10 +172,10 @@ void main() {
 
   test('codec rejects malformed global fields and truncated metadata', () {
     final bytes = TypedProgram(
-      Uint8List.fromList([TypedOp.rReturn]),
+      Int32List.fromList([TypedOp.abc(TypedOp.objReturn, 0)]),
       globals: const [TypedGlobal(name: 'state')],
     ).write().buffer.asUint8List();
-    const global = 76 + 37;
+    const global = 76 + 53;
     for (final (offset, value) in [
       (4, TypedCodec.version - 1),
       (64, 65537),

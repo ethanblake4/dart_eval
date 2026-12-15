@@ -18,12 +18,111 @@ import 'typed_closure.dart';
 import 'typed_call_site.dart';
 import 'typed_async.dart';
 import 'typed_exception_state.dart';
+import 'typed_records.dart';
 
 /// The dynamic-call boundary uses boxed language values exclusively.
 ///
 /// The compiler emits every scalar box and unbox operation. Host functions must
 /// use an explicit bridge wrapper, such as $Function or $Closure.
 abstract final class TypedInterop {
+  /// Outlined non-ground type resolution in the active frame's type environment.
+  @pragma('vm:never-inline')
+  static int resolveEnvType(Runtime runtime, int typeId, TypedFrame frame) =>
+      runtime.resolveTypedEnvironmentType(
+        typeId,
+        actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+        callableTypeArguments: frame.effectiveTypeArguments,
+        typeEnvironment: frame.typeEnvironment,
+      );
+
+  /// Outlined non-ground / host-function `is` check in the active frame.
+  @pragma('vm:never-inline')
+  static bool isValueTypeEnv(
+    Runtime runtime,
+    Object? value,
+    int typeId,
+    TypedFrame frame,
+  ) => runtime.isTypedValueTypeInCallableEnvironment(
+    value,
+    typeId,
+    frame.effectiveTypeArguments,
+    typeEnvironment: frame.typeEnvironment,
+    actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+  );
+
+  /// Outlined `assertType` check for non-ground descriptors or failed casts.
+  @pragma('vm:never-inline')
+  static void assertTypeSlow(
+    Runtime runtime,
+    Object? value,
+    int typeId,
+    TypedFrame frame,
+  ) {
+    final ok = runtime.isGroundDescriptor(typeId) && value is! TypedHostFunction
+        ? runtime.isTypedValueType(value, typeId)
+        : isValueTypeEnv(runtime, value, typeId, frame);
+    if (!ok) {
+      throwTypeError(runtime, value, typeId, frame);
+    }
+  }
+
+  /// Outlined reified type parameter lookup (`loadTypeParam`).
+  @pragma('vm:never-inline')
+  static $TypeImpl loadTypeParam(Runtime runtime, int typeId, TypedFrame frame) =>
+      $TypeImpl(
+        runtime.resolveTypeParameterInEnvironment(
+          typeId,
+          frame.typeEnvironmentOwnerType(runtime),
+          frame.effectiveTypeArguments,
+          typeEnvironment: frame.typeEnvironment,
+        ),
+        runtime,
+      );
+
+  /// Outlined generic call type-argument setup (`setCallTypeArgs`).
+  @pragma('vm:never-inline')
+  static void setCallTypeArgs(Runtime runtime, int constIdx, TypedFrame frame) {
+    final constant = (runtime.typedConstant(constIdx) as List).cast<int>();
+    frame.pendingTypeArguments = runtime.resolveTypedCallTypeArguments(
+      constant,
+      actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+      callableTypeArguments: frame.effectiveTypeArguments,
+      typeEnvironment: frame.typeEnvironment,
+    );
+    frame.flags |= TypedFrame.flagHasTypeEnv;
+  }
+
+  /// Outlined constant interning (`internConst`).
+  @pragma('vm:never-inline')
+  static Object? internConst(
+    Runtime? runtime,
+    Object? src,
+    int typeId,
+    TypedFrame frame,
+  ) {
+    if (runtime == null) return src;
+    final resolved = runtime.isGroundDescriptor(typeId)
+        ? typeId
+        : resolveEnvType(runtime, typeId, frame);
+    return runtime.internConst(src, resolved);
+  }
+
+  /// Outlined record creation (`createRecord`).
+  @pragma('vm:never-inline')
+  static Object? createRecord(
+    Runtime runtime,
+    Object? fields,
+    int constIdx,
+    TypedFrame frame,
+  ) => TypedRecords.create(
+    runtime,
+    fields,
+    constIdx,
+    actualOwnerType: frame.typeEnvironmentOwnerType(runtime),
+    callableTypeArguments: frame.effectiveTypeArguments,
+    typeEnvironment: frame.typeEnvironment,
+  );
+
   /// Construct cast diagnostics only after the existing type check fails.
   @pragma('vm:never-inline')
   static Never throwTypeError(
@@ -236,6 +335,101 @@ abstract final class TypedInterop {
       return wrapper;
     }
     return instance;
+  }
+
+  /// Invoke an external bridge function reading its arguments directly from
+  /// `oStack[argBase .. argBase + count - 1]` and clearing the slice.
+  @pragma('vm:never-inline')
+  static $Value? invokeExternalSlice(
+    TypedProgram program,
+    Runtime? runtime,
+    List<Object?> oStack,
+    int argBase,
+    int siteIndex,
+    TypedFrame frame,
+  ) {
+    final site = program.externalCalls[siteIndex];
+    final count = site.argumentCount;
+    final Object? first = count > 0 ? oStack[argBase] : null;
+    final Object? second = count > 1 ? oStack[argBase + 1] : null;
+    final Object? rest = count < 3
+        ? null
+        : count == 3
+        ? oStack[argBase + 2]
+        : List<Object?>.generate(
+            count - 2,
+            (i) => oStack[argBase + 2 + i],
+            growable: false,
+          );
+    final end = argBase + count;
+    for (var i = argBase; i < end; i++) {
+      oStack[i] = null;
+    }
+    return invokeExternal(
+      program,
+      runtime,
+      first,
+      second,
+      rest,
+      siteIndex,
+      frame,
+    );
+  }
+
+  /// Invoke a host callable at `oStack[argBase]` with [count] arguments at
+  /// `oStack[argBase + 1 .. argBase + count]`, clearing the slice.
+  @pragma('vm:never-inline')
+  static $Value? callHostSlice(
+    Runtime? runtime,
+    List<Object?> oStack,
+    int argBase,
+    int count,
+  ) {
+    final receiver = oStack[argBase];
+    final Object? first = count > 0 ? oStack[argBase + 1] : null;
+    final Object? rest = count < 2
+        ? null
+        : count == 2
+        ? oStack[argBase + 2]
+        : List<Object?>.generate(
+            count - 1,
+            (i) => oStack[argBase + 2 + i],
+            growable: false,
+          );
+    final end = argBase + count + 1;
+    for (var i = argBase; i < end; i++) {
+      oStack[i] = null;
+    }
+    return call(runtime, receiver, count, first, rest);
+  }
+
+  /// Invoke a named host method where `oStack[argBase]` is receiver,
+  /// `oStack[argBase + 1]` is method name String, and `oStack[argBase + 2 ..]`
+  /// are [count] arguments, clearing the slice.
+  @pragma('vm:never-inline')
+  static $Value? callMethodSlice(
+    Runtime? runtime,
+    List<Object?> oStack,
+    int argBase,
+    int count,
+  ) {
+    final receiver = oStack[argBase];
+    final name = oStack[argBase + 1] as String;
+    final Object? first = count > 0 ? oStack[argBase + 2] : null;
+    final Object? rest = count < 2
+        ? null
+        : count == 2
+        ? oStack[argBase + 3]
+        : List<Object?>.generate(
+            count - 1,
+            (i) => oStack[argBase + 3 + i],
+            growable: false,
+          );
+    final end = argBase + count + 2;
+    for (var i = argBase; i < end; i++) {
+      oStack[i] = null;
+    }
+    return invoke(runtime, receiver, name, count, first, rest);
   }
 
   /// Resolve metadata outside the switch so its table does not stay live in

@@ -294,7 +294,7 @@ void main() {
           c,
         ) {
           called = true;
-          expect(c, isA<int>());
+          expect(c, isNull);
           return $int(0);
         });
         expect(

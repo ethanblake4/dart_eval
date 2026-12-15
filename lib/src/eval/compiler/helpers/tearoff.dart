@@ -386,6 +386,10 @@ Variable _bridgeTearOff(
         ),
         MachineRepresentation.object,
       );
+      if (functionType.signature.typeParameters.isNotEmpty) {
+        ctx.functionTypeParameters[functionId] =
+            functionType.signature.typeParameters;
+      }
       final args = <SSA>[];
       for (var i = 0; i < positional.length + named.length; i++) {
         final arg = SSA('arg_$i');

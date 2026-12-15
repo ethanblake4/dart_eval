@@ -17,6 +17,8 @@ class $Map<K, V> implements Map<K, V>, $Instance {
 
   final int? _runtimeTypeId;
   final Runtime? _runtime;
+  int? get typedRuntimeTypeId => _runtimeTypeId;
+  Runtime? get typedRuntime => _runtime;
   final bool _identityKeys;
   final bool _unmodifiable;
   final Map<Object?, $Value>? _identityScalarKeys;
@@ -455,7 +457,13 @@ class $Map<K, V> implements Map<K, V>, $Instance {
             ),
             BridgeParameter(
               'ifAbsent',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.function)),
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+                  ),
+                ),
+              ),
               false,
             ),
           ],
@@ -468,7 +476,27 @@ class $Map<K, V> implements Map<K, V>, $Instance {
           params: [
             BridgeParameter(
               'action',
-              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.function)),
+              BridgeTypeAnnotation(
+                BridgeTypeRef.genericFunction(
+                  BridgeFunctionDef(
+                    returns: BridgeTypeAnnotation(
+                      BridgeTypeRef(CoreTypes.voidType),
+                    ),
+                    params: [
+                      BridgeParameter(
+                        'key',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('K')),
+                        false,
+                      ),
+                      BridgeParameter(
+                        'value',
+                        BridgeTypeAnnotation(BridgeTypeRef.ref('V')),
+                        false,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
               false,
             ),
           ],
@@ -829,6 +857,19 @@ class $Map<K, V> implements Map<K, V>, $Instance {
 
   static const $Function __indexSet = $Function(_indexSet);
 
+  static $Value? $checkedIndexSet(
+    Runtime runtime,
+    $Map wrapper,
+    $Value? key,
+    $Value? value,
+  ) {
+    if (wrapper._unmodifiable) {
+      return wrapper.$value[wrapper._identityKey(key)] = value;
+    }
+    wrapper._checkEntry(runtime, key, value);
+    return wrapper.$value[wrapper._identityKey(key, writing: true)] = value;
+  }
+
   static $Value? _indexSet(
     Runtime runtime,
     $Value? target,
@@ -836,14 +877,12 @@ class $Map<K, V> implements Map<K, V>, $Instance {
     Object? s,
     Object? c,
   ) {
-    final wrapper = target as $Map;
-    final key = (r as $Value?);
-    final value = (s as $Value?);
-    if (wrapper._unmodifiable) {
-      return wrapper.$value[wrapper._identityKey(key)] = value;
-    }
-    wrapper._checkEntry(runtime, key, value);
-    return wrapper.$value[wrapper._identityKey(key, writing: true)] = value;
+    return $checkedIndexSet(
+      runtime,
+      target as $Map,
+      r as $Value?,
+      s as $Value?,
+    );
   }
 
   static const $Function __addAll = $Function(_addAll);

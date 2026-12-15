@@ -1,25 +1,34 @@
 import 'package:control_flow_graph/control_flow_graph.dart';
+import 'representation.dart';
 
 final class NewList extends Operation {
   final SSA target;
 
-  NewList(this.target);
+  /// Element backing kind: 0 = boxed `Object?`, 1 = unboxed `int`,
+  /// 2 = unboxed `double`.
+  final int elementKind;
+
+  NewList(this.target, {this.elementKind = 0});
 
   @override
   SSA? get writesTo => target;
 
   @override
-  String toString() => '$target = []';
+  String toString() =>
+      elementKind == 0 ? '$target = []' : '$target = []<$elementKind>';
 
   @override
-  bool operator ==(Object other) => other is NewList && target == other.target;
+  bool operator ==(Object other) =>
+      other is NewList &&
+      target == other.target &&
+      elementKind == other.elementKind;
 
   @override
-  int get hashCode => target.hashCode;
+  int get hashCode => Object.hash(target, elementKind);
 
   @override
   Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) {
-    return NewList(writesTo ?? target);
+    return NewList(writesTo ?? target, elementKind: elementKind);
   }
 }
 
@@ -27,8 +36,9 @@ final class IndexList extends Operation {
   final SSA target;
   final SSA list;
   final SSA index;
+  final MachineRepresentation? unboxedResult;
 
-  IndexList(this.target, this.list, this.index);
+  IndexList(this.target, this.list, this.index, {this.unboxedResult});
 
   @override
   Set<SSA> get readsFrom => {list, index};
@@ -40,17 +50,20 @@ final class IndexList extends Operation {
   OpType get type => CollectionOp.indexInto;
 
   @override
-  String toString() => '$target = indexlist $list[$index]';
+  String toString() => unboxedResult == null
+      ? '$target = indexlist $list[$index]'
+      : '$target = indexlist.${unboxedResult!.name} $list[$index]';
 
   @override
   bool operator ==(Object other) =>
       other is IndexList &&
       target == other.target &&
       list == other.list &&
-      index == other.index;
+      index == other.index &&
+      unboxedResult == other.unboxedResult;
 
   @override
-  int get hashCode => target.hashCode ^ list.hashCode ^ index.hashCode;
+  int get hashCode => Object.hash(target, list, index, unboxedResult);
 
   @override
   Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) {
@@ -59,7 +72,12 @@ final class IndexList extends Operation {
       this.readsFrom,
       readsFrom,
     );
-    return IndexList(writesTo ?? target, newReadsFrom[0], newReadsFrom[1]);
+    return IndexList(
+      writesTo ?? target,
+      newReadsFrom[0],
+      newReadsFrom[1],
+      unboxedResult: unboxedResult,
+    );
   }
 }
 
@@ -106,8 +124,9 @@ final class IndexMap extends Operation {
   final SSA target;
   final SSA map;
   final SSA key;
+  final bool stringKey;
 
-  IndexMap(this.target, this.map, this.key);
+  IndexMap(this.target, this.map, this.key, {this.stringKey = false});
 
   @override
   Set<SSA> get readsFrom => {map, key};
@@ -119,22 +138,30 @@ final class IndexMap extends Operation {
   OpType get type => CollectionOp.indexInto;
 
   @override
-  String toString() => '$target = indexmap $map[$key]';
+  String toString() => stringKey
+      ? '$target = indexmap.str $map[$key]'
+      : '$target = indexmap $map[$key]';
 
   @override
   bool operator ==(Object other) =>
       other is IndexMap &&
       target == other.target &&
       map == other.map &&
-      key == other.key;
+      key == other.key &&
+      stringKey == other.stringKey;
 
   @override
-  int get hashCode => target.hashCode ^ map.hashCode ^ key.hashCode;
+  int get hashCode => Object.hash(target, map, key, stringKey);
 
   @override
   Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) {
     final newReadsFrom = renameOperands([map, key], this.readsFrom, readsFrom);
-    return IndexMap(writesTo ?? target, newReadsFrom[0], newReadsFrom[1]);
+    return IndexMap(
+      writesTo ?? target,
+      newReadsFrom[0],
+      newReadsFrom[1],
+      stringKey: stringKey,
+    );
   }
 }
 
@@ -142,8 +169,9 @@ final class ListSet extends Operation {
   final SSA list;
   final SSA index;
   final SSA value;
+  final MachineRepresentation? unboxedValue;
 
-  ListSet(this.list, this.index, this.value);
+  ListSet(this.list, this.index, this.value, {this.unboxedValue});
 
   @override
   Set<SSA> get readsFrom => {list, index, value};
@@ -152,17 +180,20 @@ final class ListSet extends Operation {
   OpType get type => CollectionOp.indexInto;
 
   @override
-  String toString() => 'listset $list[$index] = $value';
+  String toString() => unboxedValue == null
+      ? 'listset $list[$index] = $value'
+      : 'listset.${unboxedValue!.name} $list[$index] = $value';
 
   @override
   bool operator ==(Object other) =>
       other is ListSet &&
       list == other.list &&
       index == other.index &&
-      value == other.value;
+      value == other.value &&
+      unboxedValue == other.unboxedValue;
 
   @override
-  int get hashCode => list.hashCode ^ index.hashCode ^ value.hashCode;
+  int get hashCode => Object.hash(list, index, value, unboxedValue);
 
   @override
   Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) {
@@ -171,7 +202,12 @@ final class ListSet extends Operation {
       this.readsFrom,
       readsFrom,
     );
-    return ListSet(newReadsFrom[0], newReadsFrom[1], newReadsFrom[2]);
+    return ListSet(
+      newReadsFrom[0],
+      newReadsFrom[1],
+      newReadsFrom[2],
+      unboxedValue: unboxedValue,
+    );
   }
 }
 
@@ -216,8 +252,9 @@ final class MapSet extends Operation {
 final class ListAppend extends Operation {
   final SSA list;
   final SSA value;
+  final MachineRepresentation? unboxedValue;
 
-  ListAppend(this.list, this.value);
+  ListAppend(this.list, this.value, {this.unboxedValue});
 
   @override
   Set<SSA> get readsFrom => {list, value};
@@ -225,11 +262,13 @@ final class ListAppend extends Operation {
   @override
   Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) {
     final inputs = renameOperands([list, value], this.readsFrom, readsFrom);
-    return ListAppend(inputs[0], inputs[1]);
+    return ListAppend(inputs[0], inputs[1], unboxedValue: unboxedValue);
   }
 
   @override
-  String toString() => 'append $list, $value';
+  String toString() => unboxedValue == null
+      ? 'append $list, $value'
+      : 'append.${unboxedValue!.name} $list, $value';
 }
 
 final class NewRecord extends Operation {

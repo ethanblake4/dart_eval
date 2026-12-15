@@ -16,9 +16,19 @@ Program fixture() => Program(
     {0, 1, 2},
   ],
   TypedProgram(
-    Uint8List.fromList([TypedOp.aConstant, 0, 0, TypedOp.aReturn]),
+    Int32List.fromList([
+      TypedOp.abx(TypedOp.intConst, 0, 0),
+      TypedOp.abc(TypedOp.intReturn, 0),
+    ]),
     integers: [-9223372036854775808],
-    functions: const [TypedFunction(0, resultKind: TypedArgumentKind.integer)],
+    functions: const [
+      TypedFunction(
+        0,
+        intLocals: 1,
+        intFrameSize: 1,
+        resultKind: TypedArgumentKind.integer,
+      ),
+    ],
     exports: [
       TypedExport('package:codec/main.dart', 'main', 0, parameters: []),
     ],
@@ -88,7 +98,7 @@ void main() {
     'closure result type references are checked against envelope metadata',
     () {
       final typed = TypedProgram(
-        Uint8List.fromList([TypedOp.returnNull]),
+        Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
         functions: const [TypedFunction(0)],
         closures: [
           TypedClosureDescriptor(
@@ -125,7 +135,7 @@ void main() {
 
   test('export parameter type references are checked by the envelope', () {
     final typed = TypedProgram(
-      Uint8List.fromList([TypedOp.returnNull]),
+      Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
       functions: const [
         TypedFunction(0, argumentKinds: [TypedArgumentKind.object]),
       ],
@@ -150,7 +160,7 @@ void main() {
     expect(() => typedMetadataFixture(typed), throwsFormatException);
 
     final constructor = TypedProgram(
-      Uint8List.fromList([TypedOp.returnNull]),
+      Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
       functions: const [
         TypedFunction(0, argumentKinds: [TypedArgumentKind.integer]),
       ],
@@ -170,7 +180,7 @@ void main() {
   test('runtime descriptor graphs and executable references are validated', () {
     expect(
       () => typedMetadataFixture(
-        TypedProgram(Uint8List.fromList([TypedOp.returnNull])),
+        TypedProgram(Int32List.fromList([TypedOp.abc(TypedOp.returnNull)])),
         descriptors: const [
           [0, 0, 1],
           [1, 0, 0],
@@ -181,7 +191,7 @@ void main() {
     expect(
       () => typedMetadataFixture(
         TypedProgram(
-          Uint8List.fromList([TypedOp.returnNull]),
+          Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
           callSites: const [
             TypedCallSite('call', argumentCount: 0, typeArguments: [1]),
           ],
@@ -192,7 +202,11 @@ void main() {
     expect(
       () => typedMetadataFixture(
         TypedProgram(
-          Uint8List.fromList([TypedOp.rBoxListTyped, 1, 0, TypedOp.returnNull]),
+          Int32List.fromList([
+            TypedOp.abx(TypedOp.boxListTyped, 0, 1),
+            0,
+            TypedOp.abc(TypedOp.returnNull),
+          ]),
         ),
       ),
       throwsFormatException,
@@ -200,11 +214,9 @@ void main() {
     expect(
       () => typedMetadataFixture(
         TypedProgram(
-          Uint8List.fromList([
-            TypedOp.setCallTypeArguments,
-            0,
-            0,
-            TypedOp.returnNull,
+          Int32List.fromList([
+            TypedOp.abx(TypedOp.setCallTypeArgs, 0, 0),
+            TypedOp.abc(TypedOp.returnNull),
           ]),
         ),
         constants: const [
@@ -216,7 +228,9 @@ void main() {
   });
 
   test('structural descriptor names are strings, unique, and sorted', () {
-    final typed = TypedProgram(Uint8List.fromList([TypedOp.returnNull]));
+    final typed = TypedProgram(
+      Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
+    );
     void rejects(List<int> descriptor, List<Object> constants) {
       expect(
         () => typedMetadataFixture(

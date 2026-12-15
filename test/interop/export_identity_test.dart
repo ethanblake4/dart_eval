@@ -22,9 +22,14 @@ class _OpaqueInstance implements $Instance {
 
 TypedProgram program(String name, String library, {bool nullable = false}) =>
     TypedProgram(
-      Uint8List.fromList([TypedOp.rReturn]),
+      Int32List.fromList([TypedOp.abc(TypedOp.objReturn, 0)]),
       functions: const [
-        TypedFunction(0, argumentKinds: [TypedArgumentKind.object]),
+        TypedFunction(
+          0,
+          objectLocals: 1,
+          objectFrameSize: 1,
+          argumentKinds: [TypedArgumentKind.object],
+        ),
       ],
       exports: [
         TypedExport(
@@ -67,7 +72,7 @@ void main() {
       identical(
         TypedExportAdapter.bind(typed, typed.exports.single, {
           'value': value,
-        }, runtime: runtime).r,
+        }, runtime: runtime).objectArgs[0],
         value,
       ),
       isTrue,
@@ -98,7 +103,9 @@ void main() {
         final p = program(name, 'dart:core');
         expect(
           identical(
-            TypedExportAdapter.bind(p, p.exports.single, {'value': value}).r,
+            TypedExportAdapter.bind(p, p.exports.single, {
+              'value': value,
+            }).objectArgs[0],
             value,
           ),
           isTrue,
@@ -111,7 +118,7 @@ void main() {
     'export types distinguish same-named classes in different libraries',
     () {
       final classes = TypedProgram(
-        Uint8List.fromList([TypedOp.returnNull]),
+        Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
         classes: [
           TypedClass(
             'Record',
@@ -137,7 +144,9 @@ void main() {
       for (final p in [original, TypedProgram.read(original.write().buffer)]) {
         expect(
           identical(
-            TypedExportAdapter.bind(p, p.exports.single, {'value': child}).r,
+            TypedExportAdapter.bind(p, p.exports.single, {
+              'value': child,
+            }).objectArgs[0],
             child,
           ),
           isTrue,

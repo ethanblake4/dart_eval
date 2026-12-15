@@ -111,7 +111,7 @@ String main() {
       // StringBuffer writes keep their strings unboxed.
       expect(
         program.typedProgram.instructions.where(
-          (entry) => entry.$2.name == 'rBoxString',
+          (entry) => entry.$2.name == 'boxString',
         ),
         hasLength(1),
       );

@@ -7,6 +7,7 @@ import '../../ir/exception.dart' as exceptions;
 import '../../ir/flow.dart' as flow;
 import '../../ir/generators.dart' as generators;
 import '../../ir/memory.dart' as memory;
+import '../../ir/numeric.dart' show DoubleToInt, ParseNumber;
 import '../../ir/primitives.dart' as primitives;
 import '../../ir/representation.dart';
 import '../../ir/string.dart';
@@ -82,7 +83,10 @@ void reuseFreshNativeListReads(
     primitives.BoxNull() ||
     primitives.BoxList() ||
     StringOperation() ||
-    StringSubstring() => true,
+    StringSubstring() ||
+    StringIndexOfFrom() ||
+    DoubleToInt() ||
+    ParseNumber() => true,
     primitives.Unbox(:final source, :final representation) =>
       representation != MachineRepresentation.object ||
           allocation(source) != null,
@@ -90,7 +94,7 @@ void reuseFreshNativeListReads(
     _ => isNonThrowingPrimitive(op),
   };
 
-  final exits = <int, Map<(cfg.SSA, cfg.SSA), cfg.SSA>>{};
+  final exits = <int, Map<(cfg.SSA, cfg.SSA, MachineRepresentation?), cfg.SSA>>{};
   final dominators = graph.dominators;
   final tree = graph.dominatorTree;
   final pending = [graph.root.id!];
@@ -102,7 +106,9 @@ void reuseFreshNativeListReads(
         predecessors.length == 1 && dominators[id] == predecessors.single
         ? exits[predecessors.single]
         : null;
-    final reads = <(cfg.SSA, cfg.SSA), cfg.SSA>{...?inherited};
+    final reads = <(cfg.SSA, cfg.SSA, MachineRepresentation?), cfg.SSA>{
+      ...?inherited,
+    };
     final code = graph[id]!.code;
     for (var i = 0; i < code.length; i++) {
       final op = code[i];
@@ -112,7 +118,7 @@ void reuseFreshNativeListReads(
           reads.clear();
           continue;
         }
-        final key = (owner, canonical(op.index));
+        final key = (owner, canonical(op.index), op.unboxedResult);
         final previous = reads[key];
         if (previous == null) {
           reads[key] = op.target;

@@ -47,117 +47,123 @@ StatementInfo macroLoop(
   final parent = ctx.builder;
   ctx.builder = ctx.builder.then(alwaysLoopOnce ? bodyBlock : header);
 
-  if (!alwaysLoopOnce) {
-    if (conditionExpression != null) {
-      // Record the condition's promotions into an inference save state,
-      // then restore them into the live state for the loop body — the
-      // back edge merges any narrower types the body computed.
-      ctx.enterTypeInferenceContext();
-      ctx.builder = compileCondition(
-        conditionExpression,
-        ctx,
-        bodyBlock,
-        exit,
-      ).$1.block(0);
-      ctx.inferTypes();
-    } else if (condition != null) {
-      final value = convertForAssignment(
-        ctx,
-        condition(ctx),
-        CoreTypes.bool.ref(ctx),
-        representation: MachineRepresentation.boolean,
-      );
-      ctx.pushOp(JumpIfFalse(value.ssa, exit.label!));
-      ctx.flushBlock();
-      ctx.builder = ctx.builder.split(bodyBlock, exit).block(0);
-    } else {
-      ctx.builder = ctx.builder.then(bodyBlock);
-    }
-  }
-
-  ctx.beginScope();
-  if (updateBeforeBody) update?.call(ctx);
-  final label = CompilerLabel(
-    (ctx) {
-      ctx.resolveBranchStateDiscontinuity(initialState);
-    },
-    onJump: (ctx, target) {
-      final state = ctx.saveState();
-      (target == exit ? breakStates : continueStates).add(state);
-    },
-    jumpStates: {exit: breakStates, continueTarget: continueStates},
-    exceptionDepth: ctx.exceptionDepth,
-    breakTarget: exit,
-    continueTarget: continueTarget,
-    names: ctx.takePendingLabelNames(),
-  );
-  ctx.labels.add(label);
-  final result = body(ctx, expectedReturnType);
-  ctx.labels.removeLast();
-  ctx.endScope();
+  ctx.loopScopeFrames.add(ctx.locals.length);
+  late final StatementInfo result;
   ContextSaveState? bodyExitState;
-  if (result.canCompleteNormally && !ctx.flowTerminated) {
-    ctx.resolveBranchStateDiscontinuity(initialState);
-    bodyExitState = ctx.saveState();
-    ctx.pushOp(Jump(continueTarget.label!));
-    final tail = ctx.flushBlock();
-    ctx.builder.link(tail, continueTarget);
-  } else if (ctx.blockCode.isNotEmpty) {
-    ctx.flushBlock();
-  }
-  // The body's promoted state joined the back edge already; the exit edge
-  // computes its own from the pre-condition state.
-  if (conditionExpression != null && !alwaysLoopOnce) ctx.uninferTypes();
-
-  // A continue edge can reach the update/condition even if the body never
-  // falls through. Emit these blocks independently of the body's exit flags.
-  if (updateBlock?.id != null) {
-    ctx.restoreState(initialState);
-    ctx.mergeBranchState([?bodyExitState, ...continueStates]);
-    // The update runs only on the condition's true edge —
-    // `for (; x is int; f(x))` sees `x` promoted.
-    if (conditionExpression != null) {
-      applyConditionPromotions(ctx, conditionExpression, true);
-    }
-    ctx.builder = BasicBlockBuilder(ctx.activeGraph, [updateBlock!], parent);
-    update!.call(ctx);
-    ctx.resolveBranchStateDiscontinuity(initialState);
-    ctx.pushOp(Jump(header.label!));
-    final tail = ctx.flushBlock();
-    ctx.builder.link(tail, header);
-  }
   ContextSaveState? conditionExitState;
-  if (alwaysLoopOnce && header.id != null) {
-    ctx.restoreState(initialState);
-    // A do condition is reached only from the body or a continue. The
-    // pre-loop state supplies storage, but is not an incoming flow edge.
-    ctx.mergeBranchState([
-      ?bodyExitState,
-      ...continueStates,
-    ], includeCurrent: false);
-    ctx.builder = BasicBlockBuilder(ctx.activeGraph, [header], parent);
-    if (conditionExpression != null) {
-      ctx.enterTypeInferenceContext();
-      compileCondition(conditionExpression, ctx, bodyBlock, exit);
-      ctx.typeInferenceSaveStates.removeLast();
-      applyConditionPromotions(ctx, conditionExpression, false);
-      conditionExitState = ctx.saveState();
-    } else if (condition != null) {
-      final value = convertForAssignment(
-        ctx,
-        condition(ctx),
-        CoreTypes.bool.ref(ctx),
-        representation: MachineRepresentation.boolean,
-      );
-      ctx.pushOp(JumpIfFalse(value.ssa, exit.label!));
-      final tail = ctx.flushBlock();
-      ctx.builder.link(tail, exit);
-      ctx.builder.link(tail, bodyBlock);
-    } else {
-      ctx.pushOp(Jump(bodyBlock.label!));
-      final tail = ctx.flushBlock();
-      ctx.builder.link(tail, bodyBlock);
+  try {
+    if (!alwaysLoopOnce) {
+      if (conditionExpression != null) {
+        // Record the condition's promotions into an inference save state,
+        // then restore them into the live state for the loop body — the
+        // back edge merges any narrower types the body computed.
+        ctx.enterTypeInferenceContext();
+        ctx.builder = compileCondition(
+          conditionExpression,
+          ctx,
+          bodyBlock,
+          exit,
+        ).$1.block(0);
+        ctx.inferTypes();
+      } else if (condition != null) {
+        final value = convertForAssignment(
+          ctx,
+          condition(ctx),
+          CoreTypes.bool.ref(ctx),
+          representation: MachineRepresentation.boolean,
+        );
+        ctx.pushOp(JumpIfFalse(value.ssa, exit.label!));
+        ctx.flushBlock();
+        ctx.builder = ctx.builder.split(bodyBlock, exit).block(0);
+      } else {
+        ctx.builder = ctx.builder.then(bodyBlock);
+      }
     }
+
+    ctx.beginScope();
+    if (updateBeforeBody) update?.call(ctx);
+    final label = CompilerLabel(
+      (ctx) {
+        ctx.resolveBranchStateDiscontinuity(initialState);
+      },
+      onJump: (ctx, target) {
+        final state = ctx.saveState();
+        (target == exit ? breakStates : continueStates).add(state);
+      },
+      jumpStates: {exit: breakStates, continueTarget: continueStates},
+      exceptionDepth: ctx.exceptionDepth,
+      breakTarget: exit,
+      continueTarget: continueTarget,
+      names: ctx.takePendingLabelNames(),
+    );
+    ctx.labels.add(label);
+    result = body(ctx, expectedReturnType);
+    ctx.labels.removeLast();
+    ctx.endScope();
+    if (result.canCompleteNormally && !ctx.flowTerminated) {
+      ctx.resolveBranchStateDiscontinuity(initialState);
+      bodyExitState = ctx.saveState();
+      ctx.pushOp(Jump(continueTarget.label!));
+      final tail = ctx.flushBlock();
+      ctx.builder.link(tail, continueTarget);
+    } else if (ctx.blockCode.isNotEmpty) {
+      ctx.flushBlock();
+    }
+    // The body's promoted state joined the back edge already; the exit edge
+    // computes its own from the pre-condition state.
+    if (conditionExpression != null && !alwaysLoopOnce) ctx.uninferTypes();
+
+    // A continue edge can reach the update/condition even if the body never
+    // falls through. Emit these blocks independently of the body's exit flags.
+    if (updateBlock?.id != null) {
+      ctx.restoreState(initialState);
+      ctx.mergeBranchState([?bodyExitState, ...continueStates]);
+      // The update runs only on the condition's true edge —
+      // `for (; x is int; f(x))` sees `x` promoted.
+      if (conditionExpression != null) {
+        applyConditionPromotions(ctx, conditionExpression, true);
+      }
+      ctx.builder = BasicBlockBuilder(ctx.activeGraph, [updateBlock!], parent);
+      update!.call(ctx);
+      ctx.resolveBranchStateDiscontinuity(initialState);
+      ctx.pushOp(Jump(header.label!));
+      final tail = ctx.flushBlock();
+      ctx.builder.link(tail, header);
+    }
+    if (alwaysLoopOnce && header.id != null) {
+      ctx.restoreState(initialState);
+      // A do condition is reached only from the body or a continue. The
+      // pre-loop state supplies storage, but is not an incoming flow edge.
+      ctx.mergeBranchState([
+        ?bodyExitState,
+        ...continueStates,
+      ], includeCurrent: false);
+      ctx.builder = BasicBlockBuilder(ctx.activeGraph, [header], parent);
+      if (conditionExpression != null) {
+        ctx.enterTypeInferenceContext();
+        compileCondition(conditionExpression, ctx, bodyBlock, exit);
+        ctx.typeInferenceSaveStates.removeLast();
+        applyConditionPromotions(ctx, conditionExpression, false);
+        conditionExitState = ctx.saveState();
+      } else if (condition != null) {
+        final value = convertForAssignment(
+          ctx,
+          condition(ctx),
+          CoreTypes.bool.ref(ctx),
+          representation: MachineRepresentation.boolean,
+        );
+        ctx.pushOp(JumpIfFalse(value.ssa, exit.label!));
+        final tail = ctx.flushBlock();
+        ctx.builder.link(tail, exit);
+        ctx.builder.link(tail, bodyBlock);
+      } else {
+        ctx.pushOp(Jump(bodyBlock.label!));
+        final tail = ctx.flushBlock();
+        ctx.builder.link(tail, bodyBlock);
+      }
+    }
+  } finally {
+    ctx.loopScopeFrames.removeLast();
   }
 
   ctx.builder.float(exit);

@@ -5,15 +5,9 @@ TypedProgram compile(String source) => Compiler().compileTyped({
   'typed': {'main.dart': source},
 }, entrypoint: 'package:typed/main.dart');
 
-List<String> names(TypedProgram program) {
-  final result = <String>[];
-  for (var pc = 0; pc < program.code.length;) {
-    final op = TypedOp.instructions[program.code[pc]];
-    result.add(op.name);
-    pc += op.length;
-  }
-  return result;
-}
+List<String> names(TypedProgram program) => [
+  for (final e in program.instructions) e.$2.name,
+];
 
 void main() {
   for (final (suffix, symbol, compare)
@@ -26,13 +20,13 @@ void main() {
         ('Gte', '>=', (a, b) => a >= b),
       ]) {
     for (final type in ['int', 'double']) {
-      final fused = 'jumpNot$suffix${type == 'int' ? 'AB' : 'FG'}Short';
+      final fused = 'jumpIfNot${type == 'int' ? 'Int' : 'Double'}$suffix';
       test('negated $type $suffix swaps branch edges', () {
         final program = compile('''
           int main($type a, $type b) { if (!(a $symbol b)) return 7; return 9; }
         ''');
         expect(names(program), contains(fused));
-        expect(names(program), isNot(contains('eNot')));
+        expect(names(program), isNot(contains('boolNot')));
         final values = type == 'int'
             ? <num>[-3, 0, 4]
             : <num>[
@@ -73,7 +67,7 @@ void main() {
           return result;
         }
       ''');
-      expect(names(program), contains('eLtAB'));
+      expect(names(program), contains('intLt'));
       expect(
         TypedMachine.run(program, intArguments: [1, 2]),
         saved == 'a < b' ? 7 : 14,

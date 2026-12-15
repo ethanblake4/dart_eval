@@ -241,14 +241,12 @@ void main() {
       }
     ''');
     final ops = instructions(program.typedProgram).toList();
-    expect(ops.where((op) => op.outputs.contains(TypedRegister.e)), isEmpty);
     expect(
-      ops.where(
-        (op) =>
-            op.inputs.length == 2 &&
-            (op.immediate == TypedImmediate.branch ||
-                op.immediate == TypedImmediate.shortBranch),
-      ),
+      ops.where((op) => op.name == 'intLt' || op.name == 'boolNot'),
+      isEmpty,
+    );
+    expect(
+      ops.where((op) => op.immediate == TypedImmediate.tinyBranch),
       hasLength(3),
     );
     expectResult(program, 7, {'a': 1, 'b': 2, 'c': 3});

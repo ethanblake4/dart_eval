@@ -11,17 +11,16 @@ import 'typed_codec.dart';
 import 'typed_global.dart';
 import 'typed_exception.dart';
 
-/// Validated immutable bytecode for the typed-bank execution loop.
+/// Validated immutable 32-bit register-windowed bytecode for the typed VM.
 class TypedProgram {
   TypedProgram(
-    Uint8List code, {
+    Int32List code, {
     List<int> integers = const [],
     List<double> doubles = const [],
     List<Object?> objects = const [],
-    int intSpillCount = 0,
-    int doubleSpillCount = 0,
-    int boolSpillCount = 0,
-    int objectSpillCount = 0,
+    int intLocals = 0,
+    int doubleLocals = 0,
+    int objectLocals = 0,
     List<TypedFunction>? functions,
     List<TypedClass> classes = const [],
     this.fieldSlotCount = 0,
@@ -34,7 +33,7 @@ class TypedProgram {
     List<TypedExceptionRegion> exceptionRegions = const [],
     List<TypedCompletionJump> completionJumps = const [],
     this.entryFunction = 0,
-  }) : code = Uint8List.fromList(code).asUnmodifiableView(),
+  }) : code = Int32List.fromList(code).asUnmodifiableView(),
        exports = List.unmodifiable(exports),
        externalCalls = List.unmodifiable(externalCalls),
        closures = List.unmodifiable(closures),
@@ -77,10 +76,9 @@ class TypedProgram {
                  [
                    TypedFunction(
                      0,
-                     intSpillCount: intSpillCount,
-                     doubleSpillCount: doubleSpillCount,
-                     boolSpillCount: boolSpillCount,
-                     objectSpillCount: objectSpillCount,
+                     intLocals: intLocals,
+                     doubleLocals: doubleLocals,
+                     objectLocals: objectLocals,
                    ),
                  ])
              .map(_ProgramFunction.new),
@@ -91,17 +89,9 @@ class TypedProgram {
     _validate();
   }
 
-  final Uint8List code;
+  final Int32List code;
   final Int64List integers;
   final Float64List doubles;
-  // Keep pool bases and per-access bounds metadata out of the dispatch loop's
-  // live register set. Numeric returns retain their declared representation.
-  @pragma('vm:never-inline')
-  int integerAt(int index) => integers[index];
-  @pragma('vm:never-inline')
-  double doubleAt(int index) => doubles[index];
-  @pragma('vm:never-inline')
-  Object? objectAt(int index) => objects[index];
 
   /// The pool is immutable; referenced objects retain their identity and state.
   final List<Object?> objects;
@@ -109,10 +99,6 @@ class TypedProgram {
   /// Static slot operands can refer to a class whose allocation is unreachable.
   /// Its required capacity remains independent of the allocated class table.
   final int fieldSlotCount;
-  int get intSpillCount => functions[entryFunction].intSpillCount;
-  int get doubleSpillCount => functions[entryFunction].doubleSpillCount;
-  int get boolSpillCount => functions[entryFunction].boolSpillCount;
-  int get objectSpillCount => functions[entryFunction].objectSpillCount;
   final List<TypedFunction> functions;
   final List<TypedClass> classes;
   final List<TypedCallSite> callSites;
@@ -124,6 +110,15 @@ class TypedProgram {
   final List<TypedExceptionRegion> exceptionRegions;
   final List<TypedCompletionJump> completionJumps;
   final int entryFunction;
+
+  /// Per-call-site class-indexed inline caches (lazily populated at runtime).
+  late final List<TypedCallSiteCache?> callSiteCaches =
+      List<TypedCallSiteCache?>.filled(callSites.length, null);
+
+  /// Precomputed host-method fast-path tag per call site.
+  late final Uint8List callSiteHostKinds = Uint8List.fromList([
+    for (final site in callSites) TypedHostFastKind.classify(site),
+  ]);
 
   late final Map<int, TypedClosureDescriptor> _boundReceiverDescriptors =
       _indexBoundReceiverDescriptors();
@@ -145,18 +140,13 @@ class TypedProgram {
   ByteData write() => TypedCodec.write(this);
   factory TypedProgram.read(ByteBuffer buffer) => TypedCodec.read(buffer);
 
-  /// Decoded instructions paired with their byte offset in [code].
+  /// Decoded instructions paired with their word offset in [code].
   Iterable<(int, TypedInstruction)> get instructions sync* {
     for (var pc = 0; pc < code.length;) {
-      var opcode = code[pc];
-      var escape = 0;
-      if (opcode == TypedOp.ext) {
-        escape = 1;
-        opcode = TypedOp.extendedBase + code[pc + 1];
-      }
+      final opcode = code[pc] & 0xFF;
       final instruction = TypedOp.instructions[opcode];
       yield (pc, instruction);
-      pc += instruction.length + escape;
+      pc += instruction.length;
     }
   }
 
@@ -187,34 +177,25 @@ class TypedProgram {
       yield* site.argumentTypes.where((id) => id >= 0);
     }
     for (var pc = 0; pc < code.length;) {
-      var opcode = code[pc];
-      var escape = 0;
-      if (opcode == TypedOp.ext) {
-        escape = 1;
-        opcode = TypedOp.extendedBase + code[pc + 1];
-      }
-      final instruction = TypedOp.instructions[opcode];
+      final ins = code[pc];
+      final instruction = TypedOp.instructions[ins & 0xFF];
       if (instruction.immediate == TypedImmediate.typeId) {
-        yield code[pc + 1 + escape] | (code[pc + 2 + escape] << 8);
+        yield (ins >> 16) & 0xFFFF;
       }
-      pc += instruction.length + escape;
+      pc += instruction.length;
     }
   }
 
   /// Constant-pool entries containing descriptor IDs staged for direct calls.
   Iterable<int> get callTypeArgumentConstants sync* {
     for (var pc = 0; pc < code.length;) {
-      var opcode = code[pc];
-      var escape = 0;
-      if (opcode == TypedOp.ext) {
-        escape = 1;
-        opcode = TypedOp.extendedBase + code[pc + 1];
-      }
+      final ins = code[pc];
+      final opcode = ins & 0xFF;
       final instruction = TypedOp.instructions[opcode];
-      if (opcode == TypedOp.setCallTypeArguments) {
-        yield code[pc + 1 + escape] | (code[pc + 2 + escape] << 8);
+      if (opcode == TypedOp.setCallTypeArgs) {
+        yield (ins >> 16) & 0xFFFF;
       }
-      pc += instruction.length + escape;
+      pc += instruction.length;
     }
   }
 
@@ -271,7 +252,6 @@ class TypedProgram {
             'Incompatible typed export parameter representation',
           );
         }
-        // `_` is a wildcard parameter: it is non-binding and may repeat.
         if (parameter.name.isEmpty ||
             (parameter.name != '_' && !parameterNames.add(parameter.name))) {
           throw const FormatException(
@@ -516,16 +496,25 @@ class TypedProgram {
         entryFunction >= functions.length) {
       throw const FormatException('Invalid typed function table');
     }
-    for (final count in functions.expand(
-      (function) => function.layout.skip(1),
-    )) {
-      if (count < 0 || count > 65536) {
-        throw ArgumentError.value(count, 'spillCount', 'Must fit a u16 index');
-      }
-    }
     for (final function in functions) {
-      if (function.argumentKinds.length > 65544 ||
-          function.argumentOverflowCount > 65536) {
+      if (function.intLocals < 0 ||
+          function.doubleLocals < 0 ||
+          function.objectLocals < 0 ||
+          function.intFrameSize < function.intLocals ||
+          function.doubleFrameSize < function.doubleLocals ||
+          function.objectFrameSize < function.objectLocals ||
+          function.intFrameSize > 255 ||
+          function.doubleFrameSize > 255 ||
+          function.objectFrameSize > 255 ||
+          function.extraIntSpills < 0 ||
+          function.extraIntSpills > 65536 ||
+          function.extraDoubleSpills < 0 ||
+          function.extraDoubleSpills > 65536 ||
+          function.extraObjectSpills < 0 ||
+          function.extraObjectSpills > 65536) {
+        throw const FormatException('Invalid typed function frame layout');
+      }
+      if (function.argumentKinds.length > 65544) {
         throw const FormatException('Too many typed function arguments');
       }
       if (function.typeParameterOwners.length > 65536 ||
@@ -581,45 +570,37 @@ class TypedProgram {
         }
         functionIndex++;
       }
-      final function = ordered[functionIndex];
-      var opcode = code[pc];
-      var escape = 0;
-      if (opcode == TypedOp.ext) {
-        escape = 1;
-        opcode = TypedOp.extendedBase + code[pc + 1];
-      }
+      final function = ordered[functionIndex] as _ProgramFunction;
+      final ins = code[pc];
+      final opcode = ins & 0xFF;
       if (opcode >= TypedOp.instructions.length) {
         throw FormatException('Unknown typed opcode $opcode', code, pc);
       }
       last = TypedOp.instructions[opcode];
-      final end = pc + escape + last.length;
+      if (!function.usesTypeEnv && _opcodeUsesTypeEnv(opcode, ins)) {
+        function.usesTypeEnv = true;
+      }
+      final end = pc + last.length;
       if (end > code.length) {
         throw FormatException('Truncated ${last.name}', code, pc);
       }
       if (last.immediate == TypedImmediate.branch) {
-        branches.add((
-          function.entry,
-          code[pc + 1 + escape] |
-              (code[pc + 2 + escape] << 8) |
-              (code[pc + 3 + escape] << 16) |
-              (code[pc + 4 + escape] << 24),
-        ));
+        branches.add((function.entry, end + (ins >> 8)));
       } else if (last.immediate == TypedImmediate.shortBranch) {
-        final encoded = code[pc + 1 + escape] | (code[pc + 2 + escape] << 8);
-        final displacement = encoded >= 0x8000 ? encoded - 0x10000 : encoded;
-        branches.add((function.entry, end + displacement));
-      } else if (last.immediate != TypedImmediate.none) {
-        final index = code[pc + 1 + escape] | (code[pc + 2 + escape] << 8);
+        branches.add((function.entry, end + (ins >> 16)));
+      } else if (last.immediate == TypedImmediate.tinyBranch) {
+        branches.add((function.entry, end + (ins >> 24)));
+      } else if (last.immediate != TypedImmediate.none &&
+          last.immediate != TypedImmediate.integer) {
+        final index =
+            last.immediate == TypedImmediate.field &&
+                last.format == TypedFormat.abc
+            ? (ins >> 24) & 0xFF
+            : (ins >> 16) & 0xFFFF;
         final limit = switch (last.immediate) {
           TypedImmediate.intConstant => integers.length,
           TypedImmediate.doubleConstant => doubles.length,
           TypedImmediate.objectConstant => objects.length,
-          TypedImmediate.intSpill => function.intSpillCount,
-          TypedImmediate.doubleSpill => function.doubleSpillCount,
-          TypedImmediate.boolSpill => function.boolSpillCount,
-          TypedImmediate.objectSpill => function.objectSpillCount,
-          TypedImmediate.objectOutgoing => function.objectOutgoingCount,
-          TypedImmediate.overflow => function.argumentOverflowCount,
           TypedImmediate.function => functions.length,
           TypedImmediate.classIndex => classes.length,
           TypedImmediate.callSite => callSites.length,
@@ -631,6 +612,9 @@ class TypedProgram {
           TypedImmediate.exceptionRegion => exceptionRegions.length,
           TypedImmediate.completionJump => completionJumps.length,
           TypedImmediate.field => maxFieldCount,
+          TypedImmediate.extraIntSpill => function.extraIntSpills,
+          TypedImmediate.extraDoubleSpill => function.extraDoubleSpills,
+          TypedImmediate.extraObjectSpill => function.extraObjectSpills,
           _ => null,
         };
         if (limit != null && index >= limit) {
@@ -654,62 +638,85 @@ class TypedProgram {
           }
         }
         if (last.immediate == TypedImmediate.globalIndex) {
-          final register = last.inputs.isEmpty
-              ? last.outputs.single
-              : last.inputs.single;
-          final expected = switch (globals[index].kind) {
-            TypedArgumentKind.integer => TypedRegister.a,
-            TypedArgumentKind.doublePrecision => TypedRegister.f,
-            TypedArgumentKind.boolean => TypedRegister.e,
-            TypedArgumentKind.string ||
-            TypedArgumentKind.object => TypedRegister.r,
+          final kind = globals[index].kind;
+          final ok = switch (opcode) {
+            TypedOp.loadGlobalInt ||
+            TypedOp.storeGlobalInt => kind == TypedArgumentKind.integer,
+            TypedOp.loadGlobalDouble || TypedOp.storeGlobalDouble =>
+              kind == TypedArgumentKind.doublePrecision,
+            TypedOp.loadGlobalBool ||
+            TypedOp.storeGlobalBool => kind == TypedArgumentKind.boolean,
+            TypedOp.loadGlobalObj || TypedOp.storeGlobalObj =>
+              kind == TypedArgumentKind.object ||
+                  kind == TypedArgumentKind.string,
+            _ => false,
           };
-          if (register != expected) {
+          if (!ok) {
             throw const FormatException(
               'Global opcode does not match storage representation',
             );
           }
         }
-        if (last.immediate == TypedImmediate.hostCall &&
-            index > function.objectOutgoingCount) {
-          throw const FormatException(
-            'Insufficient outgoing object storage for host call',
-          );
+        final objectOut = function.objectFrameSize - function.objectLocals;
+        final intOut = function.intFrameSize - function.intLocals;
+        final doubleOut = function.doubleFrameSize - function.doubleLocals;
+        if (last.immediate == TypedImmediate.hostCall) {
+          final need = opcode == TypedOp.callMethod ? index + 2 : index + 1;
+          if (need > objectOut) {
+            throw const FormatException(
+              'Insufficient outgoing object storage for host call',
+            );
+          }
         }
         if ((last.immediate == TypedImmediate.closureIndex &&
-                closures[index].captureCount > function.objectOutgoingCount) ||
+                closures[index].captureCount > objectOut) ||
             (last.immediate == TypedImmediate.closureCall &&
-                closureCalls[index].overflowCount >
-                    function.objectOutgoingCount)) {
+                closureCalls[index].argumentCount + 1 > objectOut)) {
           throw const FormatException(
             'Insufficient outgoing storage for closure',
           );
         }
         if (last.immediate == TypedImmediate.externalCall &&
-            externalCalls[index].overflowCount > function.objectOutgoingCount) {
+            externalCalls[index].argumentCount > objectOut) {
           throw const FormatException(
             'Insufficient outgoing storage for external call',
           );
         }
         if (last.immediate == TypedImmediate.callSite) {
           final site = callSites[index];
-          if ((opcode == TypedOp.callIndex || opcode == TypedOp.callIndexInt) &&
+          if ((opcode == TypedOp.callIndex ||
+                  opcode == TypedOp.callIndexInt ||
+                  opcode == TypedOp.callIndexIntInt ||
+                  opcode == TypedOp.callIndexIntDouble ||
+                  opcode == TypedOp.callIndexStr) &&
               !site.isIndexRead) {
             throw const FormatException('Invalid indexed-read call site');
           }
-          if (opcode == TypedOp.callAppend && !site.isListAppend) {
+          if ((opcode == TypedOp.callIndexSetIntInt ||
+                  opcode == TypedOp.callIndexSetIntDouble ||
+                  opcode == TypedOp.callIndexSetIntObj) &&
+              !site.isIndexSet) {
+            throw const FormatException('Invalid indexed-write call site');
+          }
+          if ((opcode == TypedOp.callAppend ||
+                  opcode == TypedOp.callAppendInt ||
+                  opcode == TypedOp.callAppendDouble) &&
+              !site.isListAppend) {
             throw const FormatException('Invalid list-append call site');
           }
-          final overflow = site.argumentCount > 2 ? site.argumentCount - 1 : 0;
-          if (overflow > function.objectOutgoingCount) {
+          if ((opcode == TypedOp.callVirtual ||
+                  opcode == TypedOp.callVirtualObj) &&
+              site.argumentCount + 1 > objectOut) {
             throw const FormatException(
               'Insufficient outgoing storage for member call',
             );
           }
         }
         if (last.immediate == TypedImmediate.function) {
-          final callee = functions[index];
-          if (callee.argumentOverflowCount > function.objectOutgoingCount) {
+          final calleeLayout = functions[index].callLayout;
+          if (calleeLayout.intCount > intOut ||
+              calleeLayout.doubleCount > doubleOut ||
+              calleeLayout.objectCount > objectOut) {
             throw FormatException(
               'Insufficient outgoing argument storage for function $index',
             );
@@ -769,28 +776,81 @@ class TypedProgram {
       }
     }
   }
+
+  bool _opcodeUsesTypeEnv(int opcode, int ins) {
+    switch (opcode) {
+      case TypedOp.callExternal:
+      case TypedOp.createClosure:
+      case TypedOp.createClass:
+      case TypedOp.isType:
+      case TypedOp.assertType:
+      case TypedOp.loadTypeParam:
+      case TypedOp.resolveType:
+      case TypedOp.setCallTypeArgs:
+      case TypedOp.boxListTyped:
+      case TypedOp.boxMap:
+      case TypedOp.boxSet:
+      case TypedOp.internConst:
+      case TypedOp.createRecord:
+      case TypedOp.beginAsync:
+      case TypedOp.awaitObj:
+      case TypedOp.beginSyncGen:
+      case TypedOp.beginAsyncGen:
+      case TypedOp.attachBridge:
+        return true;
+      case TypedOp.callVirtual:
+      case TypedOp.callVirtualObj:
+      case TypedOp.callIndex:
+      case TypedOp.callIndexInt:
+      case TypedOp.callIndexStr:
+      case TypedOp.callIndexSetStr:
+      case TypedOp.callBufWriteStr:
+      case TypedOp.callBufWriteCharCode:
+      case TypedOp.callToStringStr:
+      case TypedOp.callIsEmpty:
+      case TypedOp.callIsNotEmpty:
+      case TypedOp.callLengthInt:
+      case TypedOp.callAppend:
+        final idx = (ins >> 16) & 0xFFFF;
+        if (idx >= callSites.length) return true;
+        final site = callSites[idx];
+        return site.typeArguments.isNotEmpty || site.returnTypeId != -1;
+      case TypedOp.callClosure:
+      case TypedOp.callClosureObj:
+        final idx = (ins >> 16) & 0xFFFF;
+        if (idx >= closureCalls.length) return true;
+        return closureCalls[idx].typeArguments.isNotEmpty;
+      default:
+        return false;
+    }
+  }
 }
 
 /// Own the signature before caching derived locations. Public TypedFunction
 /// values can be const or refer to a caller-owned mutable argument list.
 final class _ProgramFunction extends TypedFunction {
   _ProgramFunction(TypedFunction source)
-    : super(
+    : usesTypeEnv = source.typeParameterOwners.isNotEmpty,
+      super(
         source.entry,
         debugName: source.debugName,
-        intSpillCount: source.intSpillCount,
-        doubleSpillCount: source.doubleSpillCount,
-        boolSpillCount: source.boolSpillCount,
-        objectSpillCount: source.objectSpillCount,
+        intLocals: source.intLocals,
+        doubleLocals: source.doubleLocals,
+        objectLocals: source.objectLocals,
+        intFrameSize: source.intFrameSize,
+        doubleFrameSize: source.doubleFrameSize,
+        objectFrameSize: source.objectFrameSize,
+        extraIntSpills: source.extraIntSpills,
+        extraDoubleSpills: source.extraDoubleSpills,
+        extraObjectSpills: source.extraObjectSpills,
         argumentKinds: List.unmodifiable(source.argumentKinds),
         typeParameterOwners: List.unmodifiable(source.typeParameterOwners),
         resultKind: source.resultKind,
-        objectOutgoingCount: source.objectOutgoingCount,
       );
 
   @override
-  late final TypedCallLayout callLayout = super.callLayout;
+  bool usesTypeEnv;
 
   @override
-  late final int argumentOverflowCount = super.argumentOverflowCount;
+  late final TypedCallLayout callLayout = super.callLayout;
 }

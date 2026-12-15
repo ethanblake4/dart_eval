@@ -55,7 +55,7 @@ void main() {
     'typed children invoke inherited bridge methods and Object overrides',
     () {
       final program = TypedProgram(
-        Uint8List.fromList([TypedOp.returnNull]),
+        Int32List.fromList([TypedOp.abc(TypedOp.returnNull)]),
         classes: [TypedClass('Child', library: 'test', valueCount: 0)],
       );
       final parent = TypedInstance(program, 0, _BridgeParent());
@@ -161,16 +161,21 @@ void main() {
   test('typed calls unbox primitive bridge returns', () {
     final bridge = $Function((runtime, target, r, s, c) => $int(37));
     final call = TypedProgram(
-      Uint8List.fromList([
-        TypedOp.ext,
-        TypedOp.callHost - TypedOp.extendedBase,
-        0,
-        0,
-        TypedOp.aFromR,
-        TypedOp.aReturn,
+      Int32List.fromList([
+        TypedOp.abc(TypedOp.objMove, 1, 0),
+        TypedOp.abx(TypedOp.callHost, 0, 0),
+        TypedOp.abc(TypedOp.unboxInt, 0, 0),
+        TypedOp.abc(TypedOp.intReturn, 0),
       ]),
       functions: const [
-        TypedFunction(0, argumentKinds: [TypedArgumentKind.object]),
+        TypedFunction(
+          0,
+          intLocals: 1,
+          objectLocals: 1,
+          intFrameSize: 1,
+          objectFrameSize: 2,
+          argumentKinds: [TypedArgumentKind.object],
+        ),
       ],
     );
     expect(
@@ -179,12 +184,9 @@ void main() {
     );
     expect(
       () => TypedProgram(
-        Uint8List.fromList([
-          TypedOp.ext,
-          TypedOp.callHost - TypedOp.extendedBase,
-          1,
-          0,
-          TypedOp.rReturn,
+        Int32List.fromList([
+          TypedOp.abx(TypedOp.callHost, 0, 1),
+          TypedOp.abc(TypedOp.objReturn, 0),
         ]),
       ),
       throwsFormatException,

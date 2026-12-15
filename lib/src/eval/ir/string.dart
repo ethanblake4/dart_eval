@@ -14,6 +14,7 @@ enum StringOperator {
   isEmpty,
   isNotEmpty,
   startsWith,
+  compareTo,
 }
 
 final class StringOperation extends Operation {
@@ -126,4 +127,36 @@ final class StringSubstring extends Operation {
 
   @override
   String toString() => '$target = string.substring $string $start $end';
+}
+
+/// `string.indexOf(pattern, start)` for statically known, unboxed operands.
+final class StringIndexOfFrom extends Operation {
+  StringIndexOfFrom(this.target, this.string, this.pattern, this.start);
+  final SSA target;
+  final SSA string;
+  final SSA pattern;
+  final SSA start;
+
+  @override
+  SSA get writesTo => target;
+  @override
+  Set<SSA> get readsFrom => {string, pattern, start};
+
+  @override
+  Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) {
+    final operands = renameOperands(
+      [string, pattern, start],
+      this.readsFrom,
+      readsFrom,
+    );
+    return StringIndexOfFrom(
+      writesTo ?? target,
+      operands[0],
+      operands[1],
+      operands[2],
+    );
+  }
+
+  @override
+  String toString() => '$target = string.indexOfFrom $string $pattern $start';
 }

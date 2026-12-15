@@ -12,11 +12,11 @@ abstract final class TypedLateField {
     TypedProgram program,
     int descriptor,
   ) {
-    final index = program.objectAt(descriptor) as int;
+    final index = program.objects[descriptor] as int;
     final value = (receiver as TypedInstance).values[index];
     if (identical(value, uninitialized)) {
       throw TypedLateInitializationError(
-        "Field '${program.objectAt(descriptor + 1)}' has not been initialized.",
+        "Field '${program.objects[descriptor + 1]}' has not been initialized.",
       );
     }
     return TypedInstance.boxField(value);
@@ -30,13 +30,13 @@ abstract final class TypedLateField {
     int descriptor,
   ) {
     final fields = (receiver as TypedInstance).values;
-    final index = program.objectAt(descriptor) as int;
+    final index = program.objects[descriptor] as int;
     if (!identical(fields[index], uninitialized)) {
-      final reason = program.objectAt(descriptor + 2) as bool
+      final reason = program.objects[descriptor + 2] as bool
           ? 'been assigned during initialization'
           : 'already been initialized';
       throw TypedLateInitializationError(
-        "Field '${program.objectAt(descriptor + 1)}' has $reason.",
+        "Field '${program.objects[descriptor + 1]}' has $reason.",
       );
     }
     fields[index] = value;

@@ -7,7 +7,7 @@ TypedProgram compile(String source) => Compiler().compileTyped({
 }, entrypoint: 'package:typed/main.dart');
 
 Set<String> opNames(TypedProgram program) => {
-  for (final e in program.instructions) e.$2.family,
+  for (final e in program.instructions) e.$2.name,
 };
 
 void main() {
@@ -59,7 +59,8 @@ void main() {
         return values.length;
       }
     """);
-    expect(opNames(mixed), contains('callVirtual'));
+    expect(opNames(mixed), contains('callLengthInt'));
+    expect(opNames(mixed), isNot(contains('listLen')));
     final runtime = Runtime.ofProgram(
       Compiler().compile({
         'typed': {'main.dart': 'void main() {}'},
@@ -151,12 +152,7 @@ void main() {
     ''');
     expect(
       opNames(program),
-      containsAll([
-        'StringConcat',
-        'StringLength',
-        'StringIndex',
-        'StringCodeUnit',
-      ]),
+      containsAll(['strConcat', 'strLen', 'strIndex', 'strCodeUnit']),
     );
     expect(opNames(program), isNot(contains('callMethod')));
     final text = 'A\u{1f600}z';
@@ -194,7 +190,7 @@ void main() {
     final program = envelope.typedProgram;
     expect(
       opNames(program),
-      containsAll(['NewList', 'listAppend', 'ListIndex', 'ListLength']),
+      containsAll(['newList', 'listAppendInt', 'listGetInt', 'listLen']),
     );
     for (final (runtime, value, expected) in [
       (Runtime.ofProgram(envelope), 4, 13),

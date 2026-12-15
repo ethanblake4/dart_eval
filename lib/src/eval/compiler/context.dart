@@ -811,6 +811,12 @@ class CompilerContext with ScopeContext {
   List<ContextSaveState> typeUninferenceSaveStates = [];
   List<CompilerLabel> labels = [];
 
+  /// Scope frame depths (`locals.length`) at entry to enclosing loops.
+  /// Representation conversions (`boxIfNeeded`/`unboxIfNeeded`) inside a loop
+  /// must not rebind scalar locals declared before the loop, or back-edge
+  /// state reconciliation will emit spurious per-iteration re-boxing.
+  final List<int> loopScopeFrames = [];
+
   /// Label names a `LabeledStatement` is about to attach to the next
   /// loop/switch label pushed (see `compileLabeledStatement`). Consumed via
   /// [takePendingLabelNames].
@@ -1206,6 +1212,7 @@ final class NestedFunctionState {
       functionLabel = context.funcLabel,
       hasBegunMethod = context.hasBegunMethod,
       labels = [...context.labels],
+      loopScopeFrames = [...context.loopScopeFrames],
       exceptionTargets = [...context.caughtExceptionTargets],
       exceptionDepth = context.exceptionDepth,
       flowReachable = context.flowReachable,
@@ -1219,6 +1226,7 @@ final class NestedFunctionState {
   final String? functionLabel;
   final bool hasBegunMethod;
   final List<CompilerLabel> labels;
+  final List<int> loopScopeFrames;
   final List<String> exceptionTargets;
   final int exceptionDepth;
   final bool flowReachable;
@@ -1243,6 +1251,9 @@ final class NestedFunctionState {
     context.labels
       ..clear()
       ..addAll(labels);
+    context.loopScopeFrames
+      ..clear()
+      ..addAll(loopScopeFrames);
     context.caughtExceptionTargets
       ..clear()
       ..addAll(exceptionTargets);

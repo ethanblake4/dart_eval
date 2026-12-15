@@ -400,6 +400,10 @@ final class _Decoder {
         closure.definingTypeEnvironmentReceiver = node[8] == true
             ? type(receiver as int)
             : receiver;
+        if (closure.definingTypeEnvironmentReceiver != null) {
+          closure.fastDirect = false;
+          closure.fastBound = false;
+        }
         for (var i = 0; i < refs.length; i++) {
           captures[i] = ref(refs[i]);
         }

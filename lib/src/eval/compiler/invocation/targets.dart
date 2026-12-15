@@ -15,7 +15,10 @@ import 'package:dart_eval/src/eval/ir/closures.dart';
 import 'package:dart_eval/src/eval/ir/collection.dart';
 import 'package:dart_eval/src/eval/ir/flow.dart';
 import 'package:dart_eval/src/eval/ir/logic.dart' as logic;
+import 'package:dart_eval/src/eval/ir/numeric.dart' show ParseNumber;
 import 'package:dart_eval/src/eval/ir/objects.dart';
+import 'package:dart_eval/src/eval/ir/representation.dart'
+    show MachineRepresentation;
 import 'package:dart_eval/src/eval/ir/types.dart';
 import '../values/abi.dart';
 import 'binder.dart';
@@ -142,6 +145,34 @@ final class StaticCall extends CallTarget {
     final resultRep = declaredAbi(ctx)?.result ?? ValueRep.boxed;
     final index = externalIndex;
     if (index != null) {
+      if (call.positional.length == 1 &&
+          call.named.isEmpty &&
+          member is BridgeMember &&
+          member!.name.name == 'parse' &&
+          member!.owner is TypeDeclMemberOwner) {
+        final decl = (member!.owner as TypeDeclMemberOwner).decl;
+        final arg = call.positional.single;
+        if (decl.libraryUri == 'dart:core' &&
+            arg.type.isAssignableTo(
+              ctx,
+              CoreTypes.string.ref(ctx),
+              forceAllowDynamic: false,
+            )) {
+          if (decl.name == 'int') {
+            final src = arg.unboxIfNeeded(ctx, false);
+            ctx.pushOp(
+              ParseNumber(s, src.ssa, MachineRepresentation.integer),
+            );
+            return Variable.of(ctx, s, call.returnType, rep: ValueRep.int);
+          } else if (decl.name == 'double') {
+            final src = arg.unboxIfNeeded(ctx, false);
+            ctx.pushOp(
+              ParseNumber(s, src.ssa, MachineRepresentation.doublePrecision),
+            );
+            return Variable.of(ctx, s, call.returnType, rep: ValueRep.double);
+          }
+        }
+      }
       ctx.pushOp(
         InvokeExternal(
           s,
@@ -362,36 +393,43 @@ final class ConstructorCall extends CallTarget {
     }
     var result = ctx.svar('instance');
     if (externalIndex != null) {
-      var arguments = call.vector();
       if (staticType.isSpec(CoreTypes.stringBuffer) &&
           name.isEmpty &&
-          call.positional.isNotEmpty) {
-        final value = call.positional.first;
-        final prepared = prepareStringBufferValue(ctx, value);
-        if (!identical(prepared, value)) {
-          arguments = [...arguments];
-          arguments[0] = prepared.boxIfNeeded(ctx).ssa;
-        }
-      }
-      if (classBridge is BridgeClassDef) {
-        final subclass = BuiltinValue().push(ctx);
-        ctx.pushOp(
-          BridgeInstantiate(
-            result,
-            externalIndex!,
-            subclass.ssa,
-            arguments,
-            // The attached type carries the invocation's generic arguments for
-            // wrappers and native superclass bridges alike.
-            runtimeTypeId: ctx.runtimeTypes.idOf(
-              instantiatedType is InterfaceTypeRef
-                  ? instantiatedType
-                  : staticType,
-            ),
-          ),
-        );
+          call.positional.isEmpty &&
+          call.named.isEmpty) {
+        ctx.pushOp(BufferNew(result));
       } else {
-        ctx.pushOp(InvokeExternal(result, externalIndex!, arguments));
+        var arguments = call.vector();
+        if (staticType.isSpec(CoreTypes.stringBuffer) &&
+            name.isEmpty &&
+            call.positional.isNotEmpty) {
+          final value = call.positional.first;
+          final prepared = prepareStringBufferValue(ctx, value);
+          if (!identical(prepared, value)) {
+            arguments = [...arguments];
+            arguments[0] = prepared.boxIfNeeded(ctx).ssa;
+          }
+        }
+        if (classBridge is BridgeClassDef) {
+          final subclass = BuiltinValue().push(ctx);
+          ctx.pushOp(
+            BridgeInstantiate(
+              result,
+              externalIndex!,
+              subclass.ssa,
+              arguments,
+              // The attached type carries the invocation's generic arguments for
+              // wrappers and native superclass bridges alike.
+              runtimeTypeId: ctx.runtimeTypes.idOf(
+                instantiatedType is InterfaceTypeRef
+                    ? instantiatedType
+                    : staticType,
+              ),
+            ),
+          );
+        } else {
+          ctx.pushOp(InvokeExternal(result, externalIndex!, arguments));
+        }
       }
     } else {
       final callArguments = <SSA>[
@@ -560,13 +598,33 @@ final class BridgeCall extends CallTarget {
     } else {
       // Instance bridge members use the legacy padded ABI: named arguments
       // were flattened into the positional vector in declaration order.
+      var argsVector = call.vector();
+      if (name == 'add' &&
+          call.positional.length == 1 &&
+          call.named.isEmpty &&
+          argsVector.length == 1 &&
+          receiver != null &&
+          receiver!.type.isSpec(CoreTypes.list)) {
+        final typeArgs = interfaceArgumentsOf(receiver!.type);
+        final arg = call.positional.single;
+        if (typeArgs.isNotEmpty &&
+            arg.rep == ValueRep.boxed &&
+            !typeArgs.first.nullable &&
+            !arg.type.nullable &&
+            ((typeArgs.first.isSpec(CoreTypes.int) &&
+                    arg.type.isSpec(CoreTypes.int)) ||
+                (typeArgs.first.isSpec(CoreTypes.double) &&
+                    arg.type.isSpec(CoreTypes.double)))) {
+          argsVector = [arg.unboxIfNeeded(ctx, false).boxIfNeeded(ctx).ssa];
+        }
+      }
       ctx.pushOp(
         InvokeDynamic(
           s,
           receiver!.boxIfNeeded(ctx).ssa,
           name,
-          call.vector(),
-          positionalCount: call.vector().length,
+          argsVector,
+          positionalCount: argsVector.length,
           namedNames: const [],
           callerLibrary: ctx.library,
           typeArguments: call.runtimeTypeArguments,

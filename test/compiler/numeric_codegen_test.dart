@@ -10,7 +10,10 @@ void main() {
     'commutative operands use one opcode without swapping resident inputs',
     () {
       final program = compileNumeric('int main(int a, int b) => b * a;');
-      expect(program.instructions.map((e) => e.$2.family), ['Mul', 'Return']);
+      expect(program.instructions.map((e) => e.$2.name), [
+        'intMul',
+        'intReturn',
+      ]);
       expect(TypedMachine.run(program, intArguments: [7, 11]), 77);
 
       final live = compileNumeric('int main(int a, int b) => b * a + a;');
@@ -61,7 +64,7 @@ void main() {
       TypedMachine.run(program, doubleArguments: [7.5, 2.5, 1.5]),
       closeTo(20 / 9, 1e-12),
     );
-    expect(program.functions.first.doubleSpillCount, greaterThan(0));
+    expect(program.functions.first.doubleLocals, greaterThanOrEqualTo(3));
   });
 
   test('floating division preserves infinity and NaN', () {

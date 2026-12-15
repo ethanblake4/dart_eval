@@ -46,22 +46,32 @@ void main() {
   );
 
   TypedProgram makeProgram() => TypedProgram(
-    Uint8List.fromList([
-      TypedOp.sReturn,
-      TypedOp.rReturn,
-      TypedOp.rConstant,
-      0,
-      0,
-      TypedOp.rReturn,
+    Int32List.fromList([
+      TypedOp.abc(TypedOp.objReturn, 1),
+      TypedOp.abc(TypedOp.objReturn, 0),
+      TypedOp.abx(TypedOp.objConst, 0, 0),
+      TypedOp.abc(TypedOp.objReturn, 0),
     ]),
     objects: [$int(73)],
     functions: [
       const TypedFunction(
         0,
+        objectLocals: 2,
+        objectFrameSize: 2,
         argumentKinds: [TypedArgumentKind.object, TypedArgumentKind.object],
       ),
-      const TypedFunction(1, argumentKinds: [TypedArgumentKind.object]),
-      const TypedFunction(2, argumentKinds: [TypedArgumentKind.object]),
+      const TypedFunction(
+        1,
+        objectLocals: 1,
+        objectFrameSize: 1,
+        argumentKinds: [TypedArgumentKind.object],
+      ),
+      const TypedFunction(
+        2,
+        objectLocals: 1,
+        objectFrameSize: 1,
+        argumentKinds: [TypedArgumentKind.object],
+      ),
     ],
     classes: [
       TypedClass(
@@ -97,10 +107,17 @@ void main() {
 
   test('host adapters box native operator results from signature metadata', () {
     final program = TypedProgram(
-      Uint8List.fromList([TypedOp.eTrue, TypedOp.eReturn]),
+      Int32List.fromList([
+        TypedOp.abx(TypedOp.intImm, 0, 1),
+        TypedOp.abc(TypedOp.boolReturn, 0),
+      ]),
       functions: [
         const TypedFunction(
           0,
+          intLocals: 1,
+          objectLocals: 2,
+          intFrameSize: 1,
+          objectFrameSize: 2,
           argumentKinds: [TypedArgumentKind.object, TypedArgumentKind.object],
           resultKind: TypedArgumentKind.boolean,
         ),

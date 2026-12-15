@@ -1,11 +1,16 @@
 import 'dart:collection';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:dart_eval/dart_eval_bridge.dart';
 import 'package:dart_eval/src/eval/runtime/runtime.dart'
     show Runtime, TypedRuntimeInterop;
+import 'package:dart_eval/src/eval/runtime/typed/typed_closure.dart';
 import 'package:dart_eval/src/eval/runtime/typed/typed_collections.dart';
+import 'package:dart_eval/src/eval/runtime/typed/typed_function.dart';
+import 'package:dart_eval/src/eval/runtime/typed/typed_instance.dart';
 import 'package:dart_eval/src/eval/runtime/typed/typed_interop.dart';
+import 'package:dart_eval/src/eval/runtime/typed/typed_machine.g.dart';
 import 'package:dart_eval/src/eval/runtime/typed/typed_native_list.dart';
 import 'package:dart_eval/stdlib/core.dart';
 

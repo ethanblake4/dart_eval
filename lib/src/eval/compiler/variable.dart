@@ -220,15 +220,27 @@ class Variable {
       return bound.current.boxIfNeeded(ctx, source);
     }
     if (boxed) return this;
+    final compilerCtx = ctx as CompilerContext;
+    final isScalar =
+        rep == ValueRep.int ||
+        rep == ValueRep.double ||
+        rep == ValueRep.bool ||
+        rep == ValueRep.string;
+    final preserveOuterLoop =
+        isScalar &&
+        bound != null &&
+        compilerCtx.loopScopeFrames.isNotEmpty &&
+        bound.frameIndex < compilerCtx.loopScopeFrames.last;
     final converted = toRep(
-      ctx as CompilerContext,
+      compilerCtx,
       ValueRep.boxed,
+      into: preserveOuterLoop ? ctx.svar('boxed') : null,
       source: source,
     );
     // The conversion already recomputed the value-level facts (a boxed
     // literal int is still a constant int) — keep them rather than
     // re-deriving through copyWith.
-    if (binding == null) {
+    if (binding == null || preserveOuterLoop) {
       return copyWith(
         name: converted.name,
         type: converted.type,
@@ -287,12 +299,17 @@ class Variable {
         type.isSpec(CoreTypes.set)) {
       return this;
     }
+    final preserveOuterLoop =
+        bound != null &&
+        ctx.loopScopeFrames.isNotEmpty &&
+        bound.frameIndex < ctx.loopScopeFrames.last;
+    final shouldUpdate = update && !preserveOuterLoop;
     final converted = toRep(
       ctx,
       unboxedRepOf(type),
-      into: update && binding != null ? null : ctx.svar('unboxed'),
+      into: shouldUpdate && binding != null ? null : ctx.svar('unboxed'),
     );
-    if (!update || binding == null) {
+    if (!shouldUpdate || binding == null) {
       return copyWith(
         name: converted.name,
         type: converted.type,

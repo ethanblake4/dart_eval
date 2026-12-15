@@ -35,11 +35,9 @@ bool main() {
   );
 
   test('codec preserves slot capacity and rejects invalid bounds', () {
-    final code = Uint8List.fromList([
-      TypedOp.rLoadPropertyR,
-      1,
-      0,
-      TypedOp.rReturn,
+    final code = Int32List.fromList([
+      TypedOp.abc(TypedOp.loadFieldObj, 0, 0, 1),
+      TypedOp.abc(TypedOp.objReturn, 0),
     ]);
     final program = TypedProgram(code, fieldSlotCount: 2);
     final decoded = TypedProgram.read(program.write().buffer);
@@ -49,32 +47,21 @@ bool main() {
     final bytes = program.write().buffer.asUint8List();
     final bad = Uint8List.fromList(bytes);
     // One empty function layout follows the fixed header before capacity.
-    ByteData.sublistView(bad).setUint32(76 + 37, 65537, Endian.little);
+    ByteData.sublistView(bad).setUint32(76 + 53, 65537, Endian.little);
     expect(() => TypedProgram.read(bad.buffer), throwsFormatException);
   });
 
-  test(
-    'version 140 uses allocated class layouts without slot capacity metadata',
-    () {
-      final program = TypedProgram(
-        Uint8List.fromList([TypedOp.rLoadPropertyR, 1, 0, TypedOp.rReturn]),
-        classes: [TypedClass('Ledger', library: 'test', valueCount: 2)],
-      );
-      final bytes = program.write().buffer.asUint8List();
-      final data = ByteData.sublistView(bytes);
-      final metadataLength = data.getUint32(44, Endian.little);
-      final capacityOffset = 76 + 37 + metadataLength - 4;
-      final legacy = Uint8List.fromList([
-        ...bytes.take(capacityOffset),
-        ...bytes.skip(capacityOffset + 4),
-      ]);
-      ByteData.sublistView(legacy)
-        ..setUint32(4, 140, Endian.little)
-        ..setUint32(44, metadataLength - 4, Endian.little);
-      final decoded = TypedProgram.read(legacy.buffer);
-      expect(decoded.fieldSlotCount, 0);
-      expect(decoded.classes.single.valueCount, 2);
-      expect(decoded.code, program.code);
-    },
-  );
+  test('codec rejects incompatible prior typed bytecode versions', () {
+    final program = TypedProgram(
+      Int32List.fromList([
+        TypedOp.abc(TypedOp.loadFieldObj, 0, 0, 1),
+        TypedOp.abc(TypedOp.objReturn, 0),
+      ]),
+      classes: [TypedClass('Ledger', library: 'test', valueCount: 2)],
+    );
+    final bytes = program.write().buffer.asUint8List();
+    final legacy = Uint8List.fromList(bytes);
+    ByteData.sublistView(legacy).setUint32(4, 140, Endian.little);
+    expect(() => TypedProgram.read(legacy.buffer), throwsFormatException);
+  });
 }

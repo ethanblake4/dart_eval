@@ -50,7 +50,26 @@ final class TypedClosure extends EvalFunction {
            definingTypeArguments.isEmpty &&
            definingTypeEnvironment == null &&
            _runtimeTypeIdOverride == null,
-       function = program.functions[descriptor.functionId];
+       function = program.functions[descriptor.functionId] {
+    final noTypeEnv =
+        descriptor.defaultTypeArguments.isEmpty &&
+        definingTypeEnvironmentReceiver == null &&
+        definingTypeArguments.isEmpty &&
+        definingTypeEnvironment == null &&
+        function.typeParameterOwners.isEmpty &&
+        descriptor.positionalCount == descriptor.requiredPositional &&
+        descriptor.namedNames.isEmpty &&
+        !descriptor.needsCovariantParameterChecks;
+    fastDirect = noTypeEnv && descriptor.hasEnvironment && !descriptor.boundReceiver;
+    fastBound =
+        noTypeEnv &&
+        !descriptor.hasEnvironment &&
+        descriptor.boundReceiver &&
+        function.argumentKinds.length == descriptor.argumentCount + 1 &&
+        function.argumentKinds.every((k) => k == TypedArgumentKind.object) &&
+        (function.resultKind == null ||
+            function.resultKind == TypedArgumentKind.object);
+  }
 
   final TypedProgram program;
   final TypedClosureDescriptor descriptor;
@@ -61,8 +80,11 @@ final class TypedClosure extends EvalFunction {
   final List<int> definingTypeArguments;
   final TypedTypeEnvironment? definingTypeEnvironment;
   final bool plainCapturedEntry;
+  late bool fastDirect;
+  late bool fastBound;
   final int? _runtimeTypeIdOverride;
   int? _resolvedRuntimeTypeId;
+  int? get resolvedRuntimeTypeId => _resolvedRuntimeTypeId;
   List<int>? _resolvedDefaultTypeArguments;
   Runtime? _defaultTypeRuntime;
   TypedTypeEnvironment? _lastCallTypeEnvironment;
@@ -272,6 +294,43 @@ final class TypedClosure extends EvalFunction {
   }
 
   @pragma('vm:never-inline')
+  static TypedClosure createFromSlice(
+    TypedProgram program,
+    int index,
+    List<Object?> oStack,
+    int argBase,
+    Runtime? runtime,
+    Object? definingTypeEnvironmentReceiver,
+    List<int> definingTypeArguments, [
+    TypedTypeEnvironment? definingTypeEnvironment,
+  ]) {
+    final descriptor = program.closures[index];
+    final count = descriptor.captureCount;
+    final captures = count == 0
+        ? const <Object?>[]
+        : List<Object?>.generate(
+            count,
+            (i) => oStack[argBase + i],
+            growable: false,
+          );
+    if (count > 0) {
+      final end = argBase + count;
+      for (var i = argBase; i < end; i++) {
+        oStack[i] = null;
+      }
+    }
+    return _finishCreate(
+      program,
+      descriptor,
+      captures,
+      runtime,
+      definingTypeEnvironmentReceiver,
+      definingTypeArguments,
+      definingTypeEnvironment,
+    );
+  }
+
+  @pragma('vm:never-inline')
   static TypedClosure create(
     TypedProgram program,
     int index,
@@ -292,6 +351,26 @@ final class TypedClosure extends EvalFunction {
     if (descriptor.captureCount > 0) {
       outgoing.fillRange(0, descriptor.captureCount, null);
     }
+    return _finishCreate(
+      program,
+      descriptor,
+      captures,
+      runtime,
+      definingTypeEnvironmentReceiver,
+      definingTypeArguments,
+      definingTypeEnvironment,
+    );
+  }
+
+  static TypedClosure _finishCreate(
+    TypedProgram program,
+    TypedClosureDescriptor descriptor,
+    List<Object?> captures,
+    Runtime? runtime,
+    Object? definingTypeEnvironmentReceiver,
+    List<int> definingTypeArguments,
+    TypedTypeEnvironment? definingTypeEnvironment,
+  ) {
     final closure = TypedClosure._(
       program,
       descriptor,
@@ -309,8 +388,6 @@ final class TypedClosure extends EvalFunction {
       if (callable is TypedClosure) {
         closure._defaultsSource = callable;
       }
-      // Instantiation checks the captured callable's bounds even if the
-      // resulting closure is never invoked.
       if (callable is TypedClosure && runtime != null) {
         final arguments = runtime.resolveTypedCallTypeArguments(
           descriptor.instantiationTypeArguments,
@@ -323,6 +400,52 @@ final class TypedClosure extends EvalFunction {
       }
     }
     return closure;
+  }
+
+  @pragma('vm:never-inline')
+  static TypedClosure? resolveSlice(
+    TypedProgram program,
+    List<Object?> oStack,
+    int argBase,
+    int index,
+    Runtime? runtime, [
+    List<int>? resolvedTypeArguments,
+  ]) {
+    Object? receiver = oStack[argBase];
+    if (receiver is TypedMember) receiver = receiver.boundClosure;
+    if (receiver is! TypedClosure ||
+        !identical(receiver.program, program) ||
+        (receiver.runtime != null && !identical(receiver.runtime, runtime))) {
+      return null;
+    }
+    final descriptor = receiver.descriptor;
+    if (!descriptor.hasEnvironment && !receiver._canEnterBound) return null;
+    final site = program.closureCalls[index];
+    final typeArguments = receiver.typeArgumentsForCall(
+      resolvedTypeArguments ?? site.typeArguments,
+      runtime,
+    );
+    if (site.positionalCount != descriptor.positionalCount ||
+        site.namedNames.length != descriptor.namedNames.length ||
+        !receiver.acceptsTypeArguments(typeArguments)) {
+      return null;
+    }
+    for (var i = 0; i < site.namedNames.length; i++) {
+      if (site.namedNames[i] != descriptor.namedNames[i]) return null;
+    }
+    if (site.trusted &&
+        (runtime == null || !descriptor.needsCovariantParameterChecks)) {
+      receiver._checkTypeArguments(typeArguments, runtime);
+    } else {
+      receiver.checkExactArgumentsSlice(
+        oStack,
+        argBase + 1,
+        descriptor.argumentCount,
+        runtime,
+        typeArguments,
+      );
+    }
+    return receiver;
   }
 
   /// Exact calls need no argument vector, signature adapter or recursive Dart
@@ -404,6 +527,33 @@ final class TypedClosure extends EvalFunction {
     if (!receiver.acceptsTypeArguments(typeArguments)) return null;
     receiver._checkTypeArguments(typeArguments, runtime);
     return receiver;
+  }
+
+  void checkExactArgumentsSlice(
+    List<Object?> stack,
+    int argBase,
+    int count,
+    Runtime? runtime, [
+    List<int> typeArguments = const [],
+  ]) {
+    typeArguments = typeArgumentsForCall(typeArguments, runtime);
+    _checkTypeArguments(typeArguments, runtime);
+    final ownerType = _checkedOwnerType(runtime);
+    final parameterTypes = _parameterTypesForCall(
+      runtime,
+      typeArguments,
+      ownerType,
+    );
+    for (var i = 0; i < descriptor.parameterTypeIds.length; i++) {
+      _checkArgument(
+        stack[argBase + i],
+        i,
+        runtime,
+        typeArguments,
+        ownerType,
+        parameterTypes,
+      );
+    }
   }
 
   void checkExactArguments(
@@ -606,6 +756,125 @@ final class TypedClosure extends EvalFunction {
     return parameters;
   }
 
+  /// Outlined slow path for `callClosure` (generic closures, named/default
+  /// args, covariant checks, tear-offs, host `$Closure`s). Returns the pushed
+  /// child frame when entering a VM closure directly, or `null` after storing
+  /// any host-call return value into `caller`.
+  @pragma('vm:never-inline')
+  static TypedFrame? callSlow(
+    TypedMachineState state,
+    TypedProgram program,
+    TypedFrame caller,
+    int pc,
+    int retReg,
+    int siteIdx,
+    Runtime? runtime,
+  ) {
+    final site = program.closureCalls[siteIdx];
+    final argBase = caller.oBase + caller.function.objectLocals;
+    final callTypeArguments = site.typeArguments.isEmpty || runtime == null
+        ? site.typeArguments
+        : runtime.resolveTypedCallTypeArguments(
+            site.typeArguments,
+            actualOwnerType: caller.typeEnvironmentOwnerType(runtime),
+            callableTypeArguments: caller.effectiveTypeArguments,
+            typeEnvironment: caller.typeEnvironment,
+          );
+    var oStack = state.oStack;
+    var closure = resolveSlice(
+      program,
+      oStack,
+      argBase,
+      siteIdx,
+      runtime,
+      callTypeArguments,
+    );
+    if (closure == null) {
+      closure = resolveSingleNamedDefault(
+        program,
+        oStack[argBase],
+        site,
+        runtime,
+        callTypeArguments,
+      );
+      if (closure != null) {
+        if (argBase + 2 >= oStack.length) {
+          oStack = state.growObjectStack(argBase + 3);
+        }
+        oStack[argBase + 2] = closure.defaults[1];
+      }
+    }
+    if (closure != null) {
+      if (!closure.descriptor.hasEnvironment) {
+        oStack[argBase] = closure.captures.single;
+      }
+      final child = state.pushFrame(caller, closure.function, pc, retReg);
+      child.environment = closure.captures;
+      child.flags |= TypedFrame.flagHasEnv;
+      if (!(closure.plainCapturedEntry && callTypeArguments.isEmpty)) {
+        child.typeEnvironmentReceiver = closure.descriptor.boundReceiver
+            ? closure.captures.single
+            : null;
+        child.typeArguments = closure.entryTypeArguments(callTypeArguments);
+        child.lexicalTypeEnvironmentReceiver =
+            closure.definingTypeEnvironmentReceiver;
+        child.lexicalTypeArguments = closure.definingTypeArguments;
+        child.lexicalTypeEnvironment = closure.definingTypeEnvironment;
+        child.flags |= TypedFrame.flagHasTypeEnv;
+      }
+      return child;
+    }
+    final res = invokeAtSlice(
+      program,
+      runtime,
+      oStack,
+      argBase,
+      siteIdx,
+      callTypeArguments,
+    );
+    if (retReg != 255) {
+      state.oStack[caller.oBase + retReg] = res;
+    }
+    return null;
+  }
+
+  @pragma('vm:never-inline')
+  static $Value? invokeAtSlice(
+    TypedProgram program,
+    Runtime? runtime,
+    List<Object?> oStack,
+    int argBase,
+    int index, [
+    List<int>? resolvedTypeArguments,
+  ]) {
+    final site = program.closureCalls[index];
+    final count = site.positionalCount + site.namedNames.length;
+    final receiver = oStack[argBase];
+    final Object? first = count > 0 ? oStack[argBase + 1] : null;
+    final Object? rest = count < 2
+        ? null
+        : count == 2
+        ? oStack[argBase + 2]
+        : List<Object?>.generate(
+            count - 1,
+            (i) => oStack[argBase + 2 + i],
+            growable: false,
+          );
+    final end = argBase + count + 1;
+    for (var i = argBase; i < end; i++) {
+      oStack[i] = null;
+    }
+    return invokeAt(
+      program,
+      runtime,
+      receiver,
+      first,
+      rest,
+      index,
+      resolvedTypeArguments,
+    );
+  }
+
   @pragma('vm:never-inline')
   static $Value? invokeAt(
     TypedProgram program,
@@ -783,19 +1052,13 @@ final class TypedClosure extends EvalFunction {
         descriptor.positionalCount == 0 &&
         descriptor.namedNames.isEmpty &&
         function.argumentKinds.length == hiddenCount) {
-      final Object? first = descriptor.hasEnvironment
-          ? this
-          : descriptor.boundReceiver
-          ? captures.single
-          : null;
-      final Object? second =
-          descriptor.hasEnvironment && descriptor.boundReceiver
-          ? captures.single
-          : null;
+      final objArgs = <Object?>[
+        if (descriptor.hasEnvironment) this,
+        if (descriptor.boundReceiver) captures.single,
+      ];
       return _run(
         TypedEntry.direct(
-          r: first,
-          s: second,
+          objectArgs: objArgs,
           environment: captures,
           typeEnvironmentReceiver: descriptor.boundReceiver
               ? captures.single
@@ -947,13 +1210,25 @@ final class TypedClosure extends EvalFunction {
         : descriptor.boundReceiver
         ? captures.single
         : null;
+    final lastKind = function.argumentKinds.last;
+    final iArgs = lastKind == TypedArgumentKind.integer
+        ? [integer]
+        : lastKind == TypedArgumentKind.boolean
+        ? [boolean ? 1 : 0]
+        : const <int>[];
+    final dArgs = lastKind == TypedArgumentKind.doublePrecision
+        ? [floating]
+        : const <double>[];
+    final oArgs =
+        (lastKind == TypedArgumentKind.object ||
+            lastKind == TypedArgumentKind.string)
+        ? (hasHidden ? <Object?>[hidden, object] : <Object?>[object])
+        : (hasHidden ? <Object?>[hidden] : const <Object?>[]);
     return _run(
       TypedEntry.direct(
-        a: integer,
-        f: floating,
-        e: boolean,
-        r: hasHidden ? hidden : object,
-        s: hasHidden ? object : null,
+        intArgs: iArgs,
+        doubleArgs: dArgs,
+        objectArgs: oArgs,
         environment: captures,
         typeEnvironmentReceiver: descriptor.boundReceiver
             ? captures.single

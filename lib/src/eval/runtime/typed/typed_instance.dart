@@ -53,18 +53,44 @@ Invocation _typedMethodInvocation(
 
 /// An evaluated object whose members belong to a typed program.
 final class TypedInstance implements $Instance {
+  static final $bool _boxedTrue = $bool(true);
+  static final $bool _boxedFalse = $bool(false);
+
   /// Scalar field writes can defer boxing until an object read.
+  @pragma('vm:prefer-inline')
   static Object? boxField(Object? value) => switch (value) {
     int() => $int(value),
     double() => $double(value),
+    bool() => value ? _boxedTrue : _boxedFalse,
+    String() => $String(value),
     _ => value,
   };
 
+  @pragma('vm:prefer-inline')
   static int intField(Object? value) =>
       value is int ? value : (value as $int).$value;
 
+  @pragma('vm:prefer-inline')
   static double doubleField(Object? value) =>
       value is double ? value : (value as $double).$value;
+
+  @pragma('vm:prefer-inline')
+  static bool boolField(Object? value) =>
+      value is bool ? value : (value as $bool).$value;
+
+  @pragma('vm:prefer-inline')
+  static String stringField(Object? value) =>
+      value is String ? value : (value as $String).$value;
+
+  /// Fast constructor for non-bridge classes with no superclass.
+  @pragma('vm:prefer-inline')
+  TypedInstance.plain(
+    this.program,
+    this.classId,
+    this.runtime,
+    this.runtimeTypeId,
+  ) : superclass = null,
+      values = List<Object?>.filled(program.classes[classId].valueCount, null);
 
   @pragma('vm:never-inline')
   TypedInstance(
@@ -692,6 +718,22 @@ final class TypedMember extends EvalFunction {
       count,
       first,
       rest,
+      runtime,
+      typeArguments,
+    );
+  }
+
+  void checkExactArgumentsSlice(
+    List<Object?> stack,
+    int argBase,
+    int count,
+    Runtime? runtime, [
+    List<int> typeArguments = const [],
+  ]) {
+    boundClosure?.checkExactArgumentsSlice(
+      stack,
+      argBase,
+      count,
       runtime,
       typeArguments,
     );

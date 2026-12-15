@@ -184,6 +184,7 @@ final class LoadPropertyStatic extends Operation {
   final SSA object;
   final int index;
   final bool isLate;
+  final bool isFinal;
   final String? fieldName;
 
   /// The bank the read lands in; `object` yields a `$Value`, a scalar bank
@@ -195,6 +196,7 @@ final class LoadPropertyStatic extends Operation {
     this.object,
     this.index, {
     this.isLate = false,
+    this.isFinal = false,
     this.fieldName,
     this.rep = MachineRepresentation.object,
   });
@@ -215,6 +217,7 @@ final class LoadPropertyStatic extends Operation {
       object == other.object &&
       index == other.index &&
       isLate == other.isLate &&
+      isFinal == other.isFinal &&
       fieldName == other.fieldName &&
       rep == other.rep;
 
@@ -224,6 +227,7 @@ final class LoadPropertyStatic extends Operation {
       object.hashCode ^
       index.hashCode ^
       isLate.hashCode ^
+      isFinal.hashCode ^
       fieldName.hashCode ^
       rep.hashCode;
 
@@ -234,6 +238,7 @@ final class LoadPropertyStatic extends Operation {
       readsFrom?.first ?? object,
       index,
       isLate: isLate,
+      isFinal: isFinal,
       fieldName: fieldName,
       rep: rep,
     );
@@ -245,12 +250,14 @@ final class LoadPropertyDynamic extends Operation {
   final SSA object;
   final String name;
   final int callerLibrary;
+  final MachineRepresentation resultRep;
 
   LoadPropertyDynamic(
     this.target,
     this.object,
     this.name, {
     this.callerLibrary = -1,
+    this.resultRep = MachineRepresentation.object,
   });
 
   @override
@@ -268,10 +275,12 @@ final class LoadPropertyDynamic extends Operation {
       target == other.target &&
       object == other.object &&
       name == other.name &&
-      callerLibrary == other.callerLibrary;
+      callerLibrary == other.callerLibrary &&
+      resultRep == other.resultRep;
 
   @override
-  int get hashCode => target.hashCode ^ object.hashCode ^ name.hashCode;
+  int get hashCode =>
+      target.hashCode ^ object.hashCode ^ name.hashCode ^ resultRep.hashCode;
 
   @override
   Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) {
@@ -280,6 +289,7 @@ final class LoadPropertyDynamic extends Operation {
       readsFrom?.first ?? object,
       name,
       callerLibrary: callerLibrary,
+      resultRep: resultRep,
     );
   }
 }
@@ -408,6 +418,24 @@ final class DynamicEquals extends Operation {
   }
 }
 
+/// Specialized unboxed-argument shape recognized for [InvokeDynamic].
+enum UnboxedCallKind {
+  none,
+  indexInt,
+  indexStr,
+  indexSetStr,
+  bufWriteStr,
+  bufWriteCharCode,
+  toStringStr,
+  indexIntToInt,
+  indexIntToDouble,
+  indexSetIntInt,
+  indexSetIntDouble,
+  indexSetIntObj,
+  appendInt,
+  appendDouble,
+}
+
 final class InvokeDynamic extends Operation {
   final SSA target;
   final SSA object;
@@ -419,7 +447,7 @@ final class InvokeDynamic extends Operation {
   final List<int> typeArguments;
   final List<int> argumentTypes;
   final int returnTypeId;
-  final bool unboxedIndex;
+  final UnboxedCallKind unboxedKind;
 
   InvokeDynamic(
     this.target,
@@ -432,22 +460,23 @@ final class InvokeDynamic extends Operation {
     this.typeArguments = const [],
     this.argumentTypes = const [],
     this.returnTypeId = -1,
-    this.unboxedIndex = false,
+    this.unboxedKind = UnboxedCallKind.none,
   }) : positionalCount = positionalCount ?? args.length;
 
-  InvokeDynamic withUnboxedIndex(SSA index) => InvokeDynamic(
-    target,
-    object,
-    name,
-    [index],
-    positionalCount: positionalCount,
-    namedNames: namedNames,
-    callerLibrary: callerLibrary,
-    typeArguments: typeArguments,
-    argumentTypes: argumentTypes,
-    returnTypeId: returnTypeId,
-    unboxedIndex: true,
-  );
+  InvokeDynamic withUnboxedArgs(List<SSA> newArgs, UnboxedCallKind kind) =>
+      InvokeDynamic(
+        target,
+        object,
+        name,
+        newArgs,
+        positionalCount: positionalCount,
+        namedNames: namedNames,
+        callerLibrary: callerLibrary,
+        typeArguments: typeArguments,
+        argumentTypes: argumentTypes,
+        returnTypeId: returnTypeId,
+        unboxedKind: kind,
+      );
 
   @override
   Set<SSA> get readsFrom => {...args, object};
@@ -471,7 +500,7 @@ final class InvokeDynamic extends Operation {
       typeArguments == other.typeArguments &&
       argumentTypes == other.argumentTypes &&
       returnTypeId == other.returnTypeId &&
-      unboxedIndex == other.unboxedIndex;
+      unboxedKind == other.unboxedKind;
 
   @override
   int get hashCode =>
@@ -495,7 +524,7 @@ final class InvokeDynamic extends Operation {
       typeArguments: typeArguments,
       argumentTypes: argumentTypes,
       returnTypeId: returnTypeId,
-      unboxedIndex: unboxedIndex,
+      unboxedKind: unboxedKind,
     );
   }
 }
@@ -539,6 +568,29 @@ final class InternConst extends Operation {
 
 /// `StringBuffer.write`: appends the reified `toString` of the object-bank
 /// value to the buffer's native backing store.
+/// Allocates a fresh empty `StringBuffer` wrapped in `$StringBuffer`.
+final class BufferNew extends Operation {
+  final SSA target;
+
+  BufferNew(this.target);
+
+  @override
+  SSA get writesTo => target;
+
+  @override
+  String toString() => '$target = bufnew';
+
+  @override
+  bool operator ==(Object other) => other is BufferNew && target == other.target;
+
+  @override
+  int get hashCode => target.hashCode;
+
+  @override
+  Operation copyWith({Set<SSA>? readsFrom, SSA? writesTo}) =>
+      BufferNew(writesTo ?? target);
+}
+
 final class BufferWrite extends Operation {
   final SSA buffer;
   final SSA value;

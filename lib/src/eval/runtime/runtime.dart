@@ -27,6 +27,7 @@ import 'typed/typed_type_environment.dart';
 import 'typed/typed_interop.dart';
 import 'typed/typed_global_state.dart';
 import 'typed/typed_native_list.dart';
+import 'typed/typed_native_map.dart';
 
 part 'typed_interop_runtime.dart';
 
@@ -82,6 +83,13 @@ class Runtime {
   /// Maximum nested evaluated calls before throwing [StackOverflowError].
   /// Evaluated frames live on the heap, so the host stack cannot enforce this.
   int maxCallDepth = 10000;
+
+  TypedMachineState? _typedMachineState;
+
+  /// Reusable flat typed stack and frame pool shared across top-level and
+  /// re-entrant host->guest invocations on this runtime.
+  TypedMachineState get typedMachineState =>
+      _typedMachineState ??= TypedMachineState();
 
   /// The reified result type during a bridge constructor invocation.
   /// Nested bridge calls restore their caller's context on return.
@@ -544,6 +552,17 @@ class Runtime {
   late final _voidTypeId = _typedTypeId(CoreTypes.voidType);
   late final _nullTypeId = _typedTypeId(CoreTypes.nullType);
   late final _objectTypeId = _typedTypeId(CoreTypes.object);
+  late final _intTypeId = _typedTypeId(CoreTypes.int);
+  late final _doubleTypeId = _typedTypeId(CoreTypes.double);
+  late final _numTypeId = _typedTypeId(CoreTypes.num);
+  late final _boolTypeId = _typedTypeId(CoreTypes.bool);
+  late final _stringTypeId = _typedTypeId(CoreTypes.string);
+  late final _listTypeId = _typedTypeId(CoreTypes.list);
+  late final _mapTypeId = _typedTypeId(CoreTypes.map);
+  late final _setTypeId = _typedTypeId(CoreTypes.set);
+  late final _mapEntryTypeId = _typedTypeId(CoreTypes.mapEntry);
+  Uint8List _fastTypeKind = Uint8List(0);
+  int _fastTypeKindVersion = -1;
   final _typeEnvironmentRequirements = <int, bool>{};
   late final List<({String library, String name})?> _typeIdentities;
   final _nominalTypeIds = <({String library, String name}), int>{};

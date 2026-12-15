@@ -398,9 +398,23 @@ class IndexedReference implements Reference {
       final elementType = arguments.isEmpty
           ? CoreTypes.dynamic.ref(ctx)
           : arguments[0];
+      // Route non-null int/double values through unboxed rep before boxing so
+      // `list[i] = list[j]` and `list[i] = boxedParam` fuse into unboxed
+      // `callIndexIntInt`/`callIndexSetIntInt` with zero `$int`/`$double`
+      // heap allocation on typed numeric lists.
+      final writeSource =
+          value.rep == ValueRep.boxed &&
+              !elementType.nullable &&
+              !value.type.nullable &&
+              ((elementType.isSpec(CoreTypes.int) &&
+                      value.type.isSpec(CoreTypes.int)) ||
+                  (elementType.isSpec(CoreTypes.double) &&
+                      value.type.isSpec(CoreTypes.double)))
+          ? value.unboxIfNeeded(ctx, false)
+          : value;
       final formattedValue = convertForAssignment(
         ctx,
-        value,
+        writeSource,
         elementType,
         representation: MachineRepresentation.object,
         source: source,

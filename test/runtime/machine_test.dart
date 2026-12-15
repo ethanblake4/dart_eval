@@ -8,24 +8,30 @@ TypedProgram program(
   List<int> code, {
   List<int> integers = const [],
   List<double> doubles = const [],
-  int intSpills = 0,
-  int doubleSpills = 0,
-  int boolSpills = 0,
+  int intLocals = 4,
+  int doubleLocals = 4,
+  int objectLocals = 4,
+  int extraIntSpills = 0,
+  int extraDoubleSpills = 0,
+  int extraObjectSpills = 0,
   List<TypedArgumentKind> arguments = const [],
 }) => TypedProgram(
-  Uint8List.fromList(code),
+  Int32List.fromList(code),
   integers: integers,
   doubles: doubles,
-  intSpillCount: intSpills,
-  doubleSpillCount: doubleSpills,
-  boolSpillCount: boolSpills,
   functions: [
     TypedFunction(
       0,
+      intLocals: intLocals,
+      doubleLocals: doubleLocals,
+      objectLocals: objectLocals,
+      intFrameSize: intLocals,
+      doubleFrameSize: doubleLocals,
+      objectFrameSize: objectLocals,
+      extraIntSpills: extraIntSpills,
+      extraDoubleSpills: extraDoubleSpills,
+      extraObjectSpills: extraObjectSpills,
       argumentKinds: arguments,
-      intSpillCount: intSpills,
-      doubleSpillCount: doubleSpills,
-      boolSpillCount: boolSpills,
     ),
   ],
 );
@@ -39,30 +45,25 @@ void main() {
     ]);
     expect(result.exitCode, 0, reason: '${result.stdout}\n${result.stderr}');
   });
-  for (final (opcode, expected) in [
-    (TypedOp.aAddB, 13),
-    (TypedOp.aSubB, 5),
-    (TypedOp.bSubA, -5),
-    (TypedOp.aMulB, 36),
-    (TypedOp.bDivA, 0),
-    (TypedOp.aDivB, 2),
-    (TypedOp.aModB, 1),
-    (TypedOp.aXorB, 13),
+  for (final (opcode, b, c, expected) in [
+    (TypedOp.intAdd, 0, 1, 13),
+    (TypedOp.intSub, 0, 1, 5),
+    (TypedOp.intSub, 1, 0, -5),
+    (TypedOp.intMul, 0, 1, 36),
+    (TypedOp.intDiv, 1, 0, 0),
+    (TypedOp.intDiv, 0, 1, 2),
+    (TypedOp.intMod, 0, 1, 1),
+    (TypedOp.intXor, 0, 1, 13),
   ]) {
-    test('operand order for ${TypedOp.instructions[opcode].name}', () {
-      final output = TypedOp.instructions[opcode].outputs.single;
+    test('operand order for ${TypedOp.instructions[opcode].name} ($b,$c)', () {
       expect(
         TypedMachine.run(
           program(
             [
-              TypedOp.aConstant,
-              0,
-              0,
-              TypedOp.bConstant,
-              1,
-              0,
-              opcode,
-              output == TypedRegister.a ? TypedOp.aReturn : TypedOp.bReturn,
+              TypedOp.abx(TypedOp.intConst, 0, 0),
+              TypedOp.abx(TypedOp.intConst, 1, 1),
+              TypedOp.abc(opcode, 2, b, c),
+              TypedOp.abc(TypedOp.intReturn, 2),
             ],
             integers: [9, 4],
           ),
@@ -71,55 +72,39 @@ void main() {
       );
     });
   }
-  test('signed integer overflow, typed spill and reload preserve all bits', () {
+  test('signed integer overflow, extra spill and reload preserve all bits', () {
     expect(
       TypedMachine.run(
         program(
           [
-            TypedOp.aConstant,
-            0,
-            0,
-            TypedOp.aIncrement,
-            TypedOp.aSpill,
-            0,
-            0,
-            TypedOp.aConstant,
-            1,
-            0,
-            TypedOp.bReload,
-            0,
-            0,
-            TypedOp.bReturn,
+            TypedOp.abx(TypedOp.intConst, 0, 0),
+            TypedOp.abc(TypedOp.intAddImm, 0, 0, 1),
+            TypedOp.abx(TypedOp.extraStoreInt, 0, 0),
+            TypedOp.abx(TypedOp.intConst, 0, 1),
+            TypedOp.abx(TypedOp.extraLoadInt, 1, 0),
+            TypedOp.abc(TypedOp.intReturn, 1),
           ],
           integers: [0x7fffffffffffffff, 0],
-          intSpills: 1,
+          extraIntSpills: 1,
         ),
       ),
       -0x8000000000000000,
     );
   });
-  test('double values remain double across arithmetic and typed spills', () {
+  test('double values remain double across arithmetic and extra spills', () {
     expect(
       TypedMachine.run(
         program(
           [
-            TypedOp.fConstant,
-            0,
-            0,
-            TypedOp.gConstant,
-            1,
-            0,
-            TypedOp.gSubF,
-            TypedOp.gSpill,
-            0,
-            0,
-            TypedOp.fReload,
-            0,
-            0,
-            TypedOp.fReturn,
+            TypedOp.abx(TypedOp.doubleConst, 0, 0),
+            TypedOp.abx(TypedOp.doubleConst, 1, 1),
+            TypedOp.abc(TypedOp.doubleSub, 2, 1, 0),
+            TypedOp.abx(TypedOp.extraStoreDouble, 2, 0),
+            TypedOp.abx(TypedOp.extraLoadDouble, 0, 0),
+            TypedOp.abc(TypedOp.doubleReturn, 0),
           ],
           doubles: [1.25, 0.5],
-          doubleSpills: 1,
+          extraDoubleSpills: 1,
         ),
       ),
       -0.75,
@@ -130,14 +115,10 @@ void main() {
       TypedMachine.run(
         program(
           [
-            TypedOp.fConstant,
-            0,
-            0,
-            TypedOp.gConstant,
-            1,
-            0,
-            TypedOp.eEqFG,
-            TypedOp.eReturn,
+            TypedOp.abx(TypedOp.doubleConst, 0, 0),
+            TypedOp.abx(TypedOp.doubleConst, 1, 1),
+            TypedOp.abc(TypedOp.doubleEq, 0, 0, 1),
+            TypedOp.abc(TypedOp.boolReturn, 0),
           ],
           doubles: [double.nan, double.nan],
         ),
@@ -148,38 +129,28 @@ void main() {
         TypedMachine.run(
               program(
                 [
-                  TypedOp.fConstant,
-                  0,
-                  0,
-                  TypedOp.fSpill,
-                  0,
-                  0,
-                  TypedOp.gReload,
-                  0,
-                  0,
-                  TypedOp.gReturn,
+                  TypedOp.abx(TypedOp.doubleConst, 0, 0),
+                  TypedOp.abx(TypedOp.extraStoreDouble, 0, 0),
+                  TypedOp.abx(TypedOp.extraLoadDouble, 1, 0),
+                  TypedOp.abc(TypedOp.doubleReturn, 1),
                 ],
                 doubles: [-0.0],
-                doubleSpills: 1,
+                extraDoubleSpills: 1,
               ),
             )
             as double;
     expect(result.isNegative, true);
   });
-  test('boolean register spills and reloads', () {
+  test('boolean values survive int bank extra spill and reload', () {
     expect(
       TypedMachine.run(
         program([
-          TypedOp.eTrue,
-          TypedOp.eSpill,
-          0,
-          0,
-          TypedOp.eFalse,
-          TypedOp.eReload,
-          0,
-          0,
-          TypedOp.eReturn,
-        ], boolSpills: 1),
+          TypedOp.abx(TypedOp.intImm, 0, 1),
+          TypedOp.abx(TypedOp.extraStoreInt, 0, 0),
+          TypedOp.abx(TypedOp.intImm, 0, 0),
+          TypedOp.abx(TypedOp.extraLoadInt, 0, 0),
+          TypedOp.abc(TypedOp.boolReturn, 0),
+        ], extraIntSpills: 1),
       ),
       true,
     );
@@ -189,11 +160,10 @@ void main() {
       TypedMachine.run(
         program(
           [
-            TypedOp.gFromF,
-            TypedOp.aSubB,
-            TypedOp.fFromA,
-            TypedOp.fAddG,
-            TypedOp.fReturn,
+            TypedOp.abc(TypedOp.intSub, 2, 0, 1),
+            TypedOp.abc(TypedOp.intToDouble, 1, 2),
+            TypedOp.abc(TypedOp.doubleAdd, 2, 1, 0),
+            TypedOp.abc(TypedOp.doubleReturn, 2),
           ],
           arguments: [
             TypedArgumentKind.integer,
@@ -208,32 +178,28 @@ void main() {
     );
     expect(
       TypedMachine.run(
-        program([TypedOp.eReturn], arguments: [TypedArgumentKind.boolean]),
+        program(
+          [TypedOp.abc(TypedOp.boolReturn, 0)],
+          arguments: [TypedArgumentKind.boolean],
+        ),
         boolArguments: [true],
       ),
       true,
     );
   });
   test('branches execute loop back edges without decoding objects', () {
+    // i0 = count, i1 = sum = 0, i2 = 0
     expect(
       TypedMachine.run(
         program(
           [
-            TypedOp.bFromA,
-            TypedOp.aConstant,
-            0,
-            0,
-            TypedOp.aAddB,
-            TypedOp.bDecrement,
-            TypedOp.eBPositive,
-            TypedOp.jumpETrue,
-            4,
-            0,
-            0,
-            0,
-            TypedOp.aReturn,
+            TypedOp.abx(TypedOp.intImm, 1, 0), // pc=0
+            TypedOp.abx(TypedOp.intImm, 2, 0), // pc=1
+            TypedOp.abc(TypedOp.intAdd, 1, 1, 0), // pc=2 (loop header)
+            TypedOp.abc(TypedOp.intAddImm, 0, 0, -1), // pc=3
+            TypedOp.abc(TypedOp.jumpIfNotIntLte, 0, 2, -3), // pc=4 -> pc=5-3=2
+            TypedOp.abc(TypedOp.intReturn, 1), // pc=5
           ],
-          integers: [0],
           arguments: [TypedArgumentKind.integer],
         ),
         intArguments: [100],
@@ -246,14 +212,10 @@ void main() {
       () => TypedMachine.run(
         program(
           [
-            TypedOp.aConstant,
-            0,
-            0,
-            TypedOp.bConstant,
-            1,
-            0,
-            TypedOp.aDivB,
-            TypedOp.aReturn,
+            TypedOp.abx(TypedOp.intConst, 0, 0),
+            TypedOp.abx(TypedOp.intConst, 1, 1),
+            TypedOp.abc(TypedOp.intDiv, 2, 0, 1),
+            TypedOp.abc(TypedOp.intReturn, 2),
           ],
           integers: [1, 0],
         ),
@@ -261,20 +223,44 @@ void main() {
       throwsA(isA<UnsupportedError>()),
     );
   });
-  test('validation rejects truncated inputs and jumps into operand bytes', () {
-    expect(() => program([TypedOp.aConstant, 0]), throwsFormatException);
-    expect(() => program([TypedOp.jump, 1, 0, 0, 0]), throwsFormatException);
-    expect(() => program([255]), throwsFormatException);
+  test('validation rejects truncated inputs and invalid jumps/opcodes', () {
     expect(
-      () => program([TypedOp.aSpill, 0, 0, TypedOp.aReturn]),
+      () => program([TypedOp.abx(TypedOp.loadFieldObjWide, 0, 0)]),
       throwsFormatException,
     );
-    expect(() => program([TypedOp.eTrue]), throwsFormatException);
+    expect(
+      () => program([
+        TypedOp.abx(TypedOp.loadFieldObjWide, 0, 0),
+        0,
+        TypedOp.sax(TypedOp.jump, -2),
+        TypedOp.abc(TypedOp.returnNull),
+      ]),
+      throwsFormatException,
+    );
+    expect(() => program([255]), throwsFormatException);
+    expect(
+      () => program([
+        TypedOp.abx(TypedOp.extraStoreInt, 0, 0),
+        TypedOp.abc(TypedOp.intReturn, 0),
+      ]),
+      throwsFormatException,
+    );
+    expect(
+      () => program([TypedOp.abx(TypedOp.intImm, 0, 1)]),
+      throwsFormatException,
+    );
   });
   test('validated code and pools cannot be changed through caller aliases', () {
-    final code = Uint8List.fromList([TypedOp.aConstant, 0, 0, TypedOp.aReturn]);
+    final code = Int32List.fromList([
+      TypedOp.abx(TypedOp.intConst, 0, 0),
+      TypedOp.abc(TypedOp.intReturn, 0),
+    ]);
     final constants = [7];
-    final compiled = TypedProgram(code, integers: constants);
+    final compiled = TypedProgram(
+      code,
+      integers: constants,
+      functions: const [TypedFunction(0, intLocals: 1, intFrameSize: 1)],
+    );
     code[0] = 255;
     constants[0] = 99;
     expect(TypedMachine.run(compiled), 7);

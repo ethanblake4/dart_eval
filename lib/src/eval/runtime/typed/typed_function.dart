@@ -1,86 +1,100 @@
 /// Representation of an argument before assigning call registers.
 enum TypedArgumentKind { integer, doublePrecision, boolean, string, object }
 
-enum TypedRegisterBank { integer, doublePrecision, boolean, object }
+/// Physical stack banks for the register-windowed typed VM.
+/// Booleans share the integer bank as 0/1; strings share the object bank.
+enum TypedRegisterBank { integer, doublePrecision, object }
 
-/// A register location, or an element of the overflow list in object register C.
+/// A parameter's bank and register index inside the callee's register window.
 class TypedArgumentLocation {
-  const TypedArgumentLocation(this.bank, this.index, {this.overflowIndex});
+  const TypedArgumentLocation(this.bank, this.index);
 
   final TypedRegisterBank bank;
   final int index;
-  final int? overflowIndex;
 }
 
-/// The common calling convention used by the compiler and public entry adapter.
+/// Maps source-order parameters onto sequential per-bank registers in the
+/// callee's register window (0, 1, 2, ... per bank). No overflow list exists.
 class TypedCallLayout {
   factory TypedCallLayout(List<TypedArgumentKind> kinds) {
-    final counts = <TypedRegisterBank, int>{};
-    final locations = List<TypedArgumentLocation?>.filled(kinds.length, null);
-    final objectIndices = <int>[];
-    for (var i = 0; i < kinds.length; i++) {
-      final bank = switch (kinds[i]) {
-        TypedArgumentKind.integer => TypedRegisterBank.integer,
-        TypedArgumentKind.doublePrecision => TypedRegisterBank.doublePrecision,
-        TypedArgumentKind.boolean => TypedRegisterBank.boolean,
-        TypedArgumentKind.string ||
-        TypedArgumentKind.object => TypedRegisterBank.object,
+    var intCount = 0;
+    var doubleCount = 0;
+    var objectCount = 0;
+    final locations = List<TypedArgumentLocation>.generate(kinds.length, (i) {
+      return switch (kinds[i]) {
+        TypedArgumentKind.integer || TypedArgumentKind.boolean =>
+          TypedArgumentLocation(TypedRegisterBank.integer, intCount++),
+        TypedArgumentKind.doublePrecision => TypedArgumentLocation(
+          TypedRegisterBank.doublePrecision,
+          doubleCount++,
+        ),
+        TypedArgumentKind.string || TypedArgumentKind.object =>
+          TypedArgumentLocation(TypedRegisterBank.object, objectCount++),
       };
-      final index = counts[bank] ?? 0;
-      if (bank != TypedRegisterBank.object &&
-          index < (bank == TypedRegisterBank.boolean ? 1 : 2)) {
-        locations[i] = TypedArgumentLocation(bank, index);
-        counts[bank] = index + 1;
-      } else {
-        objectIndices.add(i);
-      }
-    }
-    final hasOverflow = objectIndices.length > 3;
-    for (var i = 0; i < objectIndices.length; i++) {
-      locations[objectIndices[i]] = TypedArgumentLocation(
-        TypedRegisterBank.object,
-        hasOverflow && i >= 2 ? 2 : i,
-        overflowIndex: hasOverflow && i >= 2 ? i - 2 : null,
-      );
-    }
+    }, growable: false);
     return TypedCallLayout._(
-      List.unmodifiable(locations.cast<TypedArgumentLocation>()),
-      hasOverflow ? objectIndices.length - 2 : 0,
+      List.unmodifiable(locations),
+      intCount,
+      doubleCount,
+      objectCount,
     );
   }
 
-  const TypedCallLayout._(this.arguments, this.overflowCount);
+  const TypedCallLayout._(
+    this.arguments,
+    this.intCount,
+    this.doubleCount,
+    this.objectCount,
+  );
 
   final List<TypedArgumentLocation> arguments;
-  final int overflowCount;
+  final int intCount;
+  final int doubleCount;
+  final int objectCount;
 }
 
-/// Layout of a function's private storage and source-order argument signature.
-/// Calls clobber registers; values live across calls belong in caller spills.
+/// Layout of a function's register window and source-order argument signature.
+///
+/// Each function owns registers `0 .. *Locals - 1` for its own locals, and
+/// stages outgoing call arguments in `*Locals .. *FrameSize - 1`. Callees enter
+/// with their register window base shifted by `*Locals`, so arguments arrive in
+/// callee registers `0, 1, 2, ...` with zero copying and calls never clobber
+/// caller registers.
 class TypedFunction {
   const TypedFunction(
     this.entry, {
-    this.intSpillCount = 0,
-    this.doubleSpillCount = 0,
-    this.boolSpillCount = 0,
-    this.objectSpillCount = 0,
+    this.intLocals = 0,
+    this.doubleLocals = 0,
+    this.objectLocals = 0,
+    int? intFrameSize,
+    int? doubleFrameSize,
+    int? objectFrameSize,
+    this.extraIntSpills = 0,
+    this.extraDoubleSpills = 0,
+    this.extraObjectSpills = 0,
     this.argumentKinds = const [],
     this.typeParameterOwners = const [],
-    this.objectOutgoingCount = 0,
     this.resultKind = TypedArgumentKind.object,
     this.debugName,
-  }) : needsFrameStorage =
-           intSpillCount != 0 ||
-           doubleSpillCount != 0 ||
-           boolSpillCount != 0 ||
-           objectSpillCount != 0 ||
-           objectOutgoingCount != 0;
+  }) : intFrameSize = intFrameSize ?? intLocals,
+       doubleFrameSize = doubleFrameSize ?? doubleLocals,
+       objectFrameSize = objectFrameSize ?? objectLocals;
 
+  /// Instruction index into [TypedProgram.code].
   final int entry;
 
   /// Source display name, retained only for exception diagnostics.
   final String? debugName;
-  final int intSpillCount, doubleSpillCount, boolSpillCount, objectSpillCount;
+
+  /// Local register counts per bank; callee windows start at `base + *Locals`.
+  final int intLocals, doubleLocals, objectLocals;
+
+  /// Total window size per bank (`*Locals + maxOutgoing*Args`).
+  final int intFrameSize, doubleFrameSize, objectFrameSize;
+
+  /// Overflow spill counts for unusually large functions exceeding 250 regs.
+  final int extraIntSpills, extraDoubleSpills, extraObjectSpills;
+
   final List<TypedArgumentKind> argumentKinds;
 
   /// Descriptor owner IDs parallel to this function's type parameters.
@@ -89,38 +103,26 @@ class TypedFunction {
   /// Null denotes a void result.
   final TypedArgumentKind? resultKind;
 
-  /// Capacity of the single list used to stage overflow and host arguments.
-  final int objectOutgoingCount;
-
-  /// Leaf callees without private storage can reuse any cleared frame.
-  final bool needsFrameStorage;
-
   TypedCallLayout get callLayout => TypedCallLayout(argumentKinds);
 
-  /// Validation needs the overflow size without allocating argument locations.
-  int get argumentOverflowCount {
-    var integers = 0, doubles = 0, booleans = 0, objects = 0;
-    for (final kind in argumentKinds) {
-      switch (kind) {
-        case TypedArgumentKind.integer:
-          if (++integers > 2) objects++;
-        case TypedArgumentKind.doublePrecision:
-          if (++doubles > 2) objects++;
-        case TypedArgumentKind.boolean:
-          if (++booleans > 1) objects++;
-        case TypedArgumentKind.string || TypedArgumentKind.object:
-          objects++;
-      }
-    }
-    return objects > 3 ? objects - 2 : 0;
-  }
+  bool get hasExtraSpills =>
+      extraIntSpills != 0 || extraDoubleSpills != 0 || extraObjectSpills != 0;
+
+  /// Whether any instruction in this function can inspect the frame's type
+  /// environment (`typeEnvironmentReceiver` / `typeArguments`). Defaults to
+  /// true for standalone functions; [TypedProgram] computes the exact value.
+  bool get usesTypeEnv => true;
 
   List<int> get layout => [
     entry,
-    intSpillCount,
-    doubleSpillCount,
-    boolSpillCount,
-    objectSpillCount,
-    objectOutgoingCount,
+    intLocals,
+    doubleLocals,
+    objectLocals,
+    intFrameSize,
+    doubleFrameSize,
+    objectFrameSize,
+    extraIntSpills,
+    extraDoubleSpills,
+    extraObjectSpills,
   ];
 }

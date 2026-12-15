@@ -42,7 +42,7 @@ void main() {
     ''');
     expect(
       program.typedProgram.instructions.map((entry) => entry.$2.name),
-      contains(anyOf('setPropertyRF', 'setPropertySF', 'setPropertyCF')),
+      contains('storeFieldDouble'),
     );
     _expectResult(program, true);
   });

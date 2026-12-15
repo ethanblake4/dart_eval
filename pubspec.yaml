@@ -38,6 +38,12 @@ dependencies:
   yaml: ^3.1.3
   control_flow_graph: ^1.4.0
 
+dependency_overrides:
+  control_flow_graph:
+    git:
+      url: https://github.com/ethanblake4/control_flow_graph.git
+      ref: perf/faster-than-python
+
 dev_dependencies:
   test: ^1.25.0
   http: ^1.6.0
