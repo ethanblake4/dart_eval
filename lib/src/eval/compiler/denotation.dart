@@ -1639,8 +1639,45 @@ final class _StaticBridgeDenotation extends Denotation {
   }
 
   @override
-  Variable write(CompilerContext ctx, Variable value, {AstNode? source}) =>
-      throw CompileError('Cannot set bridged member $name', source);
+  TypeRef writeType(CompilerContext ctx, {AstNode? source}) {
+    final br = owner.bridge;
+    if (br is BridgeClassDef) {
+      final setter = br.setters[name];
+      if (setter != null && setter.isStatic) {
+        final params = setter.functionDescriptor.params;
+        return params.isEmpty
+            ? CoreTypes.dynamic.ref(ctx)
+            : TypeRef.fromBridgeAnnotation(ctx, params.first.type);
+      }
+      final field = br.fields[name];
+      if (field != null && field.isStatic) {
+        return TypeRef.fromBridgeAnnotation(ctx, field.type);
+      }
+    }
+    return readType(ctx, source: source);
+  }
+
+  @override
+  Variable write(CompilerContext ctx, Variable value, {AstNode? source}) {
+    final br = owner.bridge;
+    if (br is BridgeClassDef &&
+        (br.setters[name]?.isStatic == true ||
+            br.fields[name]?.isStatic == true)) {
+      final index =
+          ctx.bridgeStaticFunctionIndices[type.file]?['${type.name}'
+              '.${MemberName.setter(name).key}'];
+      if (index != null) {
+        // Box into a fresh slot: `value` flows on as the assignment result
+        // and must keep its representation.
+        final boxedValue = value.boxIntoFreshSlot(ctx);
+        ctx.pushOp(
+          InvokeExternal(ctx.svar('setter_result'), index, [boxedValue.ssa]),
+        );
+        return value;
+      }
+    }
+    throw CompileError('Cannot set bridged member $name', source);
+  }
 }
 
 /// A static member or constructor of a non-bridge type (`C.name`) — covers
